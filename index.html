@@ -397,6 +397,14 @@ nav.site .inner{
 .sg-dots span.on{background:var(--gld);transform:scale(1.2)}
 @media (min-width:1100px){.sg-dots{display:none}}
 .sg-strip:focus-visible{outline:2px solid var(--gld);outline-offset:4px}
+/* QR code for desktop visitors (2026-11-28): a laptop can't install an app,
+   so the code opens /get, which sends a phone to its store. Desktop only. */
+.qr-get{display:none;align-items:center;gap:14px;margin:6px 0 22px;max-width:360px}
+.qr-get img{flex:0 0 auto;width:88px;height:88px;border-radius:10px;background:#EDE8D0;padding:6px}
+.qr-get p{margin:0;font-size:13px;line-height:1.45;color:rgba(237,232,208,0.75)}
+.qr-get strong{color:var(--pch)}
+.qr-get.center{margin:0 auto 26px;text-align:left}
+@media (min-width:1024px) and (hover:hover){.qr-get{display:flex}}
 /* ─── Store buttons (launch 2026-11-27) ───────────────────── */
 .store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .store-btns.center{justify-content:center;margin:6px 0 26px}
@@ -1233,6 +1241,36 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 .table-scroll:focus-visible{outline:3px solid #C8A820;outline-offset:2px}
 .table-scroll table{margin:0}
 </style>
+<style id="ux-review-2026-11-28">
+/* Remaining fixes from docs/website/ux-review-2026-11-28.md (app repo). */
+
+/* 9. Phones: the two-row header took ~110px of every screen. After the
+   first screen of scrolling, the link row folds away; scrolling back to
+   the top brings it back. The nav is fixed, so nothing below it jumps. */
+@media (max-width: 760px){
+  nav.site .nav-links{transition:opacity .2s}
+  nav.site.compact .nav-links{display:none}
+}
+
+/* 14. Phones: each How it works card carried a full ~520px phone after a
+   strip that already shows the same screens. Show the top of the phone. */
+@media (max-width: 760px){
+  .step .phone-well{min-height:0;max-height:330px;
+    -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .step .phone-well.flow-well{max-height:none;-webkit-mask-image:none;mask-image:none;min-height:0}
+}
+
+/* 19. Contrast: the demo eyebrow (4.2:1 at 11px) and the footer handles
+   (3.2:1) are lifted to AA. */
+.vault-counter-lt .vc-label{opacity:1}
+.foot-social a span[style*="opacity"]{opacity:.85!important}
+
+/* 19. Tap targets: footer links, the consent-line links and the social
+   links reach 44px tall. */
+.foot-links a{padding-block:12px}
+.wl-foot a{display:inline-block;padding-block:12px}
+.foot-social a{display:inline-block;padding-block:12px}
+</style>
 </head>
 <body>
 
@@ -1530,6 +1568,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
         <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener" aria-label="Get it on Google Play"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></span></a>
       </div>
       <p class="hero-wl-note">Free to download · iPhone and Android · US only</p>
+      <div class="qr-get"><img src="/assets/get-qr.svg" width="88" height="88" alt="QR code that opens Miser in your phone's app store"><p><strong>On a computer?</strong> Scan with your phone's camera to get Miser.</p></div>
       <div class="hero-ctas">
         <a href="#how" class="btn-outline-lt">See how it works</a>
       </div>
@@ -1809,6 +1848,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
         <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener" aria-label="Download on the App Store"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></span></a>
         <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener" aria-label="Get it on Google Play"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></span></a>
       </div>
+    <div class="qr-get center"><img src="/assets/get-qr.svg" width="88" height="88" alt="QR code that opens Miser in your phone's app store"><p><strong>On a computer?</strong> Scan with your phone's camera to get Miser.</p></div>
 
     <div class="wl-form-wrap" id="wlFormWrap">
       <p class="wl-ask" id="wlAsk">Not ready to download? Get one savings idea a week.</p>
@@ -2130,6 +2170,18 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
 <script>
+/* ─── Phones: fold the header's link row away after the first screen ─── */
+(function(){
+  var nav=document.querySelector('nav.site'); if(!nav) return;
+  var mq=window.matchMedia('(max-width: 760px)'), on=false;
+  function update(){
+    var want=mq.matches && window.scrollY>window.innerHeight*0.6;
+    if(want!==on){ on=want; nav.classList.toggle('compact',on); }
+  }
+  window.addEventListener('scroll',function(){ window.requestAnimationFrame(update); },{passive:true});
+  mq.addEventListener ? mq.addEventListener('change',update) : mq.addListener(update);
+  update();
+})();
 /* ─── Strip dots: one per screen, shown only while the strip scrolls ─── */
 (function(){
   var strip=document.querySelector('.sg-strip'), box=document.querySelector('.sg-dots');

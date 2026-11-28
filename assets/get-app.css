@@ -1,0 +1,35 @@
+/* "Get Miser free" block with the two store badges, shared by the inner pages
+   (pricing, FAQ, About) and every blog post. Same badge as the homepage:
+   brand lighter green, Apple and Google Play logos. */
+.get-app{
+  background:#1C3D2B;color:#EDE8D0;border-radius:16px;
+  padding:32px 28px;margin:48px 0 0;text-align:center;
+}
+.get-app h2,.get-app .get-app-h{
+  margin:0 0 6px;font-size:24px;font-weight:900;letter-spacing:-0.01em;color:#EDE8D0;
+  text-transform:none;border:0;padding:0;
+}
+.get-app p{margin:0 0 20px;font-size:14px;color:rgba(237,232,208,0.75)}
+.get-app-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.get-app .store-btn{
+  display:inline-flex;align-items:center;gap:10px;min-width:176px;height:56px;
+  padding:0 18px 0 14px;border-radius:12px;background:#2E6B45;
+  border:1px solid rgba(237,232,208,0.45);text-decoration:none;line-height:1.05;
+  transition:transform .15s,background .2s,border-color .2s;
+}
+.get-app a.store-btn,.get-app a.store-btn:visited,.get-app a.store-btn span{color:#fff!important}
+.get-app .store-btn:hover{transform:translateY(-1px);background:#357A4F;border-color:#EDE8D0}
+.get-app .store-btn:focus-visible{outline:2px solid #C8A820;outline-offset:3px}
+.get-app .sb-logo{flex:0 0 auto;width:26px;height:26px;fill:#fff}
+.get-app .sb-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.get-app .sb-small{font-size:11px;font-weight:500;white-space:nowrap}
+.get-app .sb-big{font-size:21px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap}
+@media (max-width:560px){
+  .get-app{padding:28px 18px}
+  .get-app-btns{flex-direction:column}
+  .get-app .store-btn{width:100%;justify-content:center}
+}
+
+/* Blog posts: same width as the post, no card around it. */
+.post-cta{max-width:720px;margin:0 auto}
+.post-cta .get-app{margin-top:28px}
