@@ -15,3 +15,8 @@
   .p-note { font-size: 14px; }
   .p-table { font-size: 16px; }
 }
+
+/* The page title started 60px left of the 780px content card below it. */
+@media (min-width: 900px) {
+  .legal-hero-inner { max-width: 780px; }
+}
