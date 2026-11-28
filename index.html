@@ -840,6 +840,7 @@ section.band.dg{background:var(--dg);color:var(--pch)}
 }
 .wl h2{color:var(--pch);margin-bottom:12px}
 .wl p.lead{color:rgba(237,232,208,0.7);margin:0 auto 36px;font-size:17px;max-width:44ch}
+.wl-ask{margin:4px 0 12px;font-size:16px;font-weight:700;color:var(--pch);text-align:center}
 .wl-form{
   display:flex;flex-direction:column;gap:8px;padding:8px;
   background:rgba(237,232,208,0.06);border:1px solid rgba(237,232,208,0.15);
@@ -1803,15 +1804,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
     </div>
     <h2 class="h-section">Be part of <span aria-hidden="true">Mi<span class="d">$</span>er.</span><span class="vh">Miser.</span></h2>
-    <p class="lead">Get Miser free on the App Store or Google Play. Want savings tips and product updates too? Leave your email.</p>
+    <p class="lead">Get Miser free on the App Store or Google Play.</p>
     <div class="store-btns center">
         <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener" aria-label="Download on the App Store"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></span></a>
         <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener" aria-label="Get it on Google Play"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></span></a>
       </div>
 
     <div class="wl-form-wrap" id="wlFormWrap">
-      <form class="wl-form" id="wlForm" autocomplete="on" novalidate>
-        <input type="text" id="wlName" placeholder="Name (optional)" aria-label="Name (optional)" autocomplete="name" maxlength="80" data-clarity-mask="True">
+      <p class="wl-ask" id="wlAsk">Not ready to download? Get one savings idea a week.</p>
+      <form class="wl-form" id="wlForm" autocomplete="on" novalidate aria-labelledby="wlAsk">
         <div class="wl-emailrow">
           <input type="email" id="wlEmail" placeholder="you@wherever.com" aria-label="Email address" autocomplete="email" aria-required="true" data-clarity-mask="True">
           <button type="submit">Subscribe</button>
@@ -1827,11 +1828,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
            data-action="waitlist"
            data-appearance="interaction-only"></div>
       <div class="wl-foot">
-        <span>iPhone and Android</span>
+        <span>One email a week</span>
         <span class="dot" aria-hidden="true">·</span>
-        <span>US residents, 18+</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>We'll email you savings tips and product updates · unsubscribe anytime</span>
+        <span>Unsubscribe anytime</span>
         <span class="dot" aria-hidden="true">·</span>
         <span>By subscribing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a></span>
         <span class="dot" aria-hidden="true">·</span>
@@ -1998,7 +1997,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbyjAkNb-4bMVOtXsKvDzIjuZVQOgQJOM9urhwtEnoDgBrHOK_d4JqKLNxrll4l3DGreqQ/exec';
 
   const form     = document.getElementById('wlForm');
-  const nameEl   = document.getElementById('wlName');
   const emailEl  = document.getElementById('wlEmail');
   const button   = form ? form.querySelector('button') : null;
   const echo     = document.getElementById('wlEmailEcho');
@@ -2015,18 +2013,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const TIMEZONE = (function(){
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; }
   })();
-
-  // ── Best-effort IP lookup (kicked off on load) ─────────────
-  let ipPromise = null;
-  function fetchIpInfo(){
-    if (ipPromise) return ipPromise;
-    ipPromise = fetch('https://ipapi.co/json/', { method: 'GET' })
-      .then(r => r.ok ? r.json() : null)
-      .then(j => j ? { ip: (j.ip || '').toString().slice(0,64), ip_country: (j.country || '').toString().slice(0,4) } : { ip:'', ip_country:'' })
-      .catch(() => ({ ip:'', ip_country:'' }));
-    return ipPromise;
-  }
-  fetchIpInfo();
 
   // ── Health check on page load ──────────────────────────────
   fetch(WAITLIST_URL, { method: 'GET', mode: 'cors' })
@@ -2074,12 +2060,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       button.textContent = 'Subscribing…';
     }
 
-    // Race ipapi.co against a 1.5s timeout so the form never blocks on a slow third party.
-    const ipInfo = await Promise.race([
-      fetchIpInfo(),
-      new Promise(resolve => setTimeout(() => resolve({ ip:'', ip_country:'' }), 1500))
-    ]);
-
     // The iOS / Android / Either picker was a waitlist question; both apps
     // are live, so the platform is read from the device instead.
     const UA = navigator.userAgent || '';
@@ -2087,7 +2067,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
     const payload = {
       email: v,
-      name: (nameEl && nameEl.value || '').trim().slice(0, 80),
       platform: platform,
       source: 'misersavings.com' + (location.pathname || '/'),
       user_agent: navigator.userAgent,
@@ -2102,8 +2081,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       fbclid:       URL_PARAMS.get('fbclid')       || '',
       gclid:        URL_PARAMS.get('gclid')        || '',
       time_on_page_ms: Math.max(0, Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - PAGE_LOADED_AT)),
-      ip: ipInfo.ip,
-      ip_country: ipInfo.ip_country,
       'cf-turnstile-response': turnstileToken
     };
 
