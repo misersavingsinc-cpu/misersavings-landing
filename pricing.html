@@ -380,6 +380,21 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 .free-list { columns: 2; column-gap: 32px; list-style: none; margin: 4px 0 14px; }
 .free-list li { font-size: 15px; color: rgba(28,61,43,0.85); padding: 4px 0; break-inside: avoid; }
 .free-list li::before { content: "$0"; font-weight: 800; color: var(--sg); margin-right: 10px; font-size: 13px; }
+/* Phones (2026-11-28): the 4-column tables needed sideways scrolling and hid
+   "Debited from checking". Each row becomes a small card instead: the amount
+   as its heading, then one labelled line per figure. */
+@media (max-width: 600px) {
+  .legal-inner { padding: 32px 20px; }
+  .table-scroll { overflow-x: visible; }
+  .p-table { min-width: 0; margin: 8px 0 14px; }
+  .p-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .p-table, .p-table tbody, .p-table tr, .p-table td { display: block; width: 100%; }
+  .p-table tr { padding: 14px 0; border-bottom: 0.5px solid rgba(28,61,43,0.14); }
+  .p-table td { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border: 0; text-align: right; }
+  .p-table td::before { content: attr(data-label); text-align: left; color: rgba(28,61,43,0.6); font-size: 14px; }
+  .p-table td:first-child { display: block; text-align: left; font-size: 17px; padding-bottom: 6px; }
+  .p-table td:first-child::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7A5B10; margin-bottom: 2px; }
+}
 @media (max-width: 680px) {
   .fee-card { padding: 28px 24px; }
   .fee-card .fee-big { font-size: 34px; }
@@ -433,11 +448,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
           <tr><th scope="col">Lands in savings</th><th scope="col">Fee</th><th scope="col">Debited from checking</th><th scope="col">Fee as share</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>$50</strong> (smallest minimum)</td><td>$1.50</td><td>$51.50</td><td>3.0%</td></tr>
-          <tr><td><strong>$100</strong></td><td>$3.00</td><td>$103.00</td><td>3.0%</td></tr>
-          <tr><td><strong>$200</strong></td><td>$5.00</td><td>$205.00</td><td>2.5%</td></tr>
-          <tr><td><strong>$500</strong> (scheduled maximum)</td><td>$5.00</td><td>$505.00</td><td>1.0%</td></tr>
-          <tr><td><strong>$1,000</strong> (Add money maximum)</td><td>$5.00</td><td>$1,005.00</td><td>0.5%</td></tr>
+          <tr><td data-label="Lands in savings"><strong>$50</strong> (smallest minimum)</td><td data-label="Fee">$1.50</td><td data-label="Debited from checking">$51.50</td><td data-label="Fee as share">3.0%</td></tr>
+          <tr><td data-label="Lands in savings"><strong>$100</strong></td><td data-label="Fee">$3.00</td><td data-label="Debited from checking">$103.00</td><td data-label="Fee as share">3.0%</td></tr>
+          <tr><td data-label="Lands in savings"><strong>$200</strong></td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$205.00</td><td data-label="Fee as share">2.5%</td></tr>
+          <tr><td data-label="Lands in savings"><strong>$500</strong> (scheduled maximum)</td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$505.00</td><td data-label="Fee as share">1.0%</td></tr>
+          <tr><td data-label="Lands in savings"><strong>$1,000</strong> (Add money maximum)</td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$1,005.00</td><td data-label="Fee as share">0.5%</td></tr>
         </tbody>
       </table>
     </div>
@@ -451,9 +466,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
           <tr><th scope="col">You skip each week</th><th scope="col">Saved in a year</th><th scope="col">Fees in a year</th><th scope="col">Fee as share</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>$50</strong></td><td>$2,600</td><td>$78</td><td>3.0%</td></tr>
-          <tr><td><strong>$100</strong></td><td>$5,200</td><td>$156</td><td>3.0%</td></tr>
-          <tr><td><strong>$200</strong></td><td>$10,400</td><td>$260</td><td>2.5%</td></tr>
+          <tr><td data-label="You skip each week"><strong>$50</strong></td><td data-label="Saved in a year">$2,600</td><td data-label="Fees in a year">$78</td><td data-label="Fee as share">3.0%</td></tr>
+          <tr><td data-label="You skip each week"><strong>$100</strong></td><td data-label="Saved in a year">$5,200</td><td data-label="Fees in a year">$156</td><td data-label="Fee as share">3.0%</td></tr>
+          <tr><td data-label="You skip each week"><strong>$200</strong></td><td data-label="Saved in a year">$10,400</td><td data-label="Fees in a year">$260</td><td data-label="Fee as share">2.5%</td></tr>
         </tbody>
       </table>
     </div>
