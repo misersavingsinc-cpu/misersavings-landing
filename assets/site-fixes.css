@@ -29,3 +29,13 @@
 @media (min-width: 1232px) {
   nav { padding-left: calc((100vw - 1152px) / 2) !important; padding-right: calc((100vw - 1152px) / 2) !important; }
 }
+
+/* Mobile review 3 (2026-11-28): small tap targets and a cramped blog table. */
+.contact-value a { display: inline-block; padding-block: 12px; }
+.back-link { display: inline-block; padding-block: 12px; }
+@media (max-width: 600px) {
+  .post-inner { padding: 32px 20px; }
+  .post-inner table th, .post-inner table td { padding: 9px 6px; font-size: 13px; }
+  .post-inner table th { letter-spacing: 0.04em; font-size: 10px; }
+  .post-inner table td:first-child, .post-inner table th:first-child { padding-left: 10px; }
+}
