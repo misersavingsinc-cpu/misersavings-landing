@@ -1,0 +1,24 @@
+/* Shared fixes for every page except the homepage (2026-11-28 mobile
+   review). Loaded next to assets/nav-fold.js. */
+
+/* Footer links were 21px tall to tap; 44px now, same look. */
+.footer-links-row a { display: inline-block; padding-block: 12px; }
+.footer-social a { display: inline-block; padding-block: 12px; }
+
+/* Phones: the page title's eyebrow sat right under the two-row header. */
+@media (max-width: 760px) {
+  .legal-hero { padding-top: 136px !important; }
+}
+
+/* FAQ: a list of the questions at the top, each linking to its answer. */
+.faq-index { margin: 4px 0 36px; padding: 20px 22px; border-radius: 14px;
+  background: rgba(28,61,43,0.05); border: 1px solid rgba(28,61,43,0.1); }
+.faq-index h2 { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #7A5B10; }
+.faq-index ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 28px; }
+.faq-index li { break-inside: avoid; }
+.faq-index a { display: block; padding: 7px 0; font-size: 15px; line-height: 1.35;
+  color: #2E6B45; text-decoration: none; font-weight: 600; }
+.faq-index a:hover { text-decoration: underline; }
+.faq-anchor { display: block; position: relative; top: -128px; visibility: hidden; }
+@media (max-width: 640px) { .faq-index ol { columns: 1; } }

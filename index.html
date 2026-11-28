@@ -1274,6 +1274,20 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
    links reach 44px tall. */
 .foot-links a{padding-block:12px}
 .wl-foot a{display:inline-block;padding-block:12px}
+
+/* Small phones: the email field was squeezed to "you@wherever" next to the
+   Subscribe button; the button goes under the field instead. */
+@media (max-width: 420px){
+  .wl-emailrow{flex-direction:column}
+  .wl-emailrow button{width:100%;min-height:48px}
+}
+
+/* Phones: the Quit Companion phone sat above its heading; the heading now
+   comes first, as in every other section. */
+@media (max-width: 960px){ #quit .groups-phone-wrap{order:0} }
+
+/* Phones: the live demo label wrapped and left "DEMO" alone on a line. */
+@media (max-width: 420px){ .vc-label .vc-extra{display:none} }
 .foot-social a{display:inline-block;padding-block:12px}
 </style>
 </head>
@@ -1682,7 +1696,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
     <p class="vh">In the demo, eight skips over one week add up to $160, 64% of a $250 goal.</p>
     <div class="vault-counter vault-counter-lt" id="vaultCounter" aria-hidden="true">
-      <div class="vc-label"><span class="live-dot"></span> Goal · Weekend away · Live demo</div>
+      <div class="vc-label"><span class="live-dot"></span> Goal · Weekend away<span class="vc-extra"> · Live demo</span></div>
       <div class="vc-num" id="vcNum"><span class="d">$</span><span id="vcDol">0</span><span class="cents">.00</span></div>
       <div class="vc-sub" id="vcSub">Waiting for first skip…</div>
       <div class="vc-pb"><div class="vc-pf" id="vcPf"></div></div>
@@ -1949,7 +1963,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <strong>MiserSavings Inc.</strong> · Austin, TX<br>
       © 2026 MiserSavings Inc. All rights reserved.
       <br><br>
-      <span style="opacity:0.85">Miser is a financial technology company, not a bank, and gives you no balance to spend. ACH transfers between your linked checking and savings accounts are run by our payment partner, Modern Treasury, and its partner bank, Cross River Bank, through an account opened in your name; while a transfer is in process the funds are held by that bank, not by Miser. Bank linking is provided by a regulated third-party data network. A service fee of 3% of each transfer, added on top, applies to each savings transfer (never more than $5 on one transfer); the final fee schedule is shown in full and requires your explicit acceptance before any money moves. Miser does not provide investment, tax, or legal advice. See <a href="terms.html" style="color:inherit;text-decoration:underline">Terms</a> and <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a> for full details.</span>
+      <span style="opacity:0.85">Miser is a financial technology company, not a bank, and gives you no balance to spend. ACH transfers between your linked checking and savings accounts are run by our payment partner, Modern Treasury, and its partner bank, Cross River Bank, through an account opened in your name; while a transfer is in process the funds are held by that bank, not by Miser. Bank linking is provided by a regulated third-party data network. A service fee of 3% of each transfer, added on top, applies to each savings transfer (never more than $5 on one transfer); the fee is shown in full and needs your explicit acceptance before any money moves. Miser does not provide investment, tax, or legal advice. See <a href="terms.html" style="color:inherit;text-decoration:underline">Terms</a> and <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a> for full details.</span>
     </div>
   </div>
 </footer>
