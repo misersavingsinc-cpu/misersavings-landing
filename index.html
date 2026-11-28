@@ -1305,6 +1305,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 /* Phones: the live demo label wrapped and left "DEMO" alone on a line. */
 @media (max-width: 420px){ .vc-label .vc-extra{display:none} }
 .foot-social a{display:inline-block;padding-block:12px}
+/* Phones: keep the two section labels on one line, and stack the Follow links. */
+@media (max-width: 420px){
+  .how-demo-head .eyebrow, .wl .rule-pair .eyebrow{white-space:nowrap}
+  .how-demo-head .rule, .wl .rule-pair > span:not(.eyebrow){flex:0 0 20px !important}
+}
+@media (max-width: 360px){ .wl .rule-pair > span:not(.eyebrow){display:none} }
+@media (max-width: 600px){
+  .foot-social{flex-direction:column;align-items:flex-start !important;gap:0 !important}
+  .foot-social > span{margin-bottom:2px}
+  .foot-social a{padding-block:10px}
+}
 </style>
 </head>
 <body>

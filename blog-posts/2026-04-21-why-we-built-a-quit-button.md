@@ -45,7 +45,7 @@ Small, physical, a little silly. That's on purpose. A craving usually lasts a fe
 Because the money was always attached to the habit. A $20-a-day habit is $7,300 a year, and almost nobody quits for $7,300. People quit for their lungs, their sleep, their family, their bank balance at the end of the month. Miser just makes sure that when you do, the money has somewhere to go that isn't back into the habit.
 
 <div class="callout">
-<strong>Quit Companion is in the app now.</strong> Set it up from the Goals tab or in Settings. If it helped, or if something about it felt wrong, tell us at support@misersavings.com. A person reads every message.
+<strong>Quit Companion is in the app now.</strong> Set it up from the Goals tab or in Settings. If it helped, or if something about it felt wrong, tell us at <a href="mailto:support@misersavings.com">support@misersavings.com</a>. A person reads every message.
 </div>
 
 The thing you quit becomes the thing you keep.
