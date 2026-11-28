@@ -1046,6 +1046,11 @@ footer.site .wm{margin-bottom:8px}
   letter-spacing:0.12em;text-transform:uppercase;color:rgba(237,232,208,0.7)}
 .foot-links a{white-space:nowrap}
 .foot-links a:hover{color:var(--pch)}
+/* Support email: its own line under the blurb, in normal case, not one more
+   uppercase item in the link row (2026-11-28). */
+.foot-contact{margin-top:10px;font-size:13px;color:rgba(237,232,208,0.7)}
+.foot-contact a{color:var(--gld);text-decoration:none;font-weight:600}
+.foot-contact a:hover{text-decoration:underline}
 @media(max-width:760px){
   .foot-links{justify-content:center;gap:16px 20px;font-size:11px;letter-spacing:0.1em}
 }
@@ -1916,6 +1921,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <a class="wm" href="#top" aria-label="Miser home">mı<span class="d">$</span>er</a>
       <div class="foot-tag">Skip · Save · Stack</div>
       <p class="foot-blurb">A quieter way to save. Built for the moments you almost spent.</p>
+      <p class="foot-contact">Questions? <span id="footEmail"></span></p>
     </div>
     <div class="foot-links">
       <a href="#how">How it works</a>
@@ -1932,7 +1938,6 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <a href="privacy.html">Privacy</a>
       <a href="delete-account.html">Delete account</a>
       <a href="accessibility.html">Accessibility</a>
-      <span id="footEmail"></span>
     </div>
     <div class="foot-social" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:18px;align-items:center">
       <span style="font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:rgba(200,168,32,1)">Follow</span>
