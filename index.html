@@ -371,6 +371,18 @@ nav.site .inner{
   .hero-wl{max-width:none}
   .hero-wl .btn-gold{width:100%;justify-content:center}
 }
+/* ─── Store buttons (launch 2026-11-27) ───────────────────── */
+.store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.store-btns.center{justify-content:center;margin:6px 0 26px}
+.store-btn{display:inline-flex;flex-direction:column;justify-content:center;min-width:170px;
+  padding:10px 20px;border-radius:12px;background:var(--gld);color:var(--dg);text-decoration:none;
+  line-height:1.1;transition:transform .15s,box-shadow .2s}
+a.store-btn,a.store-btn:visited,a.store-btn:hover,a.store-btn span{color:var(--dg,#1C3D2B)!important}
+.store-btn .sb-small{font-size:11px;font-weight:700;letter-spacing:0.04em}
+.store-btn .sb-big{font-size:19px;font-weight:900;letter-spacing:-0.01em}
+.store-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,0.25)}
+.store-btn:focus-visible{outline:2px solid var(--pch,#ede8d0);outline-offset:3px}
+@media (max-width:560px){.store-btn{flex:1 1 150px;min-width:0}}
 .btn-gold{
   display:inline-flex;align-items:center;gap:10px;
   background:var(--gld);color:var(--dg);
@@ -1459,31 +1471,29 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <li><a href="pricing.html">Pricing</a></li>
       <li><a href="blog/">Blog</a></li>
     </ul>
-    <a href="#waitlist" class="nav-cta">Join our community</a>
+    <a href="#download" class="nav-cta">Get the app</a>
   </div>
 </nav>
 <main id="main">
 
 <!-- ═══════ HERO ═══════ -->
 <section class="hero gui-dk" id="top">
+  <span id="download" aria-hidden="true"></span>
   <div class="hero-inner">
 
     <div class="hero-left reveal in">
       <h1>Break the habit. <em>Keep the money.</em></h1>
       <p class="lead">Skip the latte, the takeout, the 1am cart. Log it in three taps and that amount moves from your checking to your own savings account. Your bank, your accounts. Miser is not a bank and gives you no balance to spend. Available only in the United States.</p>
-      <form class="hero-wl" id="heroWl" autocomplete="on" novalidate>
-        <div class="hero-wl-row">
-          <input type="email" id="heroWlEmail" placeholder="you@wherever.com"
-                 aria-label="Email address" autocomplete="email" aria-required="true" data-clarity-mask="True">
-          <button type="submit" class="btn-gold">Join the list →</button>
-        </div>
-        <p class="hero-wl-note">Coming to the App Store · we&rsquo;ll email you when it&rsquo;s live · no spam, no card.</p>
-      </form>
+      <div class="store-btns">
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></a>
+      </div>
+      <p class="hero-wl-note">Free to download · iPhone and Android · US only</p>
       <div class="hero-ctas">
         <a href="#how" class="btn-outline-lt">See how it works</a>
       </div>
       <div style="margin-top:14px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(237,232,208,0.7)">
-        iOS first · Android coming soon
+        Now on iPhone and Android
       </div>
       <div class="hero-foot" style="letter-spacing:0.22em;text-transform:uppercase;font-weight:800;font-size:11px;color:rgba(237,232,208,0.7)">
         <span>Skip it</span>
@@ -1744,11 +1754,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
   <div class="wl reveal">
     <div class="rule-pair" style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px">
       <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
-      <span class="eyebrow lt">Coming to the App Store</span>
+      <span class="eyebrow lt">Now on iPhone and Android</span>
       <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
     </div>
     <h2 class="h-section">Be part of <span aria-hidden="true">Mi<span class="d">$</span>er.</span><span class="vh">Miser.</span></h2>
-    <p class="lead">Savings tips, product updates, and an email the day Miser is on the App Store.</p>
+    <p class="lead">Get Miser free on the App Store or Google Play. Want savings tips and product updates too? Leave your email.</p>
+    <div class="store-btns center">
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></a>
+      </div>
 
     <div class="wl-form-wrap" id="wlFormWrap">
       <form class="wl-form" id="wlForm" autocomplete="on" novalidate>
@@ -1774,11 +1788,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
            data-action="waitlist"
            data-appearance="interaction-only"></div>
       <div class="wl-foot">
-        <span>iOS first · Android next</span>
+        <span>iPhone and Android</span>
         <span class="dot" aria-hidden="true">·</span>
         <span>US residents, 18+</span>
         <span class="dot" aria-hidden="true">·</span>
-        <span>We'll email you savings tips, product updates and a note when Miser is on the App Store · unsubscribe anytime</span>
+        <span>We'll email you savings tips and product updates · unsubscribe anytime</span>
         <span class="dot" aria-hidden="true">·</span>
         <span>By joining, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>
       <a href="accessibility.html">Accessibility</a></span>
@@ -1793,8 +1807,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
         <div class="wm-lbl">Per transfer, nothing else</div>
       </div>
       <div class="wl-meta-card">
-        <div class="wm-num">iOS first</div>
-        <div class="wm-lbl">Android next</div>
+        <div class="wm-num">iPhone + Android</div>
+        <div class="wm-lbl">Free to download</div>
       </div>
       <div class="wl-meta-card">
         <div class="wm-num">Austin</div>
@@ -1809,7 +1823,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
     <div class="wl-success" id="wlSuccess" role="status" aria-live="polite">
       <div class="wl-check">✓</div>
       <h3>You're on the list.</h3>
-      <p>We'll email <span class="email" id="wlEmailEcho">you@wherever.com</span> when Miser is on the App Store.</p>
+      <p>We'll send savings tips and product updates to <span class="email" id="wlEmailEcho">you@wherever.com</span>.</p>
     </div>
   </div>
 </section>
@@ -1830,7 +1844,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <a href="#groups">Groups</a>
       <a href="pricing.html">Pricing</a>
       <a href="blog/">Blog</a>
-      <a href="#waitlist">Join our community</a>
+      <a href="#download">Get the app</a>
+      <a href="#waitlist">Newsletter</a>
       <a href="faq.html">FAQ</a>
       <a href="about.html">About</a>
       <a href="terms.html">Terms</a>
@@ -2096,6 +2111,12 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
 <script>
+/* ─── Store button clicks ───────────────────────────────── */
+document.querySelectorAll('.store-btn').forEach(function(a){
+  a.addEventListener('click', function(){
+    try { if (typeof gtag === 'function') gtag('event', 'store_click', { event_category:'download', event_label:a.dataset.store }); } catch(_){}
+  });
+});
 /* ─── Hero waitlist hand-off ─────────────────────────────────
    The hero form does NOT submit. It validates the address,
    copies it into the real #waitlist form and scrolls the user
