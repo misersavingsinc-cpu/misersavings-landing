@@ -50,7 +50,7 @@ This approach has a cost. There are things a more data-rich Miser could do that 
 If user research ever shows us that those features would genuinely help people save more, and that we can implement them in a way people are comfortable with, we'll revisit the decision. We won't pretend this is the only right answer. It's a deliberate choice with trade-offs, and we wanted to be straight about it.
 
 <div class="callout">
-<strong>For the full picture:</strong> read our privacy policy at misersavings.com/privacy. If anything there is unclear or if you have questions about what data we hold, email us at support@misersavings.com. We'll answer directly.
+<strong>For the full picture:</strong> read our <a href="/privacy.html">privacy policy</a>. If anything there is unclear or if you have questions about what data we hold, email us at <a href="mailto:support@misersavings.com">support@misersavings.com</a>. We'll answer directly.
 </div>
 
 The savings app that knows the least about you is still a savings app. We think that's fine.

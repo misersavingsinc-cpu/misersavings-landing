@@ -54,7 +54,7 @@ The guilt is gone too. Miser never tells you that you failed, blew it, or went o
 We think shame is the main reason people stop opening money apps. You can't save with a tool you avoid looking at.
 
 <div class="callout">
-<p><strong>Who this isn't for.</strong> If you want an app that reads every transaction and moves money without you doing anything, Miser will feel like work, because logging the skip is the point. If you're a spreadsheet person with a weekly budget ritual that works, keep it. And Miser is new. Some things will break. When they do, write to us at support@misersavings.com. A person reads every message.</p>
+<p><strong>Who this isn't for.</strong> If you want an app that reads every transaction and moves money without you doing anything, Miser will feel like work, because logging the skip is the point. If you're a spreadsheet person with a weekly budget ritual that works, keep it. And Miser is new. Some things will break. When they do, write to us at <a href="mailto:support@misersavings.com">support@misersavings.com</a>. A person reads every message.</p>
 </div>
 
 Take all of that out and what's left is small on purpose. You catch the purchase. You skip it. The money goes toward a goal you picked: a trip, a buffer, the thing you're quitting. Once enough of it is locked, it moves to your savings.
