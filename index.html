@@ -113,7 +113,7 @@
       "description": "Miser is a behavioral microsavings app. Users log impulse purchases they chose not to make; once the locked total reaches the user's transfer minimum ($50, $100 or $200) and 7 days have passed since the last transfer, Miser batches those logged amounts and initiates a single ACH transfer from the user's checking to their own savings account. Users may also add money to a goal on demand, which starts its own transfer. Free to download.",
       "applicationCategory": "FinanceApplication",
       "applicationSubCategory": "Personal Finance",
-      "operatingSystem": "iOS",
+      "operatingSystem": "iOS, Android",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -122,7 +122,7 @@
       },
       "publisher": { "@id": "https://misersavings.com/#organization" },
       "inLanguage": "en-US",
-      "availableOnDevice": "iPhone",
+      "availableOnDevice": ["iPhone", "Android phone"],
       "featureList": [
         "Log impulse-buy skips in three taps",
         "ACH transfer from checking to your own savings account once your transfer minimum is locked and 7 days have passed, plus Add money on demand",
@@ -134,7 +134,7 @@
         "AI savings coach that spots patterns in the skips you log"
       ],
       "countryOfOrigin": "US",
-      "releaseNotes": "iOS first. Android in development. Available to US residents 18+."
+      "releaseNotes": "On the App Store and Google Play. Available to US residents 18+."
     }
   ]
 }
@@ -152,7 +152,10 @@
   --fn:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden;width:100%}
+html{scroll-behavior:smooth;overflow-x:hidden;width:100%;scroll-padding-top:80px}
+/* The nav wraps to two rows under 760px (about 110px tall), so in-page
+   links need more clearance or the section eyebrow lands under it. */
+@media(max-width:760px){html{scroll-padding-top:124px}}
 body{
   font-family:var(--fn);background:var(--pch);color:var(--dg);
   line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -387,15 +390,25 @@ nav.site .inner{
 /* ─── Store buttons (launch 2026-11-27) ───────────────────── */
 .store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .store-btns.center{justify-content:center;margin:6px 0 26px}
-.store-btn{display:inline-flex;flex-direction:column;justify-content:center;min-width:170px;
-  padding:10px 20px;border-radius:12px;background:var(--gld);color:var(--dg);text-decoration:none;
-  line-height:1.1;transition:transform .15s,box-shadow .2s}
-a.store-btn,a.store-btn:visited,a.store-btn:hover,a.store-btn span{color:var(--dg,#1C3D2B)!important}
-.store-btn .sb-small{font-size:11px;font-weight:700;letter-spacing:0.04em}
-.store-btn .sb-big{font-size:19px;font-weight:900;letter-spacing:-0.01em}
-.store-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,0.25)}
-.store-btn:focus-visible{outline:2px solid var(--pch,#ede8d0);outline-offset:3px}
-@media (max-width:560px){.store-btn{flex:1 1 150px;min-width:0}}
+/* Store badges (2026-11-28): black badge with the Apple and Google Play
+   logos, the shape people recognise from every other app's site. */
+.store-btn{display:inline-flex;flex-direction:row;align-items:center;gap:10px;min-width:176px;height:56px;
+  padding:0 18px 0 14px;border-radius:12px;background:#000;border:1px solid #A6A6A6;text-decoration:none;
+  line-height:1.05;transition:transform .15s,box-shadow .2s,border-color .2s}
+a.store-btn,a.store-btn:visited,a.store-btn:hover,a.store-btn span{color:#fff!important}
+.store-btn .sb-logo{flex:0 0 auto;width:26px;height:26px;fill:#fff}
+.store-btn .sb-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.store-btn .sb-small{font-size:11px;font-weight:500;letter-spacing:0.01em}
+.store-btn .sb-big{font-size:21px;font-weight:600;letter-spacing:-0.02em}
+.store-btn:hover{transform:translateY(-1px);border-color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+.store-btn:focus-visible{outline:2px solid var(--gld,#C8A820);outline-offset:3px}
+.store-btn .sb-small,.store-btn .sb-big{white-space:nowrap}
+/* Phones: one badge per row, full width, so each is a big tap target and
+   "Google Play" never wraps. */
+@media (max-width:560px){
+  .store-btns{flex-direction:column;gap:10px}
+  .store-btn{width:100%;min-width:0;justify-content:center}
+}
 .btn-gold{
   display:inline-flex;align-items:center;gap:10px;
   background:var(--gld);color:var(--dg);
@@ -452,15 +465,16 @@ a.store-btn,a.store-btn:visited,a.store-btn:hover,a.store-btn span{color:var(--d
   .hero{padding:112px 20px 80px}
   .hero-inner{grid-template-columns:1fr;gap:48px}
   .hero-right{min-height:560px}
-  /* phones: show the app before the sign-up form */
+  /* phones: the store buttons come straight after the pitch, before the
+     phone image, so the first screen offers a way to install. */
   .hero-inner{display:flex;flex-direction:column;gap:0}
   .hero-left{display:contents}
   .hero-left > h1{order:1}
-  .hero-left > .lead{order:2}
-  .hero-right{order:3;min-height:0;margin:36px 0 40px}
-  .hero-left > .hero-wl{order:4;margin-top:0}
-  .hero-left > .hero-ctas{order:5}
-  .hero-left > div:not(.hero-ctas){order:6}
+  .hero-left > .lead{order:2;margin-bottom:24px}
+  .hero-left > .store-btns{order:3}
+  .hero-left > .hero-wl-note{order:4}
+  .hero-right{order:5;min-height:0;margin:36px 0 32px}
+  .hero-left > .hero-ctas{order:6}
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -1213,6 +1227,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 <!-- ═══════ DUOTONE ICON LIBRARY ═══════ -->
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
   <defs>
+    <!-- Store logos for the download badges -->
+    <symbol id="logo-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="logo-play" viewBox="0 0 24 24"><path fill="#FBBC04" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#4285F4" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#34A853" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#EA4335" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></symbol>
     <!-- Style note: stroke = dark green (currentColor or #1C3D2B), accent fills = gold #C8A820. -->
     <!-- Lifestyle / goal icons -->
     <symbol id="i-fish" viewBox="0 0 24 24">
@@ -1491,29 +1508,18 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
 <!-- ═══════ HERO ═══════ -->
 <section class="hero gui-dk" id="top">
-  <span id="download" aria-hidden="true"></span>
   <div class="hero-inner">
 
     <div class="hero-left reveal in">
       <h1>Break the habit. <em>Keep the money.</em></h1>
       <p class="lead">Skip the latte, the takeout, the 1am cart. Log it in three taps and that amount moves from your checking to your own savings account. Your bank, your accounts. Miser is not a bank and gives you no balance to spend. Available only in the United States.</p>
       <div class="store-btns">
-        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></a>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></a>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener" aria-label="Download on the App Store"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></span></a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener" aria-label="Get it on Google Play"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></span></a>
       </div>
       <p class="hero-wl-note">Free to download · iPhone and Android · US only</p>
       <div class="hero-ctas">
         <a href="#how" class="btn-outline-lt">See how it works</a>
-      </div>
-      <div style="margin-top:14px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(237,232,208,0.7)">
-        Now on iPhone and Android
-      </div>
-      <div class="hero-foot" style="letter-spacing:0.22em;text-transform:uppercase;font-weight:800;font-size:11px;color:rgba(237,232,208,0.7)">
-        <span>Skip it</span>
-        <span class="dot" aria-hidden="true"> · </span>
-        <span>It adds up</span>
-        <span class="dot" aria-hidden="true"> · </span>
-        <span>It moves</span>
       </div>
     </div>
 
@@ -1780,7 +1786,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
 
 <!-- ═══════ WAITLIST ═══════ -->
-<section class="wl-section dk gui-dk" id="waitlist">
+<section class="wl-section dk gui-dk" id="download">
+  <span id="waitlist" aria-hidden="true"></span>
   <div class="wl reveal">
     <div class="rule-pair" style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px">
       <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
@@ -1790,8 +1797,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
     <h2 class="h-section">Be part of <span aria-hidden="true">Mi<span class="d">$</span>er.</span><span class="vh">Miser.</span></h2>
     <p class="lead">Get Miser free on the App Store or Google Play. Want savings tips and product updates too? Leave your email.</p>
     <div class="store-btns center">
-        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></a>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></a>
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener" aria-label="Download on the App Store"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></span></a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener" aria-label="Get it on Google Play"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></span></a>
       </div>
 
     <div class="wl-form-wrap" id="wlFormWrap">
@@ -1799,13 +1806,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
         <input type="text" id="wlName" placeholder="Name (optional)" aria-label="Name (optional)" autocomplete="name" maxlength="80" data-clarity-mask="True">
         <div class="wl-emailrow">
           <input type="email" id="wlEmail" placeholder="you@wherever.com" aria-label="Email address" autocomplete="email" aria-required="true" data-clarity-mask="True">
-          <button type="submit">Join →</button>
-        </div>
-        <div class="wl-platform" role="radiogroup" aria-label="Which platform are you on">
-          <span class="wl-platform-label" aria-hidden="true">I'm on</span>
-          <label><input type="radio" name="wlPlatform" value="ios" checked aria-label="iOS"><span aria-hidden="true"> iOS</span></label>
-          <label><input type="radio" name="wlPlatform" value="android" aria-label="Android"><span aria-hidden="true"> Android</span></label>
-          <label><input type="radio" name="wlPlatform" value="either" aria-label="Either"><span aria-hidden="true"> Either</span></label>
+          <button type="submit">Subscribe</button>
         </div>
       </form>
       <!-- Cloudflare Turnstile — public sitekey. Secret lives in Apps Script Script Properties as TURNSTILE_SECRET. -->
@@ -1824,8 +1825,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
         <span class="dot" aria-hidden="true">·</span>
         <span>We'll email you savings tips and product updates · unsubscribe anytime</span>
         <span class="dot" aria-hidden="true">·</span>
-        <span>By joining, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>
-      <a href="accessibility.html">Accessibility</a></span>
+        <span>By subscribing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a></span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span><a href="accessibility.html">Accessibility</a></span>
       </div>
       <div class="wl-error" id="wlError" role="alert" aria-live="assertive"></div>
     </div>
@@ -1852,7 +1854,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
     <div class="wl-success" id="wlSuccess" role="status" aria-live="polite">
       <div class="wl-check">✓</div>
-      <h3>You're on the list.</h3>
+      <h3>You're subscribed.</h3>
       <p>We'll send savings tips and product updates to <span class="email" id="wlEmailEcho">you@wherever.com</span>.</p>
     </div>
   </div>
@@ -1892,10 +1894,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <a href="https://x.com/misersavings" rel="me noopener" target="_blank" aria-label="Miser on X" style="font-size:13px;color:rgba(237,232,208,0.78);text-decoration:none;letter-spacing:0.02em">X <span style="opacity:0.5">@misersavings</span><span class="vh"> (opens in a new window)</span></a>
     </div>
     <div class="foot-legal">
-      <strong>MiserSavings Inc.</strong> · Austin, TX · Launching 2026<br>
+      <strong>MiserSavings Inc.</strong> · Austin, TX<br>
       © 2026 MiserSavings Inc. All rights reserved.
       <br><br>
-      <span style="opacity:0.85">mi$er is a financial technology company, not a bank, and gives you no balance to spend. ACH transfers between your linked checking and savings accounts are run by our payment partner, Modern Treasury, and its partner bank, Cross River Bank, through an account opened in your name; while a transfer is in process the funds are held by that bank, not by Miser. Bank linking is provided by a regulated third-party data network. A service fee of 3% of each transfer, added on top, applies to each savings transfer (never more than $5 on one transfer); the final fee schedule is shown in full and requires your explicit acceptance before any money moves. mi$er does not provide investment, tax, or legal advice. See <a href="terms.html" style="color:inherit;text-decoration:underline">Terms</a> and <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a> for full details.</span>
+      <span style="opacity:0.85">Miser is a financial technology company, not a bank, and gives you no balance to spend. ACH transfers between your linked checking and savings accounts are run by our payment partner, Modern Treasury, and its partner bank, Cross River Bank, through an account opened in your name; while a transfer is in process the funds are held by that bank, not by Miser. Bank linking is provided by a regulated third-party data network. A service fee of 3% of each transfer, added on top, applies to each savings transfer (never more than $5 on one transfer); the final fee schedule is shown in full and requires your explicit acceptance before any money moves. Miser does not provide investment, tax, or legal advice. See <a href="terms.html" style="color:inherit;text-decoration:underline">Terms</a> and <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a> for full details.</span>
     </div>
   </div>
 </footer>
@@ -2061,7 +2063,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if(button){
       button.disabled = true;
       button.dataset.original = button.textContent;
-      button.textContent = 'Joining…';
+      button.textContent = 'Subscribing…';
     }
 
     // Race ipapi.co against a 1.5s timeout so the form never blocks on a slow third party.
@@ -2070,8 +2072,10 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       new Promise(resolve => setTimeout(() => resolve({ ip:'', ip_country:'' }), 1500))
     ]);
 
-    const checkedRadio = form.querySelector('input[name="wlPlatform"]:checked');
-    const platform = checkedRadio ? checkedRadio.value : 'ios';
+    // The iOS / Android / Either picker was a waitlist question; both apps
+    // are live, so the platform is read from the device instead.
+    const UA = navigator.userAgent || '';
+    const platform = /android/i.test(UA) ? 'android' : (/iphone|ipad|ipod/i.test(UA) ? 'ios' : 'either');
 
     const payload = {
       email: v,
@@ -2117,7 +2121,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       console.error('[waitlist] submit failed:', err);
       if (button) {
         button.disabled = false;
-        button.textContent = button.dataset.original || 'Join →';
+        button.textContent = button.dataset.original || 'Subscribe';
       }
       try { if (window.turnstile) window.turnstile.reset(); } catch(_){}
       const msg = String(err && err.message || err);
@@ -2147,6 +2151,24 @@ document.querySelectorAll('.store-btn').forEach(function(a){
     try { if (typeof gtag === 'function') gtag('event', 'store_click', { event_category:'download', event_label:a.dataset.store }); } catch(_){}
   });
 });
+/* ─── "Get the app" goes straight to the right store on a phone ───
+   iPhone and Android visitors land on their store listing; everyone
+   else (desktop, iPad reporting as Mac) keeps #download, the section
+   with both buttons. */
+(function(){
+  var ua = navigator.userAgent || '';
+  var android = /android/i.test(ua), iphone = /iphone|ipod/i.test(ua);
+  if (!android && !iphone) return;
+  var store = android ? 'https://play.google.com/store/apps/details?id=com.misersavings.app'
+                      : 'https://apps.apple.com/us/app/id6763827599';
+  document.querySelectorAll('a.nav-cta[href="#download"], .foot-links a[href="#download"]').forEach(function(a){
+    a.href = store;
+    a.rel = 'noopener';
+    a.addEventListener('click', function(){
+      try { if (typeof gtag === 'function') gtag('event', 'store_click', { event_category:'download', event_label:(android ? 'android' : 'ios') + '_nav' }); } catch(_){}
+    });
+  });
+})();
 /* ─── Hero waitlist hand-off ─────────────────────────────────
    The hero form does NOT submit. It validates the address,
    copies it into the real #waitlist form and scrolls the user
@@ -2156,7 +2178,7 @@ document.querySelectorAll('.store-btn').forEach(function(a){
   var heroForm  = document.getElementById('heroWl');
   var heroEmail = document.getElementById('heroWlEmail');
   var wlEmail   = document.getElementById('wlEmail');
-  var wlSection = document.getElementById('waitlist');
+  var wlSection = document.getElementById('download');
   if(!heroForm || !heroEmail || !wlEmail || !wlSection) return;
 
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
