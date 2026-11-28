@@ -371,6 +371,13 @@ nav.site .inner{
   .hero-wl{max-width:none}
   .hero-wl .btn-gold{width:100%;justify-content:center}
 }
+/* ─── Store gallery: the App Store screenshots, swipeable ─── */
+.store-gallery{background:var(--dg);padding:40px 0 48px}
+.sg-inner{max-width:1280px;margin:0 auto}
+.sg-strip{list-style:none;margin:0;padding:0 max(24px,env(safe-area-inset-left,0px));display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(200,168,32,0.5) transparent}
+.sg-strip li{flex:0 0 auto;scroll-snap-align:start}
+.sg-strip img{display:block;width:clamp(190px,22vw,260px);height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,0.35)}
+.sg-strip:focus-visible{outline:2px solid var(--gld);outline-offset:4px}
 /* ─── Store buttons (launch 2026-11-27) ───────────────────── */
 .store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .store-btns.center{justify-content:center;margin:6px 0 26px}
@@ -1514,6 +1521,23 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
   </div>
 </section>
 
+
+<!-- ═══════ STORE GALLERY (App Store screenshots, 2026-11-27) ═══════ -->
+<section class="store-gallery" aria-label="Screens from the App Store listing">
+  <div class="sg-inner">
+    <ul class="sg-strip" tabindex="0">
+      <li><img src="/assets/store/01-home.webp" alt="It feels so good to be this cheap. Miser Home: $188.73 locked from 17 skips, $2,769.31 saved in all, a 23-day streak." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/02-skip.webp" alt="Didn't buy it? Log it. Three seconds. Logging a $6.50 coffee skip." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/03-receipt.webp" alt="Every skipped coffee lands in your savings. The skip confirmation: $6.50 going to the Japan trip goal." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/04-goals.webp" alt="Tight now. Japan later. Goals: New camera 74%, Japan trip 51%, Rainy day fund." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/05-group.webp" alt="Misers love company. A shared goal, Lisbon 2027, with three members." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/06-coach.webp" alt="A coach as tight as you are. A chat with the Miser AI coach." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/07-quit.webp" alt="Quit it. Pocket it. Quit Companion for cigarettes: 41 days free, $351.38 not spent." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/08-share.webp" alt="Brag about what you didn't buy. A shareable card." width="600" height="1298" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/store/09-rank.webp" alt="Bona fide cheapskate. Earned. The rank-struck screen." width="600" height="1298" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
+</section>
 
 <!-- ═══════ HOW IT WORKS ═══════ -->
 <section class="band pch gui-lt" id="how">
