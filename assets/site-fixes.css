@@ -39,3 +39,14 @@
   .post-inner table th { letter-spacing: 0.04em; font-size: 10px; }
   .post-inner table td:first-child, .post-inner table th:first-child { padding-left: 10px; }
 }
+
+/* Desktop review 3 (2026-11-28). */
+@media (min-width: 900px) {
+  /* Blog posts: the title column (820px) started 50px left of the 720px
+     article card; same width now so they line up. */
+  .post-hero-inner { max-width: 720px; }
+  /* Privacy, Terms and the other legal pages: plain paragraphs and list
+     items at 17px like Pricing, FAQ and About (were 15px). Paragraphs with
+     their own class or inline style keep their size. */
+  .legal-inner p:not([class]):not([style]), .legal-inner li { font-size: 17px; line-height: 1.65; }
+}
