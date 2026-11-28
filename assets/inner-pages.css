@@ -12,7 +12,7 @@
   .legal-meta { font-size: 17px; }
   .legal-inner { max-width: 780px; }
   .faq-a, .legal-inner p, .legal-inner li { font-size: 17px; line-height: 1.65; }
-  .p-note { font-size: 14px; }
+  .legal-inner .p-note { font-size: 14px; } /* beat '.legal-inner p' above, which made the footnotes 17px */
   .p-table { font-size: 16px; }
 }
 
