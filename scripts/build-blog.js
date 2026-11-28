@@ -40,7 +40,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const DEFAULT_AUTHOR = 'Magdalena, co-founder and CEO';
 const SITE_URL = 'https://misersavings.com';
-const OG_IMAGE = `${SITE_URL}/og-image.png`;
+const OG_IMAGE = `${SITE_URL}/og-image-v2.png`;
 const GA_ID = 'G-76HDNX2NG5';
 
 // ── marked renderer extensions ─────────────────────────────────────────────
