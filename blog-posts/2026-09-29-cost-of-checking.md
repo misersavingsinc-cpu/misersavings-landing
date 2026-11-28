@@ -1,7 +1,7 @@
 ---
 slug: cost-of-checking
 title: The quiet cost of *leaving money in checking*
-description: Most people keep more in checking than they need to. The difference between a checking balance and a savings account balance has a price. Here's what it actually costs.
+description: "Most people keep more in checking than they need. Money left in checking instead of savings has a price. Here's what it actually costs."
 date: 2026-09-29
 category: Numbers
 next: saving-as-a-moment

@@ -1,7 +1,7 @@
 ---
 slug: the-spending-loop
 title: Most of your spending isn't a choice. It's a *loop*.
-description: The hardest spending to cut isn't the splurge, it's the purchase you make on autopilot. Here's why those patterns run so deep, and what actually interrupts one.
+description: "Impulse spending runs on a loop: trigger, urge, purchase, regret. Here's where the loop is weakest, and the one moment you can actually break it."
 date: 2026-03-25
 category: Behavioral
 ---

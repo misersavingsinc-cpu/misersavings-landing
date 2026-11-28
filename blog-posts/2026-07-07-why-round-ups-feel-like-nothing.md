@@ -1,7 +1,7 @@
 ---
 slug: why-round-ups-feel-like-nothing
 title: Why round-ups *feel like nothing*
-description: Round-up apps automate saving without any willpower. So why do most people who use them feel like they're not really saving? The answer is in how money gets a story.
+description: "Round-up apps save without willpower, so why do most users feel like they're not really saving? The answer is in how money gets a story."
 date: 2026-07-07
 category: Behavioral
 next: shared-savings-goal

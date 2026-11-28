@@ -1,7 +1,7 @@
 ---
 slug: irregular-income-savings
 title: How to save when your *income isn't steady*
-description: Most saving advice assumes you know what's coming in each month. When income varies, the standard tools stop working. Here's a framework that doesn't require predictability.
+description: "Most saving advice assumes you know what's coming in each month. When income varies, the usual tools break. Here's a framework that copes."
 date: 2026-10-20
 category: Numbers
 next: spending-you-dont-remember

@@ -1,6 +1,7 @@
 ---
 slug: wrong-shape-of-advice
 title: Why *"cut your spending by 10%"* is the wrong shape of advice
+seoTitle: "Why \"spend 10% less\" is the wrong shape of advice"
 description: The advice to spend 10% less sounds actionable. It isn't. Why the shape of spending advice matters as much as the number in it.
 date: 2026-07-21
 category: Behavioral
