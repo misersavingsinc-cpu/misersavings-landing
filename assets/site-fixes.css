@@ -22,3 +22,10 @@
 .faq-index a:hover { text-decoration: underline; }
 .faq-anchor { display: block; position: relative; top: -128px; visibility: hidden; }
 @media (max-width: 640px) { .faq-index ol { columns: 1; } }
+
+/* Desktop: every inner page and blog post lines its header up with the
+   homepage's 1152px content column (was 40px from the edge on privacy,
+   terms, support, accessibility and the blog). */
+@media (min-width: 1232px) {
+  nav { padding-left: calc((100vw - 1152px) / 2) !important; padding-right: calc((100vw - 1152px) / 2) !important; }
+}

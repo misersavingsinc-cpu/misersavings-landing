@@ -1282,6 +1282,18 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
   .wl-emailrow button{width:100%;min-height:48px}
 }
 
+/* Homepage FAQ shows 4 of the 17 questions; link to the rest. */
+.faq-more{margin-top:28px;font-size:15px;font-weight:700}
+.faq-more a{color:var(--sg);text-decoration:none}
+.faq-more a:hover{text-decoration:underline}
+
+/* Desktop: the group screen is the one with real people on it; a bigger
+   phone so the member photos read (292px wide made them ~20px faces). */
+@media (min-width: 1100px){
+  #groups .phone{width:360px;height:764px;border-radius:58px;padding:13px}
+  #groups .phone .phone-screen{border-radius:46px}
+}
+
 /* Phones: the Quit Companion phone sat above its heading; the heading now
    comes first, as in every other section. */
 @media (max-width: 960px){ #quit .groups-phone-wrap{order:0} }
@@ -1848,6 +1860,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       </div>
 
     </dl>
+    <p class="faq-more"><a href="/faq">See all questions →</a></p>
   </div>
 </section>
 
