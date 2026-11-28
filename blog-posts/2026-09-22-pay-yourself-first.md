@@ -1,7 +1,7 @@
 ---
 slug: pay-yourself-first
 title: Why *"pay yourself first"* keeps failing modern paychecks
-description: The classic advice assumes a paycheck that looks the same every two weeks. A lot of paychecks don't. Here's what works instead when income is unpredictable.
+description: "The classic advice assumes a paycheck that looks the same every two weeks. A lot of paychecks don't. Here's what works when income is unpredictable."
 date: 2026-09-22
 category: Behavioral
 next: cost-of-checking

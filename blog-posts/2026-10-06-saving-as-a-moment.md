@@ -1,7 +1,7 @@
 ---
 slug: saving-as-a-moment
 title: What changes when saving is *a moment* instead of a plan
-description: Monthly budgets treat saving as a system you maintain. Microsaving treats it as a decision you make once, right now. The difference turns out to matter more than the dollar amount.
+description: "Budgets treat saving as a system you maintain. Microsaving treats it as a decision you make right now. That difference matters more than the amount."
 date: 2026-10-06
 category: Behavioral
 next: saving-whats-left

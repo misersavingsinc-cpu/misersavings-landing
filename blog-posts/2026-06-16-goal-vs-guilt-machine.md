@@ -1,7 +1,7 @@
 ---
 slug: goal-vs-guilt-machine
 title: The difference between a goal and a *guilt machine*
-description: Most savings goals quietly become guilt machines. Here's the difference, and how to set one that actually pulls you forward instead of reminding you how far behind you are.
+description: "Most savings goals quietly become guilt machines. How to set one that pulls you forward instead of reminding you how far behind you are."
 date: 2026-06-16
 category: Behavioral
 next: savings-account-fine-print

@@ -1,7 +1,7 @@
 ---
 slug: why-we-built-a-quit-button
 title: Why we put a *quit button* in a savings app
-description: Quit Companion is for the habit you're done with, whether that's the vape, the bets or the nightly takeout. Here's how it works, and the three rules we built it around.
+description: "Quit Companion is for the habit you're done with: the vape, the bets, the nightly takeout. How it works, and the three rules we built it around."
 date: 2026-04-21
 category: Built in public
 ---

@@ -1,7 +1,7 @@
 ---
 slug: saving-for-someday
 title: Why saving for *"someday"* doesn't work
-description: Vague saving goals produce vague results. The difference between a goal and a wish is a date and a number. Here's how to turn "I should save more" into something your brain can actually work with.
+description: "Vague goals get vague results. A goal is a wish with a date and a number. How to turn \"I should save more\" into something your brain can work with."
 date: 2026-08-18
 category: Behavioral
 next: the-zero-dollar-day

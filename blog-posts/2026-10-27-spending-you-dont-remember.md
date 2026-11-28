@@ -1,7 +1,7 @@
 ---
 slug: spending-you-dont-remember
 title: The spending *you don't remember*
-description: There's a category of spending that doesn't register as a decision when you make it, and doesn't show up as a memory when you look back. That's where a lot of money quietly goes.
+description: "Some spending never registers as a decision when you make it, and never shows up as a memory later. That's where a lot of money quietly goes."
 date: 2026-10-27
 category: Behavioral
 next: emergency-fund-from-zero
