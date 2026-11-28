@@ -371,6 +371,10 @@ nav.site .inner{
   .hero-wl{max-width:none}
   .hero-wl .btn-gold{width:100%;justify-content:center}
 }
+.store-shot{display:block;width:292px;height:auto;border-radius:26px;box-shadow:0 30px 80px -10px rgba(0,0,0,0.55);flex-shrink:0;position:relative}
+.store-shot.sm{width:252px;border-radius:22px}
+.step .store-shot{margin-bottom:-110px;z-index:2}
+@media (max-width:420px){.store-shot{width:min(292px,78vw)}}
 /* ─── Store gallery: the App Store screenshots, swipeable ─── */
 .store-gallery{background:var(--dg);padding:40px 0 48px}
 .sg-inner{max-width:1280px;margin:0 auto}
@@ -1513,9 +1517,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
     <!-- Hero phone: Home screen, money moving from checking to savings -->
     <div class="hero-right reveal in" data-delay="2">
-      <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-home.webp" alt="Miser Home screen: $188.73 locked from 17 skips, led by coffee, with the next transfer date, $2,769.31 saved in all and a 23-day streak." width="640" height="1392" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-      </div>
+      <img class="store-shot" src="/assets/store/01-home.webp" alt="It feels so good to be this cheap. Miser Home: $188.73 locked from 17 skips, $2,769.31 saved in all, a 23-day streak." width="600" height="1298" loading="eager" fetchpriority="high" decoding="async">
     </div>
 
   </div>
@@ -1555,9 +1557,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <h3>Skipped the drive-thru? <em>That counts.</em></h3>
       <p>Log it in three taps. Skip the same coffee every weekday? Make it a routine and Miser asks once a day, or saves it for you automatically. Quitting something for good? Every clean day counts too.</p>
       <div class="phone-well pch-well">
-        <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-skip.webp" alt="Logging a skip in Miser: $6.50 with Coffee chosen from the category grid, going to a Japan trip goal." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-        </div>
+        <img class="store-shot sm" src="/assets/store/02-skip.webp" alt="Didn't buy it? Log it. Three seconds. Logging a $6.50 coffee skip toward a Japan trip goal." width="600" height="1298" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -1567,9 +1567,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <h3>Give every skip a <em>destination</em>.</h3>
       <p>A new camera. Hawaii with friends. The habit you're quitting for good. Pick a goal, share it if you like, and watch the bar move.</p>
       <div class="phone-well pch-well">
-        <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-goals.webp" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-        </div>
+        <img class="store-shot sm" src="/assets/store/04-goals.webp" alt="Tight now. Japan later. Goals: New camera 74%, Japan trip 51%, Rainy day fund, each with Add money." width="600" height="1298" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -1579,9 +1577,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <h3>Watch the pile <em>grow</em>.</h3>
       <p>Keep the streak alive and climb nine ranks from Cheap Curious to Grand Scrooge, then share the ones you earn. The Coach spots your patterns, like the day you skip most, and helps you do it again.</p>
       <div class="phone-well pch-well">
-        <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-rank.webp" alt="Miser rank screen: Bona Fide Cheapskate, rank 5 of 9, earned on day 23, with a Share my rank button and the ladder of ranks below." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-        </div>
+        <img class="store-shot sm" src="/assets/store/09-rank.webp" alt="Bona fide cheapskate. Earned. The rank-struck screen: Bona Fide Cheapskate, a 23-day streak." width="600" height="1298" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -1691,9 +1687,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
   
     <!-- Phone: Quit Companion setup screen -->
     <div class="groups-phone-wrap reveal" data-delay="2">
-      <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-quit.webp" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-      </div>
+      <img class="store-shot" src="/assets/store/07-quit.webp" alt="Quit it. Pocket it. Quit Companion for cigarettes: 41 days free, $351.38 not spent this run." width="600" height="1298" loading="lazy" decoding="async">
     </div>
 
     </div>
@@ -1729,9 +1723,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
     <!-- Groups phone — Trip to Mexico City group detail -->
     <div class="groups-phone-wrap reveal" data-delay="2">
-      <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-group.webp" alt="Miser shared goal screen: Lisbon 2027 with three members, Alex, Sam and Priya, each with their profile photo and their own progress, and a list of what each person saved." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-      </div>
+      <img class="store-shot" src="/assets/store/05-group.webp" alt="Misers love company. A shared goal, Lisbon 2027, with Alex, Sam and Priya and what each saved." width="600" height="1298" loading="lazy" decoding="async">
     </div>
 
   </div>
