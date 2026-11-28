@@ -381,26 +381,37 @@ nav.site .inner{
 /* ─── Store gallery: the App Store screenshots, swipeable ─── */
 .store-gallery{background:var(--dg);padding:40px 0 48px}
 .sg-inner{max-width:1280px;margin:0 auto}
-.sg-strip{list-style:none;margin:0;padding:0 max(24px,env(safe-area-inset-left,0px));display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(200,168,32,0.5) transparent}
+.sg-strip{list-style:none;margin:0;padding:0 max(24px,env(safe-area-inset-left,0px));display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;scrollbar-width:none}
+.sg-strip::-webkit-scrollbar{display:none}
 .sg-strip li{flex:0 0 auto;scroll-snap-align:start;padding:6px 4px 10px}
+.sg-item{margin:0}
 .sg-strip .phone.sm{width:220px;height:472px;border-radius:36px;padding:9px}
 .sg-strip .phone.sm .phone-screen{border-radius:28px}
-.sg-strip img{display:block;width:clamp(190px,22vw,260px);height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,0.35)}
+.sg-item figcaption{margin-top:18px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.sg-num{font-size:11px;font-weight:800;letter-spacing:0.18em;color:var(--gld)}
+.sg-cap{font-size:17px;font-weight:800;letter-spacing:-0.01em;color:var(--pch)}
+/* Wide screens: all five fit, so no scrolling and no cut-off phone. */
+@media (min-width:1100px){.sg-strip{justify-content:center;overflow-x:visible;scroll-snap-type:none}}
+.sg-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.sg-dots span{width:7px;height:7px;border-radius:50%;background:rgba(237,232,208,0.3);transition:background .2s,transform .2s}
+.sg-dots span.on{background:var(--gld);transform:scale(1.2)}
+@media (min-width:1100px){.sg-dots{display:none}}
 .sg-strip:focus-visible{outline:2px solid var(--gld);outline-offset:4px}
 /* ─── Store buttons (launch 2026-11-27) ───────────────────── */
 .store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .store-btns.center{justify-content:center;margin:6px 0 26px}
-/* Store badges (2026-11-28): black badge with the Apple and Google Play
-   logos, the shape people recognise from every other app's site. */
+/* Store badges (2026-11-28): badge with the Apple and Google Play logos,
+   the shape people recognise from every other app's site, in the brand's
+   lighter green (--sg) instead of black so it sits on the dark green. */
 .store-btn{display:inline-flex;flex-direction:row;align-items:center;gap:10px;min-width:176px;height:56px;
-  padding:0 18px 0 14px;border-radius:12px;background:#000;border:1px solid #A6A6A6;text-decoration:none;
+  padding:0 18px 0 14px;border-radius:12px;background:var(--sg,#2E6B45);border:1px solid rgba(237,232,208,0.45);text-decoration:none;
   line-height:1.05;transition:transform .15s,box-shadow .2s,border-color .2s}
 a.store-btn,a.store-btn:visited,a.store-btn:hover,a.store-btn span{color:#fff!important}
 .store-btn .sb-logo{flex:0 0 auto;width:26px;height:26px;fill:#fff}
 .store-btn .sb-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .store-btn .sb-small{font-size:11px;font-weight:500;letter-spacing:0.01em}
 .store-btn .sb-big{font-size:21px;font-weight:600;letter-spacing:-0.02em}
-.store-btn:hover{transform:translateY(-1px);border-color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+.store-btn:hover{transform:translateY(-1px);background:#357A4F;border-color:var(--pch,#EDE8D0);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
 .store-btn:focus-visible{outline:2px solid var(--gld,#C8A820);outline-offset:3px}
 .store-btn .sb-small,.store-btn .sb-big{white-space:nowrap}
 /* Phones: one badge per row, full width, so each is a big tap target and
@@ -829,6 +840,7 @@ section.band.dg{background:var(--dg);color:var(--pch)}
 }
 .wl h2{color:var(--pch);margin-bottom:12px}
 .wl p.lead{color:rgba(237,232,208,0.7);margin:0 auto 36px;font-size:17px;max-width:44ch}
+.wl-ask{margin:4px 0 12px;font-size:16px;font-weight:700;color:var(--pch);text-align:center}
 .wl-form{
   display:flex;flex-direction:column;gap:8px;padding:8px;
   background:rgba(237,232,208,0.06);border:1px solid rgba(237,232,208,0.15);
@@ -1526,7 +1538,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
     <!-- Hero phone: Home screen, money moving from checking to savings -->
     <div class="hero-right reveal in" data-delay="2">
       <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-home.webp" alt="Miser Home screen: $188.73 locked from 17 skips, led by coffee, with the next transfer date, $2,769.31 saved in all and a 23-day streak." width="640" height="1392" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+        <div class="phone-screen"><img src="/assets/app/v3-home.webp?v=20261128" alt="Miser Home screen: $188.73 locked from 17 skips, led by coffee, with the next transfer date, $2,769.31 saved in all and a 23-day streak." width="640" height="1392" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
       </div>
     </div>
 
@@ -1534,20 +1546,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 </section>
 
 
-<!-- ═══════ APP SCREENS STRIP (real screens, 2026-11-27) ═══════ -->
+<!-- ═══════ APP SCREENS STRIP (real screens; five, captioned, 2026-11-28) ═══════ -->
 <section class="store-gallery" aria-label="Screens from the Miser app">
   <div class="sg-inner">
-    <ul class="sg-strip" tabindex="0">
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-home-cards.webp" alt="Miser Home with a profile photo: a share card for 25 lunches out skipped, a Cigarettes quit card at 49 clean days, the Japan trip goal at 64% and the Miser coach." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-skip.webp" alt="Logging a skip in Miser: $6.50 with Coffee chosen from the category grid, going to a Japan trip goal." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-receipt.webp" alt="Confirming a skip in Miser: skipping Coffee, $6.50 going to the Japan trip goal, with Double tap to skip." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-goals.webp" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-group.webp" alt="Miser shared goal screen: Lisbon 2027 with three members, Alex, Sam and Priya, each with their own progress, and a list of what each person saved." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-coach.webp" alt="A chat with the Miser AI coach about where money leaks, with a Log a skip button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-quit.webp" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-share.webp" alt="A Miser share card ready to post, showing what was not bought, with no dollar amounts." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-rank.webp" alt="Miser rank screen: Bona Fide Cheapskate struck, a 23-day streak and $2,769.00 locked, with a Post it button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
+    <ul class="sg-strip" tabindex="0" aria-label="Miser app screens">
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-home-cards.webp" alt="Miser Home with a profile photo: a share card for 25 lunches out skipped, a Cigarettes quit card at 49 clean days, the Japan trip goal at 64% and the Miser coach." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">01</span><span class="sg-cap">Everything on Home</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-skip.webp" alt="Logging a skip in Miser: $6.50 with Coffee chosen from the category grid, going to a Japan trip goal." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">02</span><span class="sg-cap">Three taps</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-goals.webp?v=20261128" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">03</span><span class="sg-cap">Point it at something</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-group.webp" alt="Miser shared goal screen: Lisbon 2027 with three members, Alex, Sam and Priya, each with their own progress, and a list of what each person saved." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">04</span><span class="sg-cap">Save with friends</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-quit.webp?v=20261128" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">05</span><span class="sg-cap">Clean days add up</span></figcaption></figure></li>
     </ul>
+    <div class="sg-dots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -1580,7 +1589,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <p>A new camera. Hawaii with friends. The habit you're quitting for good. Pick a goal, share it if you like, and watch the bar move.</p>
       <div class="phone-well pch-well">
         <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-goals.webp" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+          <div class="phone-screen"><img src="/assets/app/v3-goals.webp?v=20261128" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
         </div>
       </div>
     </div>
@@ -1704,7 +1713,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
     <!-- Phone: Quit Companion setup screen -->
     <div class="groups-phone-wrap reveal" data-delay="2">
       <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-quit.webp" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+        <div class="phone-screen"><img src="/assets/app/v3-quit.webp?v=20261128" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
       </div>
     </div>
 
@@ -1767,7 +1776,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
       <div class="reveal faq-item" data-delay="1" style="padding:28px 0;border-bottom:0.5px solid rgba(28,61,43,0.1)">
         <dt style="font-size:18px;font-weight:900;color:var(--dg);letter-spacing:-0.01em;margin-bottom:10px">Where does my money actually go?</dt>
-        <dd style="font-size:15px;line-height:1.6;color:rgba(28,61,43,0.75);margin:0">Into <em style="font-style:normal;font-weight:700;color:var(--dg)">your own savings account</em>, not ours. Miser is not a bank and gives you no balance to spend. Once your locked total reaches your transfer minimum ($50, $100 or $200, you choose) and 7 days have passed since your last transfer, the total moves from your linked checking to your savings by ACH. There is no fixed day of the week. Transfers run through our payment partner, Modern Treasury, and its partner bank, Cross River Bank, through an account opened in your name; while a transfer is in process, the money is held by that bank, not by Miser. Before your first transfer, the bank verifies your identity, as US banking rules require.</dd>
+        <dd style="font-size:15px;line-height:1.6;color:rgba(28,61,43,0.75);margin:0">Into <em style="font-style:normal;font-weight:700;color:var(--dg)">your own savings account</em>, not ours. Miser is not a bank and gives you no balance to spend. Once your locked total reaches your transfer minimum ($50, $100 or $200, you choose) and 7 days have passed since your last transfer, it moves from your checking to your savings by ACH. There's no fixed day of the week. While a transfer is moving, the money is held by our partner bank, not by Miser. Before your first transfer, the bank verifies your identity, as US banking rules require.</dd>
       </div>
 
       <div class="reveal faq-item" data-delay="2" style="padding:28px 0;border-bottom:0.5px solid rgba(28,61,43,0.1)">
@@ -1795,15 +1804,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
     </div>
     <h2 class="h-section">Be part of <span aria-hidden="true">Mi<span class="d">$</span>er.</span><span class="vh">Miser.</span></h2>
-    <p class="lead">Get Miser free on the App Store or Google Play. Want savings tips and product updates too? Leave your email.</p>
+    <p class="lead">Get Miser free on the App Store or Google Play.</p>
     <div class="store-btns center">
         <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener" aria-label="Download on the App Store"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></span></a>
         <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener" aria-label="Get it on Google Play"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span><span class="sb-big">Google Play</span></span></a>
       </div>
 
     <div class="wl-form-wrap" id="wlFormWrap">
-      <form class="wl-form" id="wlForm" autocomplete="on" novalidate>
-        <input type="text" id="wlName" placeholder="Name (optional)" aria-label="Name (optional)" autocomplete="name" maxlength="80" data-clarity-mask="True">
+      <p class="wl-ask" id="wlAsk">Not ready to download? Get one savings idea a week.</p>
+      <form class="wl-form" id="wlForm" autocomplete="on" novalidate aria-labelledby="wlAsk">
         <div class="wl-emailrow">
           <input type="email" id="wlEmail" placeholder="you@wherever.com" aria-label="Email address" autocomplete="email" aria-required="true" data-clarity-mask="True">
           <button type="submit">Subscribe</button>
@@ -1819,11 +1828,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
            data-action="waitlist"
            data-appearance="interaction-only"></div>
       <div class="wl-foot">
-        <span>iPhone and Android</span>
+        <span>One email a week</span>
         <span class="dot" aria-hidden="true">·</span>
-        <span>US residents, 18+</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>We'll email you savings tips and product updates · unsubscribe anytime</span>
+        <span>Unsubscribe anytime</span>
         <span class="dot" aria-hidden="true">·</span>
         <span>By subscribing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a></span>
         <span class="dot" aria-hidden="true">·</span>
@@ -1990,7 +1997,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbyjAkNb-4bMVOtXsKvDzIjuZVQOgQJOM9urhwtEnoDgBrHOK_d4JqKLNxrll4l3DGreqQ/exec';
 
   const form     = document.getElementById('wlForm');
-  const nameEl   = document.getElementById('wlName');
   const emailEl  = document.getElementById('wlEmail');
   const button   = form ? form.querySelector('button') : null;
   const echo     = document.getElementById('wlEmailEcho');
@@ -2007,18 +2013,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const TIMEZONE = (function(){
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; }
   })();
-
-  // ── Best-effort IP lookup (kicked off on load) ─────────────
-  let ipPromise = null;
-  function fetchIpInfo(){
-    if (ipPromise) return ipPromise;
-    ipPromise = fetch('https://ipapi.co/json/', { method: 'GET' })
-      .then(r => r.ok ? r.json() : null)
-      .then(j => j ? { ip: (j.ip || '').toString().slice(0,64), ip_country: (j.country || '').toString().slice(0,4) } : { ip:'', ip_country:'' })
-      .catch(() => ({ ip:'', ip_country:'' }));
-    return ipPromise;
-  }
-  fetchIpInfo();
 
   // ── Health check on page load ──────────────────────────────
   fetch(WAITLIST_URL, { method: 'GET', mode: 'cors' })
@@ -2066,12 +2060,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       button.textContent = 'Subscribing…';
     }
 
-    // Race ipapi.co against a 1.5s timeout so the form never blocks on a slow third party.
-    const ipInfo = await Promise.race([
-      fetchIpInfo(),
-      new Promise(resolve => setTimeout(() => resolve({ ip:'', ip_country:'' }), 1500))
-    ]);
-
     // The iOS / Android / Either picker was a waitlist question; both apps
     // are live, so the platform is read from the device instead.
     const UA = navigator.userAgent || '';
@@ -2079,7 +2067,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
     const payload = {
       email: v,
-      name: (nameEl && nameEl.value || '').trim().slice(0, 80),
       platform: platform,
       source: 'misersavings.com' + (location.pathname || '/'),
       user_agent: navigator.userAgent,
@@ -2094,8 +2081,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       fbclid:       URL_PARAMS.get('fbclid')       || '',
       gclid:        URL_PARAMS.get('gclid')        || '',
       time_on_page_ms: Math.max(0, Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - PAGE_LOADED_AT)),
-      ip: ipInfo.ip,
-      ip_country: ipInfo.ip_country,
       'cf-turnstile-response': turnstileToken
     };
 
@@ -2145,6 +2130,22 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
 <script>
+/* ─── Strip dots: one per screen, shown only while the strip scrolls ─── */
+(function(){
+  var strip=document.querySelector('.sg-strip'), box=document.querySelector('.sg-dots');
+  if(!strip||!box) return;
+  var items=[].slice.call(strip.children);
+  items.forEach(function(){ box.appendChild(document.createElement('span')); });
+  var dots=[].slice.call(box.children);
+  function update(){
+    var x=strip.scrollLeft, best=0, bestD=Infinity;
+    items.forEach(function(li,i){ var d=Math.abs(li.offsetLeft-strip.offsetLeft-24-x); if(d<bestD){bestD=d;best=i;} });
+    if(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4) best=items.length-1;
+    dots.forEach(function(d,i){ d.classList.toggle('on',i===best); });
+  }
+  strip.addEventListener('scroll',function(){ window.requestAnimationFrame(update); },{passive:true});
+  window.addEventListener('resize',update); update();
+})();
 /* ─── Store button clicks ───────────────────────────────── */
 document.querySelectorAll('.store-btn').forEach(function(a){
   a.addEventListener('click', function(){
