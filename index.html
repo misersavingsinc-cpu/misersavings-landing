@@ -390,17 +390,18 @@ nav.site .inner{
 /* ─── Store buttons (launch 2026-11-27) ───────────────────── */
 .store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .store-btns.center{justify-content:center;margin:6px 0 26px}
-/* Store badges (2026-11-28): black badge with the Apple and Google Play
-   logos, the shape people recognise from every other app's site. */
+/* Store badges (2026-11-28): badge with the Apple and Google Play logos,
+   the shape people recognise from every other app's site, in the brand's
+   lighter green (--sg) instead of black so it sits on the dark green. */
 .store-btn{display:inline-flex;flex-direction:row;align-items:center;gap:10px;min-width:176px;height:56px;
-  padding:0 18px 0 14px;border-radius:12px;background:#000;border:1px solid #A6A6A6;text-decoration:none;
+  padding:0 18px 0 14px;border-radius:12px;background:var(--sg,#2E6B45);border:1px solid rgba(237,232,208,0.45);text-decoration:none;
   line-height:1.05;transition:transform .15s,box-shadow .2s,border-color .2s}
 a.store-btn,a.store-btn:visited,a.store-btn:hover,a.store-btn span{color:#fff!important}
 .store-btn .sb-logo{flex:0 0 auto;width:26px;height:26px;fill:#fff}
 .store-btn .sb-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .store-btn .sb-small{font-size:11px;font-weight:500;letter-spacing:0.01em}
 .store-btn .sb-big{font-size:21px;font-weight:600;letter-spacing:-0.02em}
-.store-btn:hover{transform:translateY(-1px);border-color:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+.store-btn:hover{transform:translateY(-1px);background:#357A4F;border-color:var(--pch,#EDE8D0);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
 .store-btn:focus-visible{outline:2px solid var(--gld,#C8A820);outline-offset:3px}
 .store-btn .sb-small,.store-btn .sb-big{white-space:nowrap}
 /* Phones: one badge per row, full width, so each is a big tap target and
