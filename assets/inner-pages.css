@@ -1,0 +1,17 @@
+/* Pricing, FAQ and About (2026-11-28 UX review, findings 16 and 17). */
+
+/* 16. The header's logo sat 40px from the left while the homepage aligns it
+   with its 1152px content column, so the header jumped between pages. */
+@media (min-width: 1232px) {
+  nav { padding-left: calc((100vw - 1152px) / 2); padding-right: calc((100vw - 1152px) / 2); }
+}
+
+/* 17. On a wide screen the text was 14 to 15px in a 900px column. Larger
+   type, and a narrower column so lines stay near 70 characters. */
+@media (min-width: 900px) {
+  .legal-meta { font-size: 17px; }
+  .legal-inner { max-width: 780px; }
+  .faq-a, .legal-inner p, .legal-inner li { font-size: 17px; line-height: 1.65; }
+  .p-note { font-size: 14px; }
+  .p-table { font-size: 16px; }
+}
