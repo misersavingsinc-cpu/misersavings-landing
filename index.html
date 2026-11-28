@@ -233,6 +233,8 @@ nav.site .inner{
   display:inline-flex;align-items:baseline;
 }
 .wm .d{color:var(--gld)}
+/* The logo inside a heading: same wordmark as the header, at heading size. */
+.wm-h{font-size:inherit;display:inline;letter-spacing:-0.02em}
 .nav-links{display:flex;gap:28px;list-style:none}
 .nav-links a{
   font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
@@ -1274,6 +1276,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
    links reach 44px tall. */
 .foot-links a{padding-block:12px}
 .wl-foot a{display:inline-block;padding-block:12px}
+.foot-legal a{display:inline-block;padding-block:10px}
 
 /* Small phones: the email field was squeezed to "you@wherever" next to the
    Subscribe button; the button goes under the field instead. */
@@ -1874,7 +1877,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <span class="eyebrow lt">Now on iPhone and Android</span>
       <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
     </div>
-    <h2 class="h-section">Be part of <span aria-hidden="true">Mi<span class="d">$</span>er.</span><span class="vh">Miser.</span></h2>
+    <h2 class="h-section">Be part of <span class="wm wm-h" aria-hidden="true">mı<span class="d">$</span>er</span><span class="vh">Miser</span></h2>
     <p class="lead">Get Miser free on the App Store or Google Play.</p>
     <div class="store-btns center">
         <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener" aria-label="Download on the App Store"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span><span class="sb-big">App Store</span></span></a>
