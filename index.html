@@ -381,11 +381,21 @@ nav.site .inner{
 /* ─── Store gallery: the App Store screenshots, swipeable ─── */
 .store-gallery{background:var(--dg);padding:40px 0 48px}
 .sg-inner{max-width:1280px;margin:0 auto}
-.sg-strip{list-style:none;margin:0;padding:0 max(24px,env(safe-area-inset-left,0px));display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(200,168,32,0.5) transparent}
+.sg-strip{list-style:none;margin:0;padding:0 max(24px,env(safe-area-inset-left,0px));display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;scrollbar-width:none}
+.sg-strip::-webkit-scrollbar{display:none}
 .sg-strip li{flex:0 0 auto;scroll-snap-align:start;padding:6px 4px 10px}
+.sg-item{margin:0}
 .sg-strip .phone.sm{width:220px;height:472px;border-radius:36px;padding:9px}
 .sg-strip .phone.sm .phone-screen{border-radius:28px}
-.sg-strip img{display:block;width:clamp(190px,22vw,260px);height:auto;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,0.35)}
+.sg-item figcaption{margin-top:18px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.sg-num{font-size:11px;font-weight:800;letter-spacing:0.18em;color:var(--gld)}
+.sg-cap{font-size:17px;font-weight:800;letter-spacing:-0.01em;color:var(--pch)}
+/* Wide screens: all five fit, so no scrolling and no cut-off phone. */
+@media (min-width:1100px){.sg-strip{justify-content:center;overflow-x:visible;scroll-snap-type:none}}
+.sg-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.sg-dots span{width:7px;height:7px;border-radius:50%;background:rgba(237,232,208,0.3);transition:background .2s,transform .2s}
+.sg-dots span.on{background:var(--gld);transform:scale(1.2)}
+@media (min-width:1100px){.sg-dots{display:none}}
 .sg-strip:focus-visible{outline:2px solid var(--gld);outline-offset:4px}
 /* ─── Store buttons (launch 2026-11-27) ───────────────────── */
 .store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -1535,20 +1545,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 </section>
 
 
-<!-- ═══════ APP SCREENS STRIP (real screens, 2026-11-27) ═══════ -->
+<!-- ═══════ APP SCREENS STRIP (real screens; five, captioned, 2026-11-28) ═══════ -->
 <section class="store-gallery" aria-label="Screens from the Miser app">
   <div class="sg-inner">
-    <ul class="sg-strip" tabindex="0">
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-home-cards.webp" alt="Miser Home with a profile photo: a share card for 25 lunches out skipped, a Cigarettes quit card at 49 clean days, the Japan trip goal at 64% and the Miser coach." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-skip.webp" alt="Logging a skip in Miser: $6.50 with Coffee chosen from the category grid, going to a Japan trip goal." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-receipt.webp" alt="Confirming a skip in Miser: skipping Coffee, $6.50 going to the Japan trip goal, with Double tap to skip." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-goals.webp" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-group.webp" alt="Miser shared goal screen: Lisbon 2027 with three members, Alex, Sam and Priya, each with their own progress, and a list of what each person saved." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-coach.webp" alt="A chat with the Miser AI coach about where money leaks, with a Log a skip button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-quit.webp?v=20261128" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-share.webp" alt="A Miser share card ready to post, showing what was not bought, with no dollar amounts." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
-      <li><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-rank.webp" alt="Miser rank screen: Bona Fide Cheapskate struck, a 23-day streak and $2,769.00 locked, with a Post it button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div></li>
+    <ul class="sg-strip" tabindex="0" aria-label="Miser app screens">
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-home-cards.webp" alt="Miser Home with a profile photo: a share card for 25 lunches out skipped, a Cigarettes quit card at 49 clean days, the Japan trip goal at 64% and the Miser coach." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">01</span><span class="sg-cap">Everything on Home</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-skip.webp" alt="Logging a skip in Miser: $6.50 with Coffee chosen from the category grid, going to a Japan trip goal." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">02</span><span class="sg-cap">Three taps</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-goals.webp?v=20261128" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">03</span><span class="sg-cap">Point it at something</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-group.webp" alt="Miser shared goal screen: Lisbon 2027 with three members, Alex, Sam and Priya, each with their own progress, and a list of what each person saved." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">04</span><span class="sg-cap">Save with friends</span></figcaption></figure></li>
+      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-quit.webp?v=20261128" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">05</span><span class="sg-cap">Clean days add up</span></figcaption></figure></li>
     </ul>
+    <div class="sg-dots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -1581,7 +1588,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <p>A new camera. Hawaii with friends. The habit you're quitting for good. Pick a goal, share it if you like, and watch the bar move.</p>
       <div class="phone-well pch-well">
         <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-goals.webp" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
+          <div class="phone-screen"><img src="/assets/app/v3-goals.webp?v=20261128" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
         </div>
       </div>
     </div>
@@ -2146,6 +2153,22 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
 <script>
+/* ─── Strip dots: one per screen, shown only while the strip scrolls ─── */
+(function(){
+  var strip=document.querySelector('.sg-strip'), box=document.querySelector('.sg-dots');
+  if(!strip||!box) return;
+  var items=[].slice.call(strip.children);
+  items.forEach(function(){ box.appendChild(document.createElement('span')); });
+  var dots=[].slice.call(box.children);
+  function update(){
+    var x=strip.scrollLeft, best=0, bestD=Infinity;
+    items.forEach(function(li,i){ var d=Math.abs(li.offsetLeft-strip.offsetLeft-24-x); if(d<bestD){bestD=d;best=i;} });
+    if(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4) best=items.length-1;
+    dots.forEach(function(d,i){ d.classList.toggle('on',i===best); });
+  }
+  strip.addEventListener('scroll',function(){ window.requestAnimationFrame(update); },{passive:true});
+  window.addEventListener('resize',update); update();
+})();
 /* ─── Store button clicks ───────────────────────────────── */
 document.querySelectorAll('.store-btn').forEach(function(a){
   a.addEventListener('click', function(){
