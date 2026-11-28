@@ -245,6 +245,7 @@ ${gaHtml()}
 <script type="application/ld+json">
 ${jsonLd}
 </script>
+<script src="/assets/nav-fold.js" defer></script>
 </head>
 <body>
 
@@ -328,6 +329,7 @@ ${gaHtml()}
 <script type="application/ld+json">
 ${jsonLd}
 </script>
+<script src="/assets/nav-fold.js" defer></script>
 </head>
 <body>
 
