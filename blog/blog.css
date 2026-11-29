@@ -248,6 +248,40 @@ hr { border: none; border-top: 0.5px solid rgba(28,61,43,0.15); margin: 32px 0; 
 }
 .post-next a:hover { color: var(--sg); }
 
+/* ── Email signup at the end of a post ─────────────────── */
+.blog-signup {
+  max-width: 720px; margin: 48px auto 0; padding: 32px 32px 28px;
+  background: var(--crm); border: 1.5px solid rgba(28,61,43,0.1); border-radius: 16px;
+  text-align: center;
+}
+.bs-h { font-size: 24px; font-weight: 900; color: var(--dg); letter-spacing: -0.3px; line-height: 1.2; margin: 0 0 8px; }
+.bs-sub { font-size: 15px; color: rgba(28,61,43,0.8); margin: 0 0 20px; line-height: 1.5; }
+.bs-form { display: flex; gap: 10px; max-width: 460px; margin: 0 auto; }
+.bs-form.off, .bs-foot.off { display: none; }
+.bs-form input {
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--dg);
+  padding: 13px 16px; border-radius: 10px; border: 1.5px solid rgba(28,61,43,0.25); background: #fff;
+}
+.bs-form input:focus { outline: 2px solid var(--sg); outline-offset: 1px; border-color: var(--sg); }
+.bs-form button {
+  font: inherit; font-size: 15px; font-weight: 800; color: var(--pch); background: var(--dg);
+  border: 0; border-radius: 10px; padding: 13px 22px; cursor: pointer; min-height: 48px;
+}
+.bs-form button:hover { background: var(--sg); }
+.bs-form button:disabled { opacity: 0.7; cursor: default; }
+.blog-signup .cf-turnstile { display: flex; justify-content: center; margin-top: 12px; }
+.bs-foot { font-size: 12px; color: rgba(28,61,43,0.7); margin: 14px 0 0; line-height: 1.5; }
+.bs-foot a, .bs-error a { color: var(--dg); }
+.bs-error { display: none; font-size: 14px; color: #9b2c1f; margin-top: 12px; }
+.bs-error.on { display: block; }
+.bs-success { display: none; font-size: 16px; font-weight: 700; color: var(--dg); }
+.bs-success.on { display: block; }
+@media (max-width: 760px) {
+  .blog-signup { margin: 36px 16px 0; padding: 24px 18px 22px; }
+  .bs-form { flex-direction: column; }
+  .bs-form button { width: 100%; }
+}
+
 /* ── Footer ─────────────────────────────────────────────── */
 footer {
   background: #111d16; padding: 40px 40px 32px;
