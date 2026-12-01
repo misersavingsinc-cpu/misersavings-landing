@@ -111,7 +111,7 @@
       "name": "Do you give refunds?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The money you save is never Miser's to refund: it goes to your own savings account. The only thing Miser charges is the service fee on each transfer, and it is not charged when a transfer does not go through. If your bank returns the debit, for example for insufficient funds, no fee is collected, and Miser pays any return charge from its payment partner. If we make a mistake, such as debiting the wrong amount or sending money to the wrong account, we fix it within 10 business days of your report, from our own funds if needed. If you see a Miser debit you did not authorize, we return it in full. Once a transfer has reached your savings, its fee is not refunded. To report a problem, email support@misersavings.com within 60 days. The full process is in If something goes wrong."
+        "text": "The money you save is never Miser's to refund: it goes to your own savings account. What Miser charges is the service fee on each transfer. No fee, or your money back: A transfer that does not go through is not charged. If your bank returns the debit, for example for insufficient funds, no fee is collected, and Miser pays any return charge from its payment partner. If we make a mistake, such as debiting the wrong amount or sending money to the wrong account, we fix it within 10 business days of your report. If you see a Miser debit you did not authorize, we return it in full. Not refunded: The fee on a transfer that has reached your savings. To report a problem, email support@misersavings.com within 60 days. The full process is in If something goes wrong."
       }
     },
     {
@@ -315,6 +315,11 @@ nav {
 .faq-a strong { color: var(--dg); font-weight: 700; }
 .faq-a a { color: var(--sg); }
 .faq-a a:hover { color: var(--dg); }
+.faq-list {
+  font-size:15px; line-height: 1.7; color: rgba(28,61,43,0.8);
+  margin: -6px 0 14px; padding-left: 22px;
+}
+.faq-list li { margin-bottom: 6px; }
 
 .contact-box {
   background: var(--dg); color: var(--pch);
@@ -540,7 +545,19 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 
     <span class="faq-anchor" id="q-do-you-give-refunds"></span>
     <h2 class="faq-q">Do you give refunds?</h2>
-    <p class="faq-a">The money you save is never Miser's to refund: it goes to your own savings account. The only thing Miser charges is the service fee on each transfer, and it is not charged when a transfer does not go through. If your bank returns the debit, for example for insufficient funds, no fee is collected, and Miser pays any return charge from its payment partner. If we make a mistake, such as debiting the wrong amount or sending money to the wrong account, we fix it within 10 business days of your report, from our own funds if needed. If you see a Miser debit you did not authorize, we return it in full. Once a transfer has reached your savings, its fee is not refunded. To report a problem, email <a href="mailto:support@misersavings.com">support@misersavings.com</a> within 60 days. The full process is in <a href="ach-authorization.html#rights">If something goes wrong</a>.</p>
+    <p class="faq-a">The money you save is never Miser's to refund: it goes to your own savings account. What Miser charges is the service fee on each transfer.</p>
+    <p class="faq-a"><strong>No fee, or your money back:</strong></p>
+    <ul class="faq-list">
+      <li>A transfer that does not go through is not charged.</li>
+      <li>If your bank returns the debit, for example for insufficient funds, no fee is collected, and Miser pays any return charge from its payment partner.</li>
+      <li>If we make a mistake, such as debiting the wrong amount or sending money to the wrong account, we fix it within 10 business days of your report.</li>
+      <li>If you see a Miser debit you did not authorize, we return it in full.</li>
+    </ul>
+    <p class="faq-a"><strong>Not refunded:</strong></p>
+    <ul class="faq-list">
+      <li>The fee on a transfer that has reached your savings.</li>
+    </ul>
+    <p class="faq-a">To report a problem, email <a href="mailto:support@misersavings.com">support@misersavings.com</a> within 60 days. The full process is in <a href="ach-authorization.html#rights">If something goes wrong</a>.</p>
 
     <span class="faq-anchor" id="q-where-can-i-get-miser"></span>
     <h2 class="faq-q">Where can I get Miser?</h2>

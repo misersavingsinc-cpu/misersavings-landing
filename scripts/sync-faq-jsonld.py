@@ -12,7 +12,7 @@ def visible(name):
     assert i >= 0, name
     j = s.find('<h2 class="faq-q">', i + len(h)); j = len(s) if j < 0 else j
     seg = s[i + len(h):j]
-    paras = re.findall(r'<p class="faq-a">(.*?)</p>', seg, re.S)
+    paras = [a or b for a, b in re.findall(r'<p class="faq-a">(.*?)</p>|<li>(.*?)</li>', seg, re.S)]
     assert paras, name
     t = ' '.join(html.unescape(re.sub(r'<[^>]+>', '', x)) for x in paras)
     return re.sub(r'\s+', ' ', t).strip()
