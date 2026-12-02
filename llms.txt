@@ -60,6 +60,7 @@ Miser is made by MiserSavings Inc., a Delaware C-Corp founded in Austin, Texas i
 - [About](https://misersavings.com/about.html) — company and mission
 - [Blog](https://misersavings.com/blog/) — personal finance content in Miser's voice
 - [Pricing](https://misersavings.com/pricing.html): what Miser costs, worked examples, and when it isn't worth it
+- [Habit cost calculator](https://misersavings.com/habit-cost.html): what vaping, smoking or drinking costs a year, from your own prices
 - [FAQ](https://misersavings.com/faq.html) — common questions about how Miser works
 - [Privacy Policy](https://misersavings.com/privacy.html)
 - [Terms of Service](https://misersavings.com/terms.html)
