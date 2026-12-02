@@ -450,6 +450,15 @@ a.hc-cta.gold,a.hc-cta.gold:visited{background:var(--gld);color:var(--dg)}
 .hc-faq p{margin:0 0 16px;color:rgba(28,61,43,.78);font-size:15.5px;line-height:1.6;max-width:62ch}
 .hc-help{color:var(--dg)}
 .hc-body .get-app{margin-top:72px}
+.hc-embed{margin-top:72px;background:var(--crm);border:1.5px solid rgba(28,61,43,.1);border-radius:18px;padding:26px 28px;display:grid;gap:12px;min-width:0}
+.hc-embed .hc-h2{margin:4px 0 0}
+.hc-embed-p{font-size:15px;max-width:60ch}
+.hc-embed-l{font-size:13px;font-weight:700;color:var(--dg)}
+.hc-embed-code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;width:100%;border:1.5px solid rgba(28,61,43,.14);border-radius:12px;padding:12px;background:#fff;color:var(--dg);resize:vertical}
+.hc-embed-code:focus-visible{outline:3px solid var(--gld);outline-offset:2px}
+.hc-embed-copy{background:var(--dg);color:var(--crm)}
+.hc-embed-ok{color:var(--brz)}
+
 @media (max-width:760px){
   .hc-body{padding:0 16px 64px}
   .hc-in,.hc-res{padding:22px 18px}
@@ -574,6 +583,20 @@ a.hc-cta.gold,a.hc-cta.gold:visited{background:var(--gld);color:var(--dg)}
         <a class="store-btn" href="https://apps.apple.com/us/app/miser-skip-save/id6763827599?ppid=c259e5b3-999f-4a68-a8f0-5a0590360d69" data-store="ios" rel="noopener"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Get Miser on</span> <span class="sb-big">iPhone</span></span></a>
         <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get Miser on</span> <span class="sb-big">Android</span></span></a>
       </div>
+    </div>
+
+    <div class="hc-embed" id="embed">
+      <div class="hc-eyebrow">For your site</div>
+      <h2 class="hc-h2">Put this calculator on your page</h2>
+      <p class="hc-fine hc-embed-p">Writing about quitting, cutting back or money? Paste this where you want the calculator. It's free, has no ads or tracking, and stores nothing. Pick which habit it opens on:</p>
+      <div class="hc-mins hc-embed-seg" role="group" aria-label="Embed opens on">
+        <button type="button" data-e="vape" aria-pressed="true">Vaping</button>
+        <button type="button" data-e="smoke" aria-pressed="false">Smoking</button>
+        <button type="button" data-e="drink" aria-pressed="false">Drinking</button>
+      </div>
+      <label class="hc-embed-l" for="hc-embed-code">Embed code</label>
+      <textarea id="hc-embed-code" class="hc-embed-code" rows="4" readonly spellcheck="false"></textarea>
+      <div class="hc-actions"><button type="button" class="hc-cta hc-embed-copy" id="hc-embed-copy">Copy embed code</button><span class="hc-copied hc-embed-ok" id="hc-embed-ok" role="status"></span></div>
     </div>
 
     <div class="hc-faqs" id="faq">
@@ -701,6 +724,29 @@ a.hc-cta.gold,a.hc-cta.gold:visited{background:var(--gld);color:var(--dg)}
     ev('habit_cost_share', {habit: habit});
     try { navigator.clipboard.writeText(link).then(done, fallback) } catch (e) { fallback() }
   });
+
+  // Embed code for other sites. The credit link sits OUTSIDE the iframe, on the host page, so it is a real link.
+  var embedHabit = 'vape';
+  function embedCode(){
+    var src = 'https://misersavings.com/embed/habit-cost.html' + (embedHabit === 'vape' ? '' : '?h=' + embedHabit);
+    return '<iframe src="' + src + '" title="Habit cost calculator" width="100%" height="430" style="border:0;max-width:640px;display:block" loading="lazy"></iframe>\n' +
+      '<p style="font-size:13px;margin:6px 0 0">Habit cost calculator by <a href="https://misersavings.com/habit-cost.html">Miser</a></p>';
+  }
+  function showEmbed(){ $('hc-embed-code').value = embedCode(); $('hc-embed-ok').textContent = '' }
+  document.querySelectorAll('.hc-embed-seg button').forEach(function(b){ b.addEventListener('click', function(){
+    embedHabit = b.dataset.e;
+    document.querySelectorAll('.hc-embed-seg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)) });
+    showEmbed();
+  }) });
+  $('hc-embed-code').addEventListener('focus', function(){ this.select() });
+  $('hc-embed-copy').addEventListener('click', function(){
+    var code = embedCode();
+    ev('habit_cost_embed_copy', {habit: embedHabit});
+    var done = function(){ $('hc-embed-ok').textContent = 'Copied.' };
+    var fallback = function(){ $('hc-embed-code').focus(); $('hc-embed-ok').textContent = 'Selected. Press Cmd+C or Ctrl+C to copy.' };
+    try { navigator.clipboard.writeText(code).then(done, fallback) } catch (e) { fallback() }
+  });
+  showEmbed();
 
   var q = new URLSearchParams(location.search);
   if (H[q.get('h')]) {

@@ -142,6 +142,7 @@ function navHtml() {
     <li><a href="../index.html#quit">Quit</a></li>
     <li><a href="../index.html#groups">Groups</a></li>
     <li><a href="../pricing.html">Pricing</a></li>
+    <li><a href="../habit-cost.html">Habit cost</a></li>
     <li><a href="index.html" class="active">Blog</a></li>
   </ul>
   <a class="nav-cta" href="../index.html#download">Get the app</a>
@@ -263,7 +264,7 @@ ${gaHtml()}
 <script type="application/ld+json">
 ${jsonLd}
 </script>
-<link rel="stylesheet" href="/assets/site-fixes.css?v=5">
+<link rel="stylesheet" href="/assets/site-fixes.css?v=7">
 <script src="/assets/nav-fold.js" defer></script>
 <script src="/assets/blog-signup.js?v=1" defer></script>
 <link rel="dns-prefetch" href="https://challenges.cloudflare.com">
@@ -350,7 +351,7 @@ ${gaHtml()}
 <script type="application/ld+json">
 ${jsonLd}
 </script>
-<link rel="stylesheet" href="/assets/site-fixes.css?v=5">
+<link rel="stylesheet" href="/assets/site-fixes.css?v=7">
 <script src="/assets/nav-fold.js" defer></script>
 </head>
 <body>
