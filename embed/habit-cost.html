@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit cost calculator · Miser</title>
+<!-- Embeddable copy of /habit-cost.html for other sites (2026-12-01).
+     No analytics, no cookies: it runs on other people's pages. Not indexed;
+     the canonical page is /habit-cost.html. Embed code is on that page. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://misersavings.com/habit-cost.html">
+<style>
+:root{--dg:#1C3D2B;--sg:#2E6B45;--gld:#C8A820;--brz:#7A5B10;--crm:#F5F0E0;--fn:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font-family:var(--fn);color:var(--dg);line-height:1.5;-webkit-font-smoothing:antialiased}
+.hc{background:var(--crm);border:1.5px solid rgba(28,61,43,.12);border-radius:18px;overflow:hidden;max-width:640px;margin:0 auto}
+.in{padding:18px 18px 14px;display:grid;gap:14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:rgba(28,61,43,.07);padding:4px;border-radius:12px}
+.seg button{font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--dg);padding:9px 4px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--dg);color:var(--crm)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gld);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-size:12px;font-weight:700}
+.inp{display:flex;align-items:center;background:#fff;border:1.5px solid rgba(28,61,43,.14);border-radius:10px;padding:0 10px;min-width:0}
+.inp:focus-within{border-color:var(--sg)}
+.inp span{color:rgba(28,61,43,.6);font-weight:700}
+.inp input,.inp select{font:inherit;font-size:18px;font-weight:800;border:0;background:transparent;color:var(--dg);padding:8px 4px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.inp input:focus,.inp select:focus{outline:none}
+#q{flex:0 0 2.8em}#per{flex:1 1 auto}
+.hint{font-size:12px;color:rgba(28,61,43,.7)}
+.res{background:var(--dg);color:var(--crm);padding:18px;display:grid;gap:12px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,240,224,.72)}
+.big{font-size:clamp(38px,11vw,56px);font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--gld);font-variant-numeric:tabular-nums}
+.big small{font-size:.34em;letter-spacing:-.01em;color:var(--crm);font-weight:800;margin-left:6px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(245,240,224,.16);border-radius:10px;overflow:hidden}
+.strip div{background:var(--dg);padding:8px 10px}
+.strip dt{font-size:11px;color:rgba(245,240,224,.72);font-weight:600}
+.strip dd{margin:2px 0 0;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.by{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:rgba(245,240,224,.72)}
+.by a{color:var(--gld);font-weight:700;text-decoration:none}
+.by a:hover{text-decoration:underline}
+@media (max-width:420px){
+  .in{padding:14px 14px 12px;gap:12px}.res{padding:14px;gap:10px}
+  .inp{padding:0 8px}.inp input,.inp select{font-size:16px;padding:7px 2px}
+  .strip div{padding:7px 8px}.strip dd{font-size:14px}.hint{font-size:11.5px}
+}
+@media (max-width:259px){.fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="hc" role="region" aria-label="Habit cost calculator">
+  <div class="in">
+    <div class="seg" role="group" aria-label="Habit">
+      <button type="button" data-h="vape" aria-pressed="true">Vaping</button>
+      <button type="button" data-h="smoke" aria-pressed="false">Smoking</button>
+      <button type="button" data-h="drink" aria-pressed="false">Drinking</button>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label for="p" id="pl">Price of a disposable or pods</label>
+        <div class="inp"><span>$</span><input id="p" inputmode="decimal" autocomplete="off" value="12.50"></div>
+      </div>
+      <div class="field">
+        <label for="q" id="ql">How many</label>
+        <div class="inp"><input id="q" inputmode="decimal" autocomplete="off" value="2"><select id="per" aria-label="How often"><option value="day">a day</option><option value="week" selected>a week</option></select></div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Example figures. Put in what you pay. Nothing you type is stored.</p>
+  </div>
+  <div class="res" aria-live="polite">
+    <div>
+      <div class="lbl" id="rl">Vaping costs you</div>
+      <div class="big" id="yr">$1,304<small>a year</small></div>
+    </div>
+    <dl class="strip">
+      <div><dt>A day</dt><dd id="d">$3.57</dd></div>
+      <div><dt>A month</dt><dd id="m">$109</dd></div>
+      <div><dt>In 5 years</dt><dd id="f">$6,518</dd></div>
+    </dl>
+    <div class="by">
+      <span>Calculator by Miser, the savings app</span>
+      <a id="more" href="https://misersavings.com/habit-cost.html" target="_blank" rel="noopener">Save it instead &rarr;</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var H = {
+    vape:  {name:'Vaping',  price:12.50, qty:2, per:'week', pl:'Price of a disposable or pods', ql:'How many', hint:'Example figures. Prices vary by state and brand, so put in yours.'},
+    smoke: {name:'Smoking', price:9.00,  qty:1, per:'day',  pl:'Price of a pack',               ql:'Packs',    hint:'Example figures. Cigarette taxes differ by state, so put in your price.'},
+    drink: {name:'Drinking',price:7.00,  qty:8, per:'week', pl:'Average price of a drink',      ql:'Drinks',   hint:'Example figures. Mix bar and store prices the way you buy.'}
+  };
+  var habit = 'vape';
+  var $ = function(id){ return document.getElementById(id) };
+  var money0 = function(n){ return '$' + Math.round(n).toLocaleString('en-US') };
+  var money2 = function(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) };
+  var num = function(v){ v = String(v).replace(',', '.').replace(/[^0-9.]/g, ''); var n = parseFloat(v); return isFinite(n) && n > 0 ? Math.min(n, 100000) : 0 };
+
+  function render(){
+    var h = H[habit], price = num($('p').value), qty = num($('q').value), per = $('per').value;
+    var daily = per === 'day' ? price * qty : price * qty / 7, year = daily * 365;
+    $('rl').textContent = h.name + ' costs you';
+    $('yr').innerHTML = money0(year) + '<small>a year</small>';
+    $('d').textContent = money2(daily);
+    $('m').textContent = money0(year / 12);
+    $('f').textContent = money0(year * 5);
+    // The outbound link opens the full calculator with the same numbers, tagged so we can see embed traffic.
+    $('more').href = 'https://misersavings.com/habit-cost.html?h=' + habit + '&p=' + price + '&q=' + qty + '&per=' + per +
+      '&utm_source=embed&utm_medium=widget&utm_campaign=habit_cost';
+  }
+  function setHabit(k, keep){
+    habit = k; var h = H[k];
+    document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.h === k)) });
+    $('pl').textContent = h.pl; $('ql').textContent = h.ql; $('hint').textContent = h.hint + ' Nothing you type is stored.';
+    if (!keep) { $('p').value = h.price.toFixed(2); $('q').value = h.qty; $('per').value = h.per }
+    render();
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ setHabit(b.dataset.h) }) });
+  ['p', 'q', 'per'].forEach(function(id){ $(id).addEventListener('input', render) });
+
+  // ?h=smoke opens on that habit, so a quit-smoking site can embed the smoking version.
+  var s = new URLSearchParams(location.search);
+  if (H[s.get('h')]) {
+    setHabit(s.get('h'));
+    if (num(s.get('p'))) $('p').value = num(s.get('p'));
+    if (num(s.get('q'))) $('q').value = num(s.get('q'));
+    if (s.get('per') === 'day' || s.get('per') === 'week') $('per').value = s.get('per');
+    render();
+  } else {
+    setHabit('vape');
+  }
+})();
+</script>
+</body>
+</html>
