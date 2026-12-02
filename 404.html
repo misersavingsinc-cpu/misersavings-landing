@@ -37,6 +37,28 @@
   })();
 </script>
 
+<!-- Moved blog posts and app links (2026-12-02).
+     1. A blog post asked for at the root (/free-trial-cost.html) lives under
+        /blog/. Forward there. If the post is not under /blog/ either, that
+        page 404s normally; the rule only matches top-level paths, so it
+        cannot loop.
+     2. Paths claimed in /.well-known/apple-app-site-association open the app
+        when it is installed. Everyone else (a laptop, Android, no app yet)
+        used to land on "That page doesn't exist", including the buttons in
+        the reminder emails (/log-save). APP_LINK marks them so the page below
+        offers Open Miser and the stores instead, and GA records
+        app_link_fallback rather than page_not_found.
+     Keep APP_PATHS in step with the AASA file. -->
+<script>
+  (function () {
+    var path = location.pathname;
+    var post = path.match(/^\/([a-z0-9-]+)\.html$/);
+    if (post) { location.replace('/blog/' + post[1] + '.html' + location.search); return; }
+    var APP_PATHS = /^\/(coach|history|saves|goals|log-save|join-group|quit-companion-edit)(\/.*)?$|^\/group\/.+$/;
+    if (APP_PATHS.test(path.replace(/\/$/, '') || '/')) window.APP_LINK = true;
+  })();
+</script>
+
 <!-- Google tag (gtag.js): GA4 G-76HDNX2NG5 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-76HDNX2NG5"></script>
 <script>
@@ -45,7 +67,7 @@
   gtag('js', new Date());
   gtag('config', 'G-76HDNX2NG5');
   // Tag the 404 in GA so we can see which paths are missing.
-  gtag('event', 'page_not_found', { event_category: 'error', event_label: location.pathname + location.search });
+  gtag('event', window.APP_LINK ? 'app_link_fallback' : 'page_not_found', { event_category: window.APP_LINK ? 'app_link' : 'error', event_label: location.pathname + location.search });
 </script>
 
 <!-- Microsoft Clarity: wwpbwo490v -->
@@ -182,6 +204,26 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 </section>
 
 </main>
+<script>
+  // App link fallback: see the note in <head>.
+  (function () {
+    if (!window.APP_LINK) return;
+    document.title = 'Open in Miser | Miser';
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var scheme = 'misersavings://' + location.pathname.replace(/^\//, '') + location.search;
+    hero.innerHTML =
+      '<div class="hero-label">Miser app link</div>' +
+      '<h1>This opens in the Miser app.</h1>' +
+      '<p>If Miser is on this phone, tap Open Miser. If it isn\u2019t, get it free from the App Store or Google Play, then open the link again.</p>' +
+      '<div class="cta-row">' +
+        '<a class="cta primary" id="openMiser">Open Miser</a>' +
+        '<a class="cta ghost" href="https://apps.apple.com/us/app/id6763827599">App Store</a>' +
+        '<a class="cta ghost" href="https://play.google.com/store/apps/details?id=com.misersavings.app">Google Play</a>' +
+      '</div>';
+    document.getElementById('openMiser').setAttribute('href', scheme);
+  })();
+</script>
 <footer>
   <p class="foot-links"><span>&copy; 2026 MiserSavings Inc.</span> <a href="/">Home</a> <a href="/terms.html">Terms</a> <a href="/privacy.html">Privacy</a> <a href="/delete-account.html">Delete account</a> <a href="/accessibility.html">Accessibility</a> <a href="mailto:support@misersavings.com">support@misersavings.com</a></p>
   <p class="foot-meta">Miser is a financial technology company, not a bank.</p>
