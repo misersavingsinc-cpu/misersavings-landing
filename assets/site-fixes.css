@@ -59,3 +59,9 @@
   nav .nav-links::-webkit-scrollbar { display: none; }
   nav .nav-links li { flex: 0 0 auto; }
 }
+/* Narrow phones: tighten the row so all six links show at 375px. Below
+   that the row still scrolls rather than wrapping. */
+@media (max-width: 420px) {
+  nav .nav-links { gap: 6px !important; justify-content: space-between; }
+  nav .nav-links a { font-size: 10.5px !important; letter-spacing: 0 !important; }
+}
