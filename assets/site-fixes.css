@@ -50,3 +50,12 @@
      their own class or inline style keep their size. */
   .legal-inner p:not([class]):not([style]), .legal-inner li { font-size: 17px; line-height: 1.65; }
 }
+
+/* Phones (2026-12-01): the header link row stays one line and scrolls
+   sideways instead of wrapping to a third row. Six links (Habit cost added)
+   no longer fit in 375px, and a third row covered the top of every page. */
+@media (max-width: 760px) {
+  nav .nav-links { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  nav .nav-links::-webkit-scrollbar { display: none; }
+  nav .nav-links li { flex: 0 0 auto; }
+}

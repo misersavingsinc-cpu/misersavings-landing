@@ -1170,6 +1170,15 @@ footer.site .wm{margin-bottom:8px}
   nav.site .nav-links { gap: 11px; }
   nav.site .nav-links a { font-size:11px; }
 }
+
+/* Phones (2026-12-01): the header link row stays one line and scrolls
+   sideways instead of wrapping to a third row. Six links (Habit cost added)
+   no longer fit in 375px, and a third row covered the top of every page. */
+@media (max-width: 760px) {
+  nav .nav-links { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  nav .nav-links::-webkit-scrollbar { display: none; }
+  nav .nav-links li { flex: 0 0 auto; }
+}
 </style>
 <style id="a11y-fixes">
 /* WCAG 2.1 AA pass — see misersavings-accessibility-review-2026-09-16.md */
@@ -1593,6 +1602,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
     <ul class="nav-links">
       <li><a href="#how">How it works</a></li>
       <li><a href="#quit">Quit</a></li>
+      <li><a href="habit-cost.html">Habit cost</a></li>
       <li><a href="#groups">Groups</a></li>
       <li><a href="pricing.html">Pricing</a></li>
       <li><a href="blog/">Blog</a></li>
