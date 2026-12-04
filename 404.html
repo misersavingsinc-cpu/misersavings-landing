@@ -54,7 +54,7 @@
     var path = location.pathname;
     var post = path.match(/^\/([a-z0-9-]+)\.html$/);
     if (post) { location.replace('/blog/' + post[1] + '.html' + location.search); return; }
-    var APP_PATHS = /^\/(coach|history|saves|goals|log-save|join-group|quit-companion-edit)(\/.*)?$|^\/group\/.+$/;
+    var APP_PATHS = /^\/(coach|history|saves|goals|log-save|join-group|quit-companion-edit|statements|plans|groups)(\/.*)?$|^\/group\/.+$/;
     if (APP_PATHS.test(path.replace(/\/$/, '') || '/')) window.APP_LINK = true;
   })();
 </script>
