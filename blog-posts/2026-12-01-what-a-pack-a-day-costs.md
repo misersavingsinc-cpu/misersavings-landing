@@ -5,6 +5,7 @@ description: A $9 pack a day is $3,285 a year and $16,425 over five years. A tab
 date: 2026-12-01
 category: Numbers
 next: what-drinking-costs-a-year
+store: quit
 ---
 
 A pack a day is one of the few habits that costs the same amount every single day. That makes the math simple, and the total hard to ignore.

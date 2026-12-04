@@ -4,6 +4,7 @@ title: Why we put a *quit button* in a savings app
 description: "Quit Companion is for the habit you're done with: the vape, the bets, the nightly takeout. How it works, and the three rules we built it around."
 date: 2026-04-21
 category: Built in public
+store: quit
 ---
 
 Most savings apps start with the money. We kept meeting people who started somewhere else: *I need to stop doing this thing.*
