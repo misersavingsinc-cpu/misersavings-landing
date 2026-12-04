@@ -5,6 +5,7 @@ description: Eight $7 drinks a week is $2,920 a year and $14,600 over five years
 date: 2026-12-01
 category: Numbers
 next: what-vaping-costs-a-year
+store: quit
 ---
 
 Drinking is the habit people most often guess wrong, because the price per drink swings so much. A beer from the store and a cocktail at a bar can be $2 and $16. Most weeks are a mix.

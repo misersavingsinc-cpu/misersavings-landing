@@ -5,6 +5,7 @@ description: Two $12.50 disposables a week is $1,304 a year and $6,518 over five
 date: 2026-12-01
 category: Numbers
 next: what-a-pack-a-day-costs
+store: quit
 ---
 
 Vaping is easy to underestimate because you never pay for it in one go. A disposable here, a pack of pods there, each one $10 or $20 at the counter. None of them feels like a big purchase.
