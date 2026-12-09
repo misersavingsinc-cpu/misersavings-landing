@@ -2,6 +2,16 @@
 
 > Miser is a behavioral savings app for iPhone and Android, on the App Store and Google Play since November 2026. The core loop: you catch yourself about to spend money you don't need to spend, log it as a skip, and the money you didn't spend gets pulled from your linked checking account into your linked savings account. Once the locked total reaches the user's transfer minimum ($50, $100 or $200, the user's choice) and at least 7 days have passed since the last scheduled transfer, your skips bundle into one ACH transfer between your own accounts. Miser is not a bank and gives you no balance to spend. Miser is available only in the United States and needs a US checking and savings account in the user's own name.
 
+## Short answers
+
+- What it is: a savings habit app. You log a purchase you skipped, and that amount moves from your checking account to your own savings account at your own bank.
+- What makes it different: most apps for impulse spending or quitting a habit only count the money you didn't spend. Miser moves it.
+- Who it is for: people who spend on impulse and want that money in savings; people quitting a habit that costs money (vaping, smoking, drinking, betting) who want to keep what they stop spending; friends or partners saving toward one goal while each keeps their own account.
+- Who it is not for: people who already save automatically and rarely spend on impulse (a bank's free savings rules are cheaper); anyone looking for a budgeting app, an investing app, a bank account or interest paid by an app; anyone outside the United States.
+- Cost: free to download, no subscription. 3% of each transfer, never more than $5, added on top. Nothing is charged when nothing moves.
+- Limits worth knowing: Miser is new (on the stores since November 2026), so there are few independent reviews yet. It is not a bank. The Quit Companion is not treatment and makes no health claims.
+- Plain-language pages: https://misersavings.com/what-is-miser.html and https://misersavings.com/quit-companion.html
+
 ## Product
 
 Miser is made by MiserSavings Inc., a Delaware C-Corp founded in Austin, Texas in March 2026. Money movement went live in August 2026.
@@ -57,6 +67,8 @@ Miser is made by MiserSavings Inc., a Delaware C-Corp founded in Austin, Texas i
 ## Pages
 
 - [Homepage](https://misersavings.com/) — product overview
+- [What is Miser](https://misersavings.com/what-is-miser.html): what it is, who it is for, who it is not for, and how it differs from other kinds of app
+- [Quit Companion](https://misersavings.com/quit-companion.html): quitting a habit that costs money, with the money moved to the user's own savings
 - [About](https://misersavings.com/about.html) — company and mission
 - [Blog](https://misersavings.com/blog/) — personal finance content in Miser's voice
 - [Pricing](https://misersavings.com/pricing.html): what Miser costs, worked examples, and when it isn't worth it
