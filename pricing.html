@@ -88,7 +88,7 @@
       "name": "Why does Miser charge per transfer instead of a monthly fee?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because our cost is per transfer. Every transfer runs over the ACH network through our payment partner, Modern Treasury, which charges us for each one. Charging per transfer means you only pay in weeks money actually moves. Miser has no ads, does not sell your data, and does not earn interest on your savings, so the fee is how Miser is paid."
+        "text": "Because our cost is per transfer. Every transfer runs over the ACH network through our payment partner, Modern Treasury, which charges us for each one. Charging per transfer means you only pay in weeks money actually moves. Miser does not sell your data and does not earn interest on your savings."
       }
     },
     {
@@ -401,6 +401,43 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
   .cmp { grid-template-columns: 1fr; }
   .free-list { columns: 1; }
 }
+/* Simpler first read (2026-12-17): the price and three examples lead; the
+   tables and the long explanations fold into "The details". */
+.fee-card .fee-big { font-size: 38px; }
+.fee-card ul.fee-rows { list-style: none; margin-top: 24px; display: grid; gap: 0; border-top: 0.5px solid rgba(237,232,208,0.22); }
+.fee-card ul.fee-rows li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; text-indent: 0; padding-left: 0; font-size: 19px; color: rgba(237,232,208,0.85); border-bottom: 0.5px solid rgba(237,232,208,0.22); font-variant-numeric: tabular-nums; }
+.fee-card ul.fee-rows li::before { content: none; }
+.fee-card ul.fee-rows strong { color: var(--pch); font-weight: 800; }
+.fee-card ul.fee-rows li span:last-child strong { color: #D4B428; }
+.more { border-bottom: 0.5px solid rgba(28,61,43,0.14); }
+.more summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary h3 { font-size: 17px; font-weight: 800; color: var(--dg); line-height: 1.35; margin: 0; }
+.more summary::after { content: "+"; font-size: 22px; font-weight: 700; color: #7A5B10; line-height: 1; flex: none; }
+.more[open] summary::after { content: "\2212"; }
+.more[open] { padding-bottom: 12px; }
+@media (max-width: 680px) {
+  .fee-card .fee-big { font-size: 28px; }
+  .fee-card ul.fee-rows li { font-size: 17px; }
+}
+
+/* the trade: money about to be spent becomes money saved */
+.trade { display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:stretch; }
+.trade > div:not(.trade-arrow) { border-radius:14px; padding:24px; }
+.trade-a { border:1.5px dashed rgba(28,61,43,0.35); }
+.trade-b { background:var(--dg); color:var(--pch); }
+.trade .lbl { font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; display:block; color:#7A5B10; }
+.trade-b .lbl { color:#D4B428; }
+.trade b { display:block; font-size:52px; font-weight:900; letter-spacing:-1.5px; line-height:1.15; }
+.trade span:not(.lbl) { font-size:14px; line-height:1.5; display:block; opacity:0.85; }
+.trade-arrow { align-self:center; font-size:30px; font-weight:800; color:#7A5B10; }
+.trade-fee { text-align:center; font-size:19px; margin:18px 0 32px; color:rgba(28,61,43,0.85); }
+.trade-fee strong { font-size:24px; color:var(--dg); }
+.fee-card ul.fee-rows.zero { margin-top:0; }
+@media (max-width:680px) {
+  .trade { grid-template-columns:1fr; }
+  .trade-arrow { transform:rotate(90deg); justify-self:center; }
+}
 </style>
 <link rel="stylesheet" href="/assets/get-app.css?v=2">
 <link rel="stylesheet" href="/assets/inner-pages.css?v=4">
@@ -427,119 +464,139 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 <section class="legal-hero">
   <div class="legal-hero-inner">
     <div class="legal-eyebrow">Pricing</div>
-    <h1 class="legal-h1">You pay when you save. <em>Not before.</em></h1>
-    <p class="legal-meta">One fee, charged only when money moves. Here is what it costs, what it pays for, and when Miser isn't worth it.</p>
+    <h1 class="legal-h1">Pay $1.50. <em>Keep $50.</em></h1>
+    <p class="legal-meta">You only pay when you save.</p>
   </div>
 </section>
 
 <section class="legal-body">
   <div class="legal-inner">
 
+    <div class="trade">
+      <div class="trade-a"><span class="lbl">About to be spent</span><b>$50</b><span>takeout, the late-night cart, the drink you didn't need</span></div>
+      <div class="trade-arrow" aria-hidden="true">&rarr;</div>
+      <div class="trade-b"><span class="lbl">In your savings</span><b>$50</b><span>the full amount, in your own account at your own bank</span></div>
+    </div>
+    <p class="trade-fee">The fee for that transfer: <strong>$1.50</strong></p>
+
     <div class="fee-card">
-      <div class="fee-big">3% <em>&middot;</em> max $5</div>
-      <p>per transfer from your checking to your savings. However much one transfer moves, the most you ever pay on it is $5.00.</p>
-      <ul>
+      <div class="fee-big">3% of each transfer. <em>Never more than $5.</em></div>
+      <p>That is the whole price, and it is charged only when your skipped money moves to your savings.</p>
+      <ul class="fee-rows" aria-label="What a transfer costs">
+        <li><span>Save <strong>$50</strong></span><span>pay <strong>$1.50</strong></span></li>
+        <li><span>Save <strong>$100</strong></span><span>pay <strong>$3.00</strong></span></li>
+        <li><span>Save <strong>$200 or more</strong></span><span>pay <strong>$5.00</strong></span></li>
+      </ul>
+      <ul class="fee-rows zero" aria-label="A week you don't save">
+        <li><span>A week you don't save</span><span>pay <strong>$0</strong></span></li>
+      </ul>
+      <ul class="fee-points">
         <li>No subscription. No account fee. No monthly minimum.</li>
-        <li>Nothing moves, nothing is charged.</li>
         <li>Everything else in the app is free.</li>
       </ul>
     </div>
 
-    <h2 class="faq-q">What a transfer actually costs</h2>
-    <p class="faq-a">The fee is added on top, so the full amount you skipped lands in your savings. Your checking is debited the amount plus the fee.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Fee at five transfer sizes">
-      <table class="p-table">
-        <thead>
-          <tr><th scope="col">Lands in savings</th><th scope="col">Fee</th><th scope="col">Debited from checking</th><th scope="col">Fee as share</th></tr>
-        </thead>
-        <tbody>
-          <tr><td data-label="Lands in savings"><strong>$50</strong> (smallest minimum)</td><td data-label="Fee">$1.50</td><td data-label="Debited from checking">$51.50</td><td data-label="Fee as share">3.0%</td></tr>
-          <tr><td data-label="Lands in savings"><strong>$100</strong></td><td data-label="Fee">$3.00</td><td data-label="Debited from checking">$103.00</td><td data-label="Fee as share">3.0%</td></tr>
-          <tr><td data-label="Lands in savings"><strong>$200</strong></td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$205.00</td><td data-label="Fee as share">2.5%</td></tr>
-          <tr><td data-label="Lands in savings"><strong>$500</strong> (scheduled maximum)</td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$505.00</td><td data-label="Fee as share">1.0%</td></tr>
-          <tr><td data-label="Lands in savings"><strong>$1,000</strong> (Add money maximum)</td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$1,005.00</td><td data-label="Fee as share">0.5%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="p-note">The fee is 3% until it reaches $5, at about $167. Above that it stays at $5, so the share drops as the transfer grows. The same fee applies to a scheduled transfer and to Add money.</p>
+    <p class="legal-intro">The fee is added on top. Save $100 and the full <strong>$100 lands in your savings</strong>; $103.00 leaves your checking.</p>
 
-    <h2 class="faq-q">Over a year</h2>
-    <p class="faq-a">Your skips move once your locked total reaches your transfer minimum ($50, $100 or $200, you choose) and 7 days have passed since your last transfer. So what you pay over a year depends on how much you skip in a typical week.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Yearly fees at three weekly saving levels">
-      <table class="p-table">
-        <thead>
-          <tr><th scope="col">You skip each week</th><th scope="col">Saved in a year</th><th scope="col">Fees in a year</th><th scope="col">Fee as share</th></tr>
-        </thead>
-        <tbody>
-          <tr><td data-label="You skip each week"><strong>$50</strong></td><td data-label="Saved in a year">$2,600</td><td data-label="Fees in a year">$78</td><td data-label="Fee as share">3.0%</td></tr>
-          <tr><td data-label="You skip each week"><strong>$100</strong></td><td data-label="Saved in a year">$5,200</td><td data-label="Fees in a year">$156</td><td data-label="Fee as share">3.0%</td></tr>
-          <tr><td data-label="You skip each week"><strong>$200</strong></td><td data-label="Saved in a year">$10,400</td><td data-label="Fees in a year">$260</td><td data-label="Fee as share">2.5%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="p-note">Assumes one transfer a week for 52 weeks. Skip less than $50 in a week and nothing moves: it rolls into the next transfer, and you pay one fee when it does.</p>
-
-    <h2 class="faq-q">What the fee pays for</h2>
-    <p class="faq-a">Every transfer runs over the ACH network through our payment partner, Modern Treasury, which charges us for each one. The rest keeps Miser running: the app, the coach, support.</p>
-    <p class="faq-a">The fee is the only way Miser is paid. <strong>We don't run ads, we don't sell your data, and we don't earn interest on your savings.</strong> Your savings sit in your own account at your own bank, and any interest they earn is your bank's to pay you.</p>
-    <p class="faq-a"><strong>We cap the fee at $5 so the people who save the most don't pay the most.</strong> Part of every fee pays for running the transfer; the rest keeps Miser running. If the fee changes, you'll hear it from us before it applies, and the ACH authorization you accept will show the new amount.</p>
-
-    <h2 class="faq-q">How it compares</h2>
-    <div class="cmp">
-      <div>
-        <h3>Your bank's savings rules</h3>
-        <p>Free. Moves a fixed amount on a schedule or rounds up purchases. Saves money, but doesn't change what you do with it.</p>
-      </div>
-      <div>
-        <h3>Subscription savings apps</h3>
-        <p>Usually a few dollars a month. Charged whether you save that month or not.</p>
-      </div>
-      <div class="us">
-        <h3>Miser</h3>
-        <p>$0 in a week you don't save. Save $50 every week and the fees come to about $6.50 a month, about what a subscription costs. The difference: every dollar of it comes with money in your own savings.</p>
-      </div>
-    </div>
-
-    <h2 class="faq-q">A bank rule moves money. Miser builds a habit.</h2>
-    <p class="faq-a">A savings rule moves the same amount every week, whatever you did with the rest. It never touches the moment that matters: the one where you're about to spend.</p>
-    <p class="faq-a">Miser works at that moment. You catch the impulse, skip it, and watch it go toward something you actually want: a trip, an emergency fund, a deposit on a place of your own. Every skip counts toward a streak and a goal you can see filling. Quitting something that costs you money? The Quit Companion turns every clean day into dollars.</p>
-    <p class="faq-a"><strong>The habits worth breaking are the ones you lose money on.</strong> A pack of cigarettes a day at $9 is $3,285 a year. Four drinks a week at $8 is $1,664. Quit, and the Quit Companion puts that money toward your goal one clean day at a time. The takeout, the late-night cart, the drink you didn't need: money that was going to be spent. If Miser turns $50 of it into savings for a goal, you paid $1.50 to keep $50 that was never going to be saved at all.</p>
+    <h2 class="faq-q">Where the fee goes</h2>
+    <p class="faq-a">It pays for the bank transfer and keeps Miser running: the app, the coach, support. <strong>We don't sell your data, and we don't earn interest on your savings.</strong></p>
+    <p class="faq-a">That is why it is a fee on each transfer and not a subscription. <strong>If you don't save, you pay nothing.</strong> The fee is only charged once Miser has moved money you chose not to spend.</p>
 
     <h2 class="faq-q">When Miser isn't worth it</h2>
-    <p class="faq-a">If you already save automatically and rarely spend on impulse, you don't have a habit to fix. Use your bank's free savings rules. They cost nothing and you don't need us.</p>
+    <p class="faq-a">If you already save automatically and rarely spend on impulse, you don't have a habit to fix. Use your bank's free savings rule. It costs nothing and you don't need us.</p>
 
-    <h2 class="faq-q">What's free</h2>
-    <ul class="free-list">
-      <li>Downloading and using the app</li>
-      <li>Logging skips</li>
-      <li>Goals and group goals</li>
-      <li>The Quit Companion</li>
-      <li>Ranks and streaks</li>
-      <li>Miser Coach</li>
-      <li>Weeks you don&rsquo;t reach your minimum</li>
-      <li>Unlinking your bank or deleting your account</li>
-      <li>Taking money out of your savings</li>
-    </ul>
+    <h2 class="faq-q">The details</h2>
 
-    <h2 class="faq-q">Where you see the fee before you pay it</h2>
-    <p class="faq-a">The fee formula is in the <a href="ach-authorization.html">ACH authorization</a> you accept in the app before any money moves. Your checking statement shows each transfer as one debit: the amount plus the fee.</p>
+    <details class="more">
+      <summary><h3>The fee at every transfer size</h3></summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Fee at five transfer sizes">
+        <table class="p-table">
+          <thead>
+            <tr><th scope="col">Lands in savings</th><th scope="col">Fee</th><th scope="col">Debited from checking</th><th scope="col">Fee as share</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Lands in savings"><strong>$50</strong> (smallest minimum)</td><td data-label="Fee">$1.50</td><td data-label="Debited from checking">$51.50</td><td data-label="Fee as share">3.0%</td></tr>
+            <tr><td data-label="Lands in savings"><strong>$100</strong></td><td data-label="Fee">$3.00</td><td data-label="Debited from checking">$103.00</td><td data-label="Fee as share">3.0%</td></tr>
+            <tr><td data-label="Lands in savings"><strong>$200</strong></td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$205.00</td><td data-label="Fee as share">2.5%</td></tr>
+            <tr><td data-label="Lands in savings"><strong>$500</strong> (scheduled maximum)</td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$505.00</td><td data-label="Fee as share">1.0%</td></tr>
+            <tr><td data-label="Lands in savings"><strong>$1,000</strong> (Add money maximum)</td><td data-label="Fee">$5.00</td><td data-label="Debited from checking">$1,005.00</td><td data-label="Fee as share">0.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="p-note">The fee is 3% until it reaches $5, at about $167. Above that it stays at $5, so the share drops as the transfer grows. The same fee applies to a scheduled transfer and to Add money.</p>
+    </details>
+
+    <details class="more">
+      <summary><h3>What it adds up to over a year</h3></summary>
+      <p class="faq-a">Your skips move once your locked total reaches your transfer minimum ($50, $100 or $200, you choose) and 7 days have passed since your last transfer. So what you pay over a year depends on how much you skip in a typical week.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Yearly fees at three weekly saving levels">
+        <table class="p-table">
+          <thead>
+            <tr><th scope="col">You skip each week</th><th scope="col">Saved in a year</th><th scope="col">Fees in a year</th><th scope="col">Fee as share</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="You skip each week"><strong>$50</strong></td><td data-label="Saved in a year">$2,600</td><td data-label="Fees in a year">$78</td><td data-label="Fee as share">3.0%</td></tr>
+            <tr><td data-label="You skip each week"><strong>$100</strong></td><td data-label="Saved in a year">$5,200</td><td data-label="Fees in a year">$156</td><td data-label="Fee as share">3.0%</td></tr>
+            <tr><td data-label="You skip each week"><strong>$200</strong></td><td data-label="Saved in a year">$10,400</td><td data-label="Fees in a year">$260</td><td data-label="Fee as share">2.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="p-note">Assumes one transfer a week for 52 weeks. Skip less than $50 in a week and nothing moves: it rolls into the next transfer, and you pay one fee when it does.</p>
+    </details>
+
+    <details class="more">
+      <summary><h3>What the fee pays for</h3></summary>
+      <p class="faq-a">Every transfer runs over the ACH network through our payment partner, Modern Treasury, which charges us for each one. The rest keeps Miser running: the app, the coach, support.</p>
+      <p class="faq-a"><strong>We don't sell your data, and we don't earn interest on your savings.</strong> Your savings sit in your own account at your own bank, and any interest they earn is your bank's to pay you.</p>
+      <p class="faq-a"><strong>We cap the fee at $5 so the people who save the most don't pay the most.</strong> If the fee changes, you'll hear it from us before it applies, and the ACH authorization you accept will show the new amount.</p>
+    </details>
+
+    <details class="more">
+      <summary><h3>What's free</h3></summary>
+      <ul class="free-list">
+        <li>Downloading and using the app</li>
+        <li>Logging skips</li>
+        <li>Goals and group goals</li>
+        <li>The Quit Companion</li>
+        <li>Ranks and streaks</li>
+        <li>Miser Coach</li>
+        <li>Weeks you don&rsquo;t reach your minimum</li>
+        <li>Unlinking your bank or deleting your account</li>
+        <li>Taking money out of your savings</li>
+      </ul>
+    </details>
+
+    <details class="more">
+      <summary><h3>Where you see the fee before you pay it</h3></summary>
+      <p class="faq-a">The fee formula is in the <a href="ach-authorization.html">ACH authorization</a> you accept in the app before any money moves. Your checking statement shows each transfer as one debit: the amount plus the fee.</p>
+    </details>
 
     <h2 class="faq-q" id="answers">Straight answers</h2>
 
-    <h3 class="faq-q">How much does Miser cost?</h3>
-    <p class="faq-a">Miser is free to download and free to use. When money moves from your checking to your savings, a service fee of 3% of that transfer applies, never more than $5. A $50 transfer costs $1.50. A $200 transfer costs $5.00, and so does every larger one. The fee is added on top, so the full amount you saved lands in your savings. There is no subscription and no account fee.</p>
+    <details class="more">
+      <summary><h3>How much does Miser cost?</h3></summary>
+      <p class="faq-a">Miser is free to download and free to use. When money moves from your checking to your savings, a service fee of 3% of that transfer applies, never more than $5. A $50 transfer costs $1.50. A $200 transfer costs $5.00, and so does every larger one. The fee is added on top, so the full amount you saved lands in your savings. There is no subscription and no account fee.</p>
+    </details>
 
-    <h3 class="faq-q">Is Miser expensive?</h3>
-    <p class="faq-a">It depends on how much you move at once. Up to about $167 the fee is 3% of what you save. Above that it stays at $5, so at $200 it is 2.5%, and at the $1,000 Add money maximum it is 0.5%. A bank's free savings rule is cheaper if all you want is to move money. Miser is built to change a habit: it catches money you were about to spend and puts it toward a goal you chose.</p>
+    <details class="more">
+      <summary><h3>Is Miser expensive?</h3></summary>
+      <p class="faq-a">It depends on how much you move at once. Up to about $167 the fee is 3% of what you save. Above that it stays at $5, so at $200 it is 2.5%, and at the $1,000 Add money maximum it is 0.5%. A bank's free savings rule is cheaper if all you want is to move money. Miser is built to change a habit: it catches money you were about to spend and puts it toward a goal you chose.</p>
+    </details>
 
-    <h3 class="faq-q">Do I pay anything in a week I don't save?</h3>
-    <p class="faq-a">No. If nothing moves, nothing is charged. Until your locked total reaches your minimum, no transfer starts and no fee applies; the amount rolls into your next transfer. A subscription app charges you in a month you save nothing. Miser doesn't.</p>
+    <details class="more">
+      <summary><h3>Do I pay anything in a week I don't save?</h3></summary>
+      <p class="faq-a">No. If nothing moves, nothing is charged. Until your locked total reaches your minimum, no transfer starts and no fee applies; the amount rolls into your next transfer. A subscription app charges you in a month you save nothing. Miser doesn't.</p>
+    </details>
 
-    <h3 class="faq-q">Why does Miser charge per transfer instead of a monthly fee?</h3>
-    <p class="faq-a">Because our cost is per transfer. Every transfer runs over the ACH network through our payment partner, Modern Treasury, which charges us for each one. Charging per transfer means you only pay in weeks money actually moves. Miser has no ads, does not sell your data, and does not earn interest on your savings, so the fee is how Miser is paid.</p>
+    <details class="more">
+      <summary><h3>Why does Miser charge per transfer instead of a monthly fee?</h3></summary>
+      <p class="faq-a">Because our cost is per transfer. Every transfer runs over the ACH network through our payment partner, Modern Treasury, which charges us for each one. Charging per transfer means you only pay in weeks money actually moves. Miser does not sell your data and does not earn interest on your savings.</p>
+    </details>
 
-    <h3 class="faq-q">Does it cost anything to get my money out?</h3>
-    <p class="faq-a">No. Your savings are in your own savings account at your own bank. You move money out through your bank, the way you always have. Miser charges nothing for that and is not involved.</p>
+    <details class="more">
+      <summary><h3>Does it cost anything to get my money out?</h3></summary>
+      <p class="faq-a">No. Your savings are in your own savings account at your own bank. You move money out through your bank, the way you always have. Miser charges nothing for that and is not involved.</p>
+    </details>
 
     <section class="get-app" aria-labelledby="get-app-h">
       <h2 class="get-app-h" id="get-app-h">Get Miser free</h2>
