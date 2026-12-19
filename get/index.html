@@ -9,14 +9,39 @@
 <link rel="canonical" href="https://misersavings.com/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!-- /get: where the homepage QR code points. A phone goes straight to its
-     store; anything else (a desktop, an iPad reporting as a Mac) sees both
-     buttons. Runs before paint so a phone never sees this page flash. -->
+<!-- /get: where the homepage QR code and the general QR sticker point. A
+     phone goes to its store; anything else (a desktop, an iPad reporting as
+     a Mac) sees both buttons. Untagged visits redirect before paint. -->
 <script>
+/* Tagged links (QR stickers, ads) carry utm_* parameters. An instant
+   redirect leaves before GA4 can record the visit, so a tagged visit loads
+   GA4, sends one page_view and redirects when it is sent, or after 900 ms
+   at most. The Play link carries the same UTMs as its install referrer.
+   An untagged visit redirects at once, exactly as before. */
 (function(){
   var ua = navigator.userAgent || '';
-  if (/android/i.test(ua)) location.replace('https://play.google.com/store/apps/details?id=com.misersavings.app');
-  else if (/iphone|ipod|ipad/i.test(ua)) location.replace('https://apps.apple.com/us/app/id6763827599');
+  var android = /android/i.test(ua), ios = /iphone|ipod|ipad/i.test(ua);
+  var IOS = 'https://apps.apple.com/us/app/id6763827599';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.misersavings.app';
+  var q = new URLSearchParams(location.search), utm = [];
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+    var v = q.get(k); if (v) utm.push(k + '=' + encodeURIComponent(v));
+  });
+  if (utm.length) PLAY += '&referrer=' + encodeURIComponent(utm.join('&'));
+  var dest = android ? PLAY : (ios ? IOS : null);
+  if (dest && !utm.length) { location.replace(dest); return; }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  var gs = document.createElement('script');
+  gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-76HDNX2NG5';
+  document.head.appendChild(gs);
+  gtag('js', new Date());
+  if (!dest) { gtag('config', 'G-76HDNX2NG5'); return; }
+  var gone = false;
+  function go(){ if (!gone) { gone = true; location.replace(dest); } }
+  gtag('config', 'G-76HDNX2NG5', { send_page_view: false });
+  gtag('event', 'page_view', { store_redirect: android ? 'play' : 'app_store', event_callback: go, event_timeout: 900 });
+  setTimeout(go, 1200);
 })();
 </script>
 <link rel="stylesheet" href="/assets/get-app.css?v=2">
