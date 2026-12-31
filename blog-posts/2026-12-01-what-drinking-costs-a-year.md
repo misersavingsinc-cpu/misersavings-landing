@@ -14,7 +14,7 @@ So start with one honest middle case. Eight drinks a week at $7 each is **$2,920
 
 ## The table
 
-Here's a year at a few prices and a few weekly amounts. Every figure is price × drinks × 52 weeks, rounded to the dollar.
+Here's a year at a few prices and a few weekly amounts. Every figure is price × drinks a week ÷ 7 × 365 days, rounded to the dollar.
 
 | Average price per drink | 4 a week | 8 a week | 14 a week |
 |---|---:|---:|---:|
@@ -49,7 +49,7 @@ That's what Miser is for. When you skip a night out or a round, you log it in a 
 
 Miser doesn't judge, doesn't send guilt notifications, and doesn't care how many you had last weekend. If you slip, your streak restarts and your total stays.
 
-Miser isn't a treatment program and doesn't give medical advice. If you're worried about your drinking, SAMHSA's free, confidential helpline is **1-800-662-4357**, any time.
+Miser isn't a treatment program and doesn't give medical advice. If you drink heavily every day, stopping all at once can be dangerous. Talk to a doctor before you quit. If you're worried about your drinking, SAMHSA's National Helpline is free and confidential, any time: **1-800-662-HELP (4357)**.
 
 ## The short version
 

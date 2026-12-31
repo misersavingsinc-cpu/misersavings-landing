@@ -19,6 +19,8 @@ Then, once a day, you check in. Stayed clean? That day's amount is added to your
 
 You can track more than one habit at once, and pause one whenever life gets in the way.
 
+Miser is a savings app, not treatment. If you drink heavily every day, stopping all at once can be dangerous. Talk to a doctor before you quit. SAMHSA's National Helpline is free, confidential and open 24/7: 1-800-662-HELP (4357). For gambling or betting, the National Problem Gambling Helpline: call or text 1-800-MY-RESET (697-3738). Free and confidential.
+
 ## Three rules we didn't bend
 
 Quitting is hard, and most apps handle a relapse badly. They reset you to zero and make sure you feel it. We wrote three rules into the design before we wrote any code.
