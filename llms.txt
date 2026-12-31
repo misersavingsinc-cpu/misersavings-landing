@@ -68,9 +68,9 @@ Miser is made by MiserSavings Inc., a Delaware C-Corp founded in Austin, Texas i
 
 - [Homepage](https://misersavings.com/) — product overview
 - [What is Miser](https://misersavings.com/what-is-miser.html): what it is, who it is for, who it is not for, and how it differs from other kinds of app
+- [Apps to stop impulse spending, compared](https://misersavings.com/apps-to-stop-impulse-spending.html): PauseBuy, Almost Savings, Stop Impulse Buying, Sparely, Qapital, Oportun Set & Save, Rocket Money and Miser, with what each does, whether it moves money, what it costs, and when Miser is the wrong choice
 - [Quit Companion](https://misersavings.com/quit-companion.html): quitting a habit that costs money, with the money moved to the user's own savings
 - [Takeout and coffee](https://misersavings.com/stop-spending-on-takeout.html): how to keep the money you skip, free by hand or with Miser
-- [Apps to stop impulse spending](https://misersavings.com/apps-to-stop-impulse-spending.html): what each kind of tool does, and when Miser is the wrong one
 - [About](https://misersavings.com/about.html) — company and mission
 - [Blog](https://misersavings.com/blog/) — personal finance content in Miser's voice
 - [Pricing](https://misersavings.com/pricing.html): what Miser costs, worked examples, and when it isn't worth it
