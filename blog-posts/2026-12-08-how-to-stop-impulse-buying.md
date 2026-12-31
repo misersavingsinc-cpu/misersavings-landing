@@ -59,6 +59,6 @@ You can do this without us. A notes app and a manual transfer every weekend work
 
 ## Start with one
 
-You don't need a system for every purchase. Pick the one moment that gets you most often, whether it's the late-night cart, the drive-through or the order-in, and catch just that one this week.
+You don't need a system for every purchase. Pick the one moment that gets you most often, whether it's the late-night cart, the drive-through or the order-in, and catch just that one this week. If it is the order-in, here is [how to keep the money you skip](../stop-spending-on-takeout.html).
 
 The jacket will still be there on Thursday. You probably won't want it by then.
