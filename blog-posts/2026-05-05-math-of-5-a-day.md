@@ -51,4 +51,4 @@ Skipping the coffee isn't a sacrifice if you didn't really want it. Skipping the
 <p><strong>The number worth remembering:</strong> $5 a day is $1,825 a year. Three skipped impulse buys a week, on average, gets you there. That's roughly three times the cash on hand most households have for an emergency.</p>
 </div>
 
-You don't need more discipline. You just need to notice once a day.
+You don't need more discipline. You just need to notice once a day. If takeout or coffee is your one, start with [keeping the money you skip](../stop-spending-on-takeout.html).
