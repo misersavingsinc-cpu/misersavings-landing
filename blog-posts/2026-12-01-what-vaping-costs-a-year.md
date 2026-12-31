@@ -16,7 +16,7 @@ Two $12.50 disposables a week comes to **$1,304 a year**. Over five years that's
 
 ## The table
 
-Here's what a year looks like at a few common habits. Every figure is price × how many × 52 weeks, rounded to the dollar. No interest, no inflation, just what leaves your account.
+Here's what a year looks like at a few common habits. Every figure is price × how many a week ÷ 7 × 365 days, rounded to the dollar. No interest, no inflation, just what leaves your account.
 
 | How often | At $12.50 each | At $20 each |
 |---|---:|---:|
