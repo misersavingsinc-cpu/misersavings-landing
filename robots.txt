@@ -43,6 +43,17 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
+# ─── GOOGLE-EXTENDED (GEMINI) ──────────────────────────────────────────────
+# Allowed since 2026-12. Google-Extended is one switch for two things: Gemini
+# model training AND grounding (whether the Gemini app may use this site when
+# it answers a question). There is no way to allow grounding and refuse
+# training. Blocking it kept Miser out of Gemini's answers, so it is allowed,
+# as the one exception to ai-train=no. It has no effect on Google Search,
+# AI Overviews or AI Mode, which follow Googlebot.
+
+User-agent: Google-Extended
+Allow: /
+
 # ─── AI TRAINING CRAWLERS AND CONTROL TOKENS ───────────────────────────────
 # Blocked, per ai-train=no above. These exist to collect training data, or are
 # the vendor's documented switch for opting out of training. Blocking them
@@ -57,9 +68,6 @@ User-agent: GPTBot
 Disallow: /
 
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Google-Extended
 Disallow: /
 
 User-agent: Applebot-Extended
