@@ -283,6 +283,10 @@ ${jsonLd}
 <script src="/assets/nav-fold.js" defer></script>
 <script src="/assets/blog-signup.js?v=1" defer></script>
 <link rel="dns-prefetch" href="https://challenges.cloudflare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<link rel="stylesheet" href="/assets/site-look.css?v=1">
 </head>
 <body>
 
@@ -368,6 +372,10 @@ ${jsonLd}
 </script>
 <link rel="stylesheet" href="/assets/site-fixes.css?v=7">
 <script src="/assets/nav-fold.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<link rel="stylesheet" href="/assets/site-look.css?v=1">
 </head>
 <body>
 
