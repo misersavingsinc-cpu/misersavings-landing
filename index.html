@@ -1,2411 +1,685 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miser · Turn impulse buys into real savings. Skip. Stack.</title>
-<meta name="description" content="Log the impulse buys you skip and Miser moves that money from your checking to your own savings, toward a goal you chose. Free on iPhone and Android.">
-<meta name="p:domain_verify" content="4eda21e44544b0b785302c827739d5be">
-<link rel="canonical" href="https://misersavings.com/">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miser · Turn impulse buys into real savings. Skip. Stack.</title>
+    <meta
+      name="description"
+      content="Log the impulse buys you skip and Miser moves that money from your checking to your own savings, toward a goal you chose. Free on iPhone and Android."
+    />
+    <meta name="p:domain_verify" content="4eda21e44544b0b785302c827739d5be" />
+    <link rel="canonical" href="https://misersavings.com/" />
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Miser">
-<meta property="og:title" content="Miser · Turn impulse buys into real savings.">
-<meta property="og:description" content="Skip · Save · Stack. The savings app for the moments you almost spent.">
-<meta property="og:image" content="https://misersavings.com/og-image-v2.png">
-<meta property="og:image:alt" content="Miser · Turn impulse buys into real savings">
-<meta property="og:url" content="https://misersavings.com/">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Miser" />
+    <meta property="og:title" content="Miser · Turn impulse buys into real savings." />
+    <meta property="og:description" content="Skip · Save · Stack. The savings app for the moments you almost spent." />
+    <meta property="og:image" content="https://misersavings.com/og-image-v2.png" />
+    <meta property="og:image:alt" content="Miser · Turn impulse buys into real savings" />
+    <meta property="og:url" content="https://misersavings.com/" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Miser · Turn impulse buys into real savings.">
-<meta name="twitter:description" content="Skip · Save · Stack. The savings app for the moments you almost spent.">
-<meta name="twitter:image" content="https://misersavings.com/og-image-v2.png">
-<meta name="twitter:image:alt" content="Miser · Turn impulse buys into real savings">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Miser · Turn impulse buys into real savings." />
+    <meta name="twitter:description" content="Skip · Save · Stack. The savings app for the moments you almost spent." />
+    <meta name="twitter:image" content="https://misersavings.com/og-image-v2.png" />
+    <meta name="twitter:image:alt" content="Miser · Turn impulse buys into real savings" />
 
-<!-- SEO: explicit indexing + larger image previews in Google search results -->
-<meta name="robots" content="index,follow,max-image-preview:large">
+    <!-- SEO: explicit indexing + larger image previews in Google search results -->
+    <meta name="robots" content="index,follow,max-image-preview:large" />
 
-<!-- Favicons -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1C3D2B">
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1C3D2B" />
 
-<!-- Performance: warm up connections to GA + Turnstile before scripts request them -->
-<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-<link rel="dns-prefetch" href="https://challenges.cloudflare.com">
+    <!-- Performance: warm up connections to GA + Turnstile before scripts request them -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
 
-<!-- Google Analytics (GA4) — G-76HDNX2NG5 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-76HDNX2NG5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-76HDNX2NG5');
-</script>
+    <!-- Google Analytics (GA4) — G-76HDNX2NG5 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-76HDNX2NG5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-76HDNX2NG5");
+    </script>
 
-<!-- Microsoft Clarity — wwpbwo490v -->
-<script type="text/javascript">
-  (function(c,l,a,r,i,t,y){
-    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "wwpbwo490v");
-</script>
+    <!-- Microsoft Clarity — wwpbwo490v -->
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", "wwpbwo490v");
+    </script>
 
-<!-- JSON-LD Structured Data: Organization + WebSite.
+    <!-- JSON-LD Structured Data: Organization + WebSite.
      Add the Founder array (Person nodes) and sameAs (Twitter/LinkedIn/Crunchbase)
      when you're ready to be publicly attributed. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://misersavings.com/#organization",
-      "name": "Miser",
-      "alternateName": ["MiserSavings", "mı$er", "MiserSavings Inc."],
-      "legalName": "MiserSavings Inc.",
-      "url": "https://misersavings.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://misersavings.com/favicon-512x512.png",
-        "width": 512,
-        "height": 512
-      },
-      "image": "https://misersavings.com/og-image-v2.png",
-      "description": "Miser is a behavioral savings app. Log the impulse buys you skip, point each one at a goal, and once the locked total reaches the user's transfer minimum ($50, $100 or $200) and 7 days have passed since the last transfer, your skips move from your checking to your own savings account.",
-      "foundingDate": "2026-03-12",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Austin",
-        "addressRegion": "TX",
-        "addressCountry": "US"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "Customer Support",
-        "email": "support@misersavings.com",
-        "availableLanguage": "English"
-      },
-      "sameAs": [
-        "https://www.instagram.com/misersavings/",
-        "https://www.tiktok.com/@misersavings",
-        "https://x.com/misersavings"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://misersavings.com/#website",
-      "url": "https://misersavings.com/",
-      "name": "Miser",
-      "description": "Turn impulse buys into real savings. Miser turns the small purchases you almost made into real savings.",
-      "publisher": { "@id": "https://misersavings.com/#organization" },
-      "inLanguage": "en-US"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://misersavings.com/#app",
-      "name": "Miser",
-      "alternateName": "MiserSavings",
-      "description": "Miser is a behavioral microsavings app. Users log impulse purchases they chose not to make; once the locked total reaches the user's transfer minimum ($50, $100 or $200) and 7 days have passed since the last transfer, Miser batches those logged amounts and initiates a single ACH transfer from the user's checking to their own savings account. Users may also add money to a goal on demand, which starts its own transfer. Free to download.",
-      "applicationCategory": "FinanceApplication",
-      "applicationSubCategory": "Personal Finance",
-      "operatingSystem": "iOS, Android",
-      "installUrl": "https://apps.apple.com/us/app/id6763827599",
-      "downloadUrl": [
-        "https://apps.apple.com/us/app/id6763827599",
-        "https://play.google.com/store/apps/details?id=com.misersavings.app"
-      ],
-      "sameAs": [
-        "https://apps.apple.com/us/app/id6763827599",
-        "https://play.google.com/store/apps/details?id=com.misersavings.app"
-      ],
-      "url": "https://misersavings.com/what-is-miser.html",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free to download. A service fee of 3% of each transfer, never more than $5, added on top, applies to money movement."
-      },
-      "publisher": { "@id": "https://misersavings.com/#organization" },
-      "inLanguage": "en-US",
-      "availableOnDevice": ["iPhone", "Android phone"],
-      "featureList": [
-        "Log impulse-buy skips in three taps",
-        "ACH transfer from checking to your own savings account once your transfer minimum is locked and 7 days have passed, plus Add money on demand",
-        "Routines that save the same skip every day, by a tap or automatically",
-        "Goal-linked savings missions",
-        "Quit Companion for habit-cost tracking",
-        "Group savings goals with shared progress",
-        "Nine-rank recognition system",
-        "AI savings coach that spots patterns in the skips you log"
-      ],
-      "countryOfOrigin": "US",
-      "releaseNotes": "On the App Store and Google Play. Available to US residents 18+."
-    }
-  ]
-}
-</script>
-
-<!-- Cloudflare Turnstile — lazy-loaded when the waitlist section enters the viewport.
-     Avoids blocking page render (~475 KB from challenges.cloudflare.com). -->
-<style>
-/* ═══════════════════════════════════════════════════════════════
-   mı$er marketing site — brand tokens only
-═══════════════════════════════════════════════════════════════ */
-:root{
-  --dg:#1C3D2B; --sg:#2E6B45; --gld:#C8A820; --brz:#7A5B10;
-  --pch:#EDE8D0; --crm:#F5F0E0;
-  --fn:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden;width:100%;scroll-padding-top:80px}
-/* The nav wraps to two rows under 760px (about 110px tall), so in-page
-   links need more clearance or the section eyebrow lands under it. */
-@media(max-width:760px){html{scroll-padding-top:124px}}
-body{
-  font-family:var(--fn);background:var(--pch);color:var(--dg);
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  width:100%;max-width:100vw;
-}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-
-/* ── Guilloche (subtle treasury grid) ───────────────────────── */
-.gui-dk{
-  background-image:
-    repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(237,232,208,0.035) 30px),
-    repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(237,232,208,0.03) 30px);
-}
-.gui-lt{
-  background-image:
-    repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(28,61,43,0.035) 30px),
-    repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(28,61,43,0.03) 30px);
-}
-
-/* ── Typography utilities ───────────────────────────────────── */
-.eyebrow{
-  display:inline-block;font-size:11px;font-weight:700;
-  letter-spacing:0.22em;text-transform:uppercase;color:var(--brz);
-}
-.eyebrow.lt{color:var(--gld)}
-.rule{
-  display:inline-block;width:28px;height:1px;
-  background:var(--brz);vertical-align:middle;margin:0 10px 3px;
-}
-.rule.lt{background:rgba(200,168,32,0.5)}
-.h-display{
-  font-size:clamp(40px,6.2vw,72px);font-weight:900;
-  line-height:1.02;letter-spacing:-0.02em;
-}
-.h-section{
-  font-size:clamp(32px,4.6vw,52px);font-weight:900;
-  line-height:1.05;letter-spacing:-0.015em;
-}
-.h-section em{color:var(--sg);font-style:normal}
-.dk .h-section{color:var(--pch)}
-.dk .h-section em{color:var(--gld)}
-.sub{
-  font-size:clamp(15px,1.3vw,18px);line-height:1.55;
-  color:rgba(28,61,43,0.75);max-width:54ch;
-}
-.dk .sub{color:rgba(237,232,208,0.7)}
-
-.container{max-width:1200px;margin:0 auto;padding:0 32px}
-
-/* Scroll-reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.reveal[data-delay="1"]{transition-delay:.08s}
-.reveal[data-delay="2"]{transition-delay:.16s}
-.reveal[data-delay="3"]{transition-delay:.24s}
-
-/* ══════════════════════════════════════════════════════════════
-   NAV
-══════════════════════════════════════════════════════════════ */
-nav.site{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(28,61,43,0.92);
-  backdrop-filter:saturate(140%) blur(14px);
-  -webkit-backdrop-filter:saturate(140%) blur(14px);
-  border-bottom:0.5px solid rgba(200,168,32,0.18);
-  height:64px;display:flex;align-items:center;
-}
-nav.site .inner{
-  max-width:1200px;margin:0 auto;padding:0 32px;width:100%;
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-}
-.wm{
-  font-size:22px;font-weight:900;letter-spacing:-0.02em;color:var(--pch);
-  display:inline-flex;align-items:baseline;
-}
-.wm .d{color:var(--gld)}
-/* The logo inside a heading: same wordmark as the header, at heading size. */
-.wm-h{font-size:inherit;display:inline;letter-spacing:-0.02em}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{
-  font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
-  color:rgba(237,232,208,0.7);transition:color .2s;
-}
-.nav-links a:hover{color:var(--pch)}
-.nav-cta{
-  background:var(--gld);color:var(--dg);
-  font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;
-  padding:10px 18px;border-radius:8px;
-  transition:transform .15s,background .2s;
-}
-.nav-cta:hover{background:#d4b428;transform:translateY(-1px)}
-@media(max-width:760px){ .nav-links{display:none} }
-
-/* ══════════════════════════════════════════════════════════════
-   HERO
-══════════════════════════════════════════════════════════════ */
-.hero{
-  background:var(--dg);color:var(--pch);
-  padding:140px 32px 110px;position:relative;overflow:hidden;
-}
-.hero::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse 900px 600px at 70% 40%,rgba(46,107,69,0.32) 0%,transparent 70%);
-  pointer-events:none;
-}
-.hero::after{
-  content:"";position:absolute;inset:auto auto -40% -10%;width:60%;aspect-ratio:1;
-  border-radius:50%;border:1px solid rgba(200,168,32,0.08);pointer-events:none;
-  box-shadow:0 0 0 60px rgba(200,168,32,0.04) inset;
-}
-.hero-inner{
-  position:relative;z-index:2;max-width:1200px;margin:0 auto;
-  display:grid;grid-template-columns:1.15fr 0.85fr;gap:64px;align-items:center;
-}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:10px;
-  background:rgba(200,168,32,0.1);border:1px solid rgba(200,168,32,0.28);
-  border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:24px;
-}
-.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gld);
-  box-shadow:0 0 0 4px rgba(200,168,32,0.15); animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(200,168,32,0.35)}
-  50%{box-shadow:0 0 0 8px rgba(200,168,32,0)}
-}
-.hero-badge span{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gld)}
-
-/* Dictionary-entry hook — boxed, animated reveal */
-.dict{
-  margin:6px 0 28px;padding:22px 26px 20px;
-  border:1px solid rgba(237,232,208,0.14);
-  border-left:2px solid var(--gld);
-  background:rgba(237,232,208,0.025);
-  border-radius:4px;max-width:560px;position:relative;overflow:hidden;
-}
-.dict::before{
-  content:"entry — vol. i";position:absolute;top:14px;right:18px;
-  font-family:'EB Garamond',Georgia,serif;
-  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
-  color:rgba(200,168,32,1);
-}
-.dict-head{
-  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
-  font-family:'EB Garamond',Georgia,serif;color:var(--pch);
-  margin-bottom:14px;
-}
-.dict-word{font-size:28px;font-weight:600;letter-spacing:-0.01em;line-height:1}
-.dict-word .syl{color:rgba(237,232,208,0.7);font-weight:400;font-size:0.6em;margin-left:6px;letter-spacing:0}
-.dict-pos{font-size:13px;color:rgba(200,168,32,1);font-style:italic;letter-spacing:0.01em}
-.dict-defs{display:flex;flex-direction:column;gap:10px;
-  font-family:'EB Garamond',Georgia,serif;
-  font-size:16px;line-height:1.55;color:rgba(237,232,208,0.7)}
-.dict-def{display:flex;gap:12px;align-items:baseline;
-  opacity:0;transition:opacity .9s ease}
-.dict-def.show{opacity:1}
-.dict-num{flex:0 0 14px;font-size:11px;font-weight:700;color:rgba(200,168,32,1);
-  font-family:'Inter',sans-serif;letter-spacing:0.1em;padding-top:3px}
-.dict-tag{font-style:italic;color:rgba(237,232,208,0.7);margin-right:4px}
-.dict-def.modern{color:var(--pch)}
-.dict-def.modern .dict-tag{color:var(--gld)}
-.dict-cursor{
-  display:inline-block;width:0.5ch;height:1em;background:var(--gld);
-  margin-left:2px;vertical-align:-2px;opacity:.85;
-  animation:dictBlink 1s steps(2) infinite;
-}
-@keyframes dictBlink{50%{opacity:0}}
-@media(max-width:760px){
-  .dict{padding:18px 18px 16px}
-  .dict-word{font-size:22px}
-  .dict-defs{font-size:14px}
-}
-
-.hero h1{
-  color:var(--pch);font-size:clamp(44px,5.8vw,76px);
-  font-weight:900;line-height:0.98;letter-spacing:-0.025em;
-  margin-bottom:22px;max-width:14ch;
-}
-.hero h1 em{color:var(--gld);font-style:normal}
-.hero h1 .strike{
-  position:relative;color:rgba(237,232,208,0.7);
-}
-.hero h1 .strike::after{
-  content:"";position:absolute;left:-2%;right:-2%;top:55%;height:6%;
-  background:var(--gld);transform:rotate(-3deg);opacity:0.9;
-  border-radius:2px;
-}
-.hero p.lead{
-  font-size:clamp(16px,1.35vw,19px);line-height:1.55;
-  color:rgba(237,232,208,0.7);max-width:46ch;margin-bottom:36px;
-}
-.hero-ctas{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-/* ─── Hero waitlist capture ─────────────────────────────────
-   Collects the email above the fold, then hands off to the
-   full #waitlist form (which owns Turnstile + the endpoint).
-   Deliberately NOT a second submitting form — one Turnstile
-   widget per page. */
-.hero-wl{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;max-width:560px}
-.hero-wl-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
-.hero-wl input[type="email"]{
-  flex:1 1 210px;min-width:0;
-  background:rgba(237,232,208,0.06);
-  border:1.5px solid rgba(237,232,208,0.22);
-  color:var(--pch,#ede8d0);
-  font-size:15px;padding:15px 16px;border-radius:10px;
-  transition:border-color .2s,background .2s;
-}
-.hero-wl input[type="email"]::placeholder{color:rgba(237,232,208,0.7)}
-.hero-wl input[type="email"]:focus{
-  outline:none;border-color:rgba(200,168,32,1);
-  background:rgba(237,232,208,0.09);
-}
-.hero-wl .btn-gold{flex:0 0 auto}
-.hero-wl-note{
-  font-size:12.5px;color:rgba(237,232,208,0.7);letter-spacing:0.01em;margin:0;
-}
-@media (max-width:560px){
-  .hero-wl{max-width:none}
-  .hero-wl .btn-gold{width:100%;justify-content:center}
-}
-.store-shot{display:block;width:292px;height:auto;border-radius:26px;box-shadow:0 30px 80px -10px rgba(0,0,0,0.55);flex-shrink:0;position:relative}
-.store-shot.sm{width:252px;border-radius:22px}
-.step .store-shot{margin-bottom:-110px;z-index:2}
-@media (max-width:420px){.store-shot{width:min(292px,78vw)}}
-/* ─── Store gallery: the App Store screenshots, swipeable ─── */
-.store-gallery{background:var(--dg);padding:40px 0 48px}
-.sg-inner{max-width:1280px;margin:0 auto}
-.sg-strip{list-style:none;margin:0;padding:0 max(24px,env(safe-area-inset-left,0px));display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;scrollbar-width:none}
-.sg-strip::-webkit-scrollbar{display:none}
-.sg-strip li{flex:0 0 auto;scroll-snap-align:start;padding:6px 4px 10px}
-.sg-item{margin:0}
-.sg-strip .phone.sm{width:220px;height:472px;border-radius:36px;padding:9px}
-.sg-strip .phone.sm .phone-screen{border-radius:28px}
-.sg-item figcaption{margin-top:18px;text-align:center;display:flex;flex-direction:column;gap:4px}
-.sg-num{font-size:11px;font-weight:800;letter-spacing:0.18em;color:var(--gld)}
-.sg-cap{font-size:17px;font-weight:800;letter-spacing:-0.01em;color:var(--pch)}
-/* Wide screens: all five fit, so no scrolling and no cut-off phone. */
-@media (min-width:1100px){.sg-strip{justify-content:center;overflow-x:visible;scroll-snap-type:none}}
-.sg-dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
-.sg-dots span{width:7px;height:7px;border-radius:50%;background:rgba(237,232,208,0.3);transition:background .2s,transform .2s}
-.sg-dots span.on{background:var(--gld);transform:scale(1.2)}
-@media (min-width:1100px){.sg-dots{display:none}}
-.sg-strip:focus-visible{outline:2px solid var(--gld);outline-offset:4px}
-/* QR code for desktop visitors (2026-11-28): a laptop can't install an app,
-   so the code opens /get, which sends a phone to its store. Desktop only. */
-.qr-get{display:none;align-items:center;gap:14px;margin:6px 0 22px;max-width:360px}
-.qr-get img{flex:0 0 auto;width:88px;height:88px;border-radius:10px;background:#EDE8D0;padding:6px}
-.qr-get p{margin:0;font-size:13px;line-height:1.45;color:rgba(237,232,208,0.75)}
-.qr-get strong{color:var(--pch)}
-.qr-get.center{margin:0 auto 26px;text-align:left}
-@media (min-width:1024px) and (hover:hover){.qr-get{display:flex}}
-/* ─── Store buttons (launch 2026-11-27) ───────────────────── */
-.store-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.store-btns.center{justify-content:center;margin:6px 0 26px}
-/* Store badges (2026-11-28): badge with the Apple and Google Play logos,
-   the shape people recognise from every other app's site, in the brand's
-   lighter green (--sg) instead of black so it sits on the dark green. */
-.store-btn{display:inline-flex;flex-direction:row;align-items:center;gap:10px;min-width:176px;height:56px;
-  padding:0 18px 0 14px;border-radius:12px;background:var(--sg,#2E6B45);border:1px solid rgba(237,232,208,0.45);text-decoration:none;
-  line-height:1.05;transition:transform .15s,box-shadow .2s,border-color .2s}
-a.store-btn,a.store-btn:visited,a.store-btn:hover,a.store-btn span{color:#fff!important}
-.store-btn .sb-logo{flex:0 0 auto;width:26px;height:26px;fill:#fff}
-.store-btn .sb-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
-.store-btn .sb-small{font-size:11px;font-weight:500;letter-spacing:0.01em}
-.store-btn .sb-big{font-size:21px;font-weight:600;letter-spacing:-0.02em}
-.store-btn:hover{transform:translateY(-1px);background:#357A4F;border-color:var(--pch,#EDE8D0);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
-.store-btn:focus-visible{outline:2px solid var(--gld,#C8A820);outline-offset:3px}
-.store-btn .sb-small,.store-btn .sb-big{white-space:nowrap}
-/* Phones: one badge per row, full width, so each is a big tap target and
-   "Google Play" never wraps. */
-@media (max-width:560px){
-  .store-btns{flex-direction:column;gap:10px}
-  .store-btn{width:100%;min-width:0;justify-content:center}
-}
-.btn-gold{
-  display:inline-flex;align-items:center;gap:10px;
-  background:var(--gld);color:var(--dg);
-  font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;
-  padding:15px 26px;border-radius:10px;border:none;cursor:pointer;
-  transition:transform .15s,box-shadow .2s,background .2s;
-}
-.btn-gold:hover{background:#d4b428;transform:translateY(-2px);
-  box-shadow:0 12px 28px -8px rgba(200,168,32,0.45)}
-.btn-outline-lt{
-  display:inline-flex;align-items:center;gap:10px;
-  border:1.5px solid rgba(237,232,208,0.25);color:rgba(237,232,208,0.85);
-  font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
-  padding:14px 22px;border-radius:10px;transition:all .2s;background:transparent;cursor:pointer;
-}
-.btn-outline-lt:hover{border-color:var(--pch);color:var(--pch)}
-
-.hero-foot{
-  margin-top:28px;display:flex;gap:24px;flex-wrap:wrap;
-  font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
-  color:rgba(237,232,208,0.7);
-}
-.hero-foot .dot{color:var(--gld);margin:0 4px}
-
-/* Hero right column */
-.hero-right{position:relative;display:flex;justify-content:center;align-items:center;min-height:620px}
-.hero-right::before{
-  content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:480px;height:480px;border-radius:50%;
-  border:1px dashed rgba(200,168,32,0.22);
-  animation:spin 60s linear infinite;
-}
-.hero-right::after{
-  content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:360px;height:360px;border-radius:50%;
-  border:1px solid rgba(200,168,32,0.1);
-}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-
-.ticker{
-  position:absolute;top:12px;left:0;right:0;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:8px 14px;border:1px solid rgba(200,168,32,0.22);
-  background:rgba(28,61,43,0.6);backdrop-filter:blur(6px);
-  border-radius:8px;z-index:5;
-  font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
-  color:rgba(237,232,208,0.7);
-}
-.ticker .live{display:inline-flex;align-items:center;gap:6px;color:var(--gld)}
-.ticker .live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gld);
-  box-shadow:0 0 0 3px rgba(200,168,32,0.2);animation:pulse 2s infinite}
-
-@media(max-width:960px){
-  .hero{padding:112px 20px 80px}
-  .hero-inner{grid-template-columns:1fr;gap:48px}
-  .hero-right{min-height:560px}
-  /* phones: the store buttons come straight after the pitch, before the
-     phone image, so the first screen offers a way to install. */
-  .hero-inner{display:flex;flex-direction:column;gap:0}
-  .hero-left{display:contents}
-  .hero-left > h1{order:1}
-  .hero-left > .lead{order:2;margin-bottom:24px}
-  .hero-left > .store-btns{order:3}
-  .hero-left > .hero-wl-note{order:4}
-  .hero-right{order:5;min-height:0;margin:36px 0 32px}
-  .hero-left > .hero-ctas{order:6}
-}
-
-/* ══════════════════════════════════════════════════════════════
-   PHONE FRAME (shared) — used as imagery
-══════════════════════════════════════════════════════════════ */
-.phone{
-  width:292px;height:620px;background:#0d0d0d;border-radius:48px;padding:11px;
-  box-shadow:
-    0 0 0 1.5px #222,0 0 0 3px #111,
-    0 30px 80px -10px rgba(0,0,0,0.55),inset 0 0 0 1px #3a3a3a;
-  position:relative;flex-shrink:0;
-}
-.phone.sm{width:252px;height:540px;border-radius:42px;padding:10px}
-.phone::before{
-  content:"";position:absolute;left:-3px;top:110px;width:3px;height:32px;
-  background:#1a1a1a;border-radius:2px 0 0 2px;
-  box-shadow:0 44px 0 #1a1a1a,0 80px 0 #1a1a1a;
-}
-.phone::after{
-  content:"";position:absolute;right:-3px;top:138px;width:3px;height:56px;
-  background:#1a1a1a;border-radius:0 2px 2px 0;
-}
-.phone-screen{
-  width:100%;height:100%;border-radius:38px;overflow:hidden;
-  position:relative;display:flex;flex-direction:column;
-}
-.phone.sm .phone-screen{border-radius:32px}
-.di{
-  position:absolute;top:12px;left:50%;transform:translateX(-50%);
-  width:100px;height:28px;background:#0d0d0d;border-radius:14px;z-index:30;
-}
-.phone.sm .di{width:90px;height:25px}
-
-/* Screen backgrounds */
-.s-pch{background:var(--pch);color:var(--dg)}
-.s-dg{background:var(--dg);color:var(--pch)}
-.s-crm{background:var(--crm);color:var(--dg)}
-
-/* Status bar */
-.sb{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:16px 22px 0;flex-shrink:0;z-index:10;
-  font-size:11px;font-weight:700;
-}
-.sb.dk-ic{color:rgba(28,61,43,0.75)}
-.sb.lt-ic{color:rgba(237,232,208,0.85)}
-
-/* Tab bar (parchment) */
-.tbar{
-  display:flex;flex-shrink:0;padding:8px 0 12px;
-  background:var(--crm);border-top:0.5px solid rgba(28,61,43,0.1);
-}
-.tbar .t{flex:1;text-align:center;font-size:11px;font-weight:700;
-  letter-spacing:0.05em;text-transform:uppercase;color:rgba(28,61,43,0.75)}
-.tbar .t.a{color:var(--sg)}
-.tbar .t .ic{font-size:15px;display:block;margin-bottom:3px}
-
-/* Dark tab bar (deep green) */
-.tbar.dk{background:rgba(20,40,28,0.6);border-top:0.5px solid rgba(255,255,255,0.06)}
-.tbar.dk .t{color:rgba(237,232,208,0.7)}
-.tbar.dk .t.a{color:var(--gld)}
-
-/* Screen content wrap */
-.scw{flex:1;display:flex;flex-direction:column;overflow:hidden}
-
-/* Progress bars (reusable) */
-.pb{height:6px;border-radius:3px;background:rgba(28,61,43,0.1);overflow:hidden}
-.pb.lt{background:rgba(255,255,255,0.1)}
-.pb .f{height:100%;border-radius:3px;background:var(--sg);transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.pb .f.g{background:var(--gld)}
-.pb .f.brz{background:var(--brz)}
-
-/* Card (generic) */
-.pc-card{margin:0 18px;border-radius:12px;overflow:hidden;flex-shrink:0;
-  background:var(--crm);border:1px solid rgba(28,61,43,0.09)}
-.pc-card .row{display:flex;align-items:center;gap:8px;padding:9px 12px}
-.pc-card .row + .row{border-top:0.5px solid rgba(28,61,43,0.08)}
-
-/* Duotone icons */
-.dico{display:inline-flex;align-items:center;justify-content:center;line-height:0;flex-shrink:0}
-.dico svg{width:100%;height:100%;display:block}
-/* icon-disc: cream pill behind icon, used inside phone screens */
-.ic-disc{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:38px;height:38px;border-radius:50%;
-  background:rgba(200,168,32,0.12);flex-shrink:0;
-}
-.ic-disc.sm{width:30px;height:30px}
-.ic-disc.lg{width:54px;height:54px}
-.ic-disc.dg{background:rgba(28,61,43,0.15)}
-.ic-disc.dk{background:rgba(237,232,208,0.08);border:1px solid rgba(200,168,32,0.35)}
-.ic-tile{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:5px;background:var(--crm);border-radius:11px;padding:9px 4px;
-  font-size:11px;font-weight:700;color:var(--dg);
-  border:1px solid rgba(28,61,43,0.06);
-}
-.ic-tile.on{background:var(--dg);color:var(--pch)}
-.ic-tile.on .dico{color:var(--pch)}
-
-/* App-style cards (parchment surface, soft) */
-.app-card{
-  margin:0 18px;background:var(--crm);
-  border-radius:18px;padding:16px;flex-shrink:0;
-  box-shadow:0 1px 2px rgba(28,61,43,0.04);
-}
-.app-card + .app-card{margin-top:12px}
-
-/* "Mission" rows for goals list */
-.mission-row{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--crm);border-radius:14px}
-.mission-row + .mission-row{margin-top:8px}
-.mission-pb{height:6px;border-radius:3px;background:rgba(28,61,43,0.08);overflow:hidden;margin-top:5px}
-.mission-pb .f{height:100%;background:var(--sg);border-radius:3px}
-
-/* Streak chip */
-.streak{
-  display:inline-flex;align-items:center;gap:4px;
-  background:rgba(139,105,20,0.12);border:1px solid rgba(139,105,20,0.28);
-  border-radius:20px;padding:3px 10px;
-  font-size:11px;font-weight:700;color:var(--brz);letter-spacing:0.04em;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   SECTION SHELL
-══════════════════════════════════════════════════════════════ */
-section.band{padding:110px 32px;position:relative}
-section.band.pch{background:var(--pch);color:var(--dg)}
-section.band.crm{background:var(--crm);color:var(--dg)}
-section.band.dg{background:var(--dg);color:var(--pch)}
-
-.band-head{max-width:760px;margin:0 auto 64px;text-align:center}
-.band-head .rule-pair{
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  margin-bottom:14px;
-}
-.band-head .rule-pair .line{flex:0 0 40px;height:1px;background:var(--brz);opacity:.5}
-.dg .band-head .rule-pair .line{background:rgba(200,168,32,0.4)}
-.band-head h2{margin-bottom:16px}
-.band-head .sub{margin:0 auto;text-align:center}
-
-/* ══════════════════════════════════════════════════════════════
-   HOW IT WORKS
-══════════════════════════════════════════════════════════════ */
-.steps{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
-  max-width:1360px;margin:0 auto;
-}
-@media(max-width:1399px){ .steps{grid-template-columns:repeat(2,1fr);max-width:820px} }
-.step{
-  background:var(--crm);border:1px solid rgba(28,61,43,0.1);
-  border-radius:20px;padding:32px 28px 24px;
-  display:flex;flex-direction:column;gap:20px;
-  position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s;
-}
-.step:hover{transform:translateY(-6px);border-color:rgba(139,105,20,0.35)}
-.step .snum{
-  display:flex;align-items:center;gap:10px;
-  font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--brz);
-}
-.step .snum .dot{width:5px;height:5px;border-radius:50%;background:var(--brz)}
-.step h3{
-  font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-0.015em;color:var(--dg);
-}
-.step h3 em{color:var(--sg);font-style:normal}
-.step p{font-size:15px;line-height:1.55;color:rgba(28,61,43,0.75)}
-.step .phone-well{
-  display:flex;justify-content:center;align-items:flex-start;
-  background:var(--dg);border-radius:16px;padding:28px 0 0;margin-top:auto;overflow:hidden;
-  min-height:360px;position:relative;
-}
-.step .phone-well.pch-well{background:linear-gradient(180deg,var(--pch) 0%,#e2dcc3 100%);border:1px solid rgba(28,61,43,0.08)}
-.step .phone-well::before{
-  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
-  background-image:
-    repeating-linear-gradient(0deg,transparent,transparent 19px,rgba(237,232,208,0.04) 20px),
-    repeating-linear-gradient(90deg,transparent,transparent 19px,rgba(237,232,208,0.04) 20px);
-}
-.step .phone-well.pch-well::before{
-  background-image:
-    repeating-linear-gradient(0deg,transparent,transparent 19px,rgba(28,61,43,0.035) 20px),
-    repeating-linear-gradient(90deg,transparent,transparent 19px,rgba(28,61,43,0.03) 20px);
-}
-.step .phone{transform:none;margin-bottom:-110px;position:relative;z-index:2}
-.steps .step{padding:30px 22px 22px}
-
-@media(max-width:960px){
-  .steps{grid-template-columns:1fr;gap:24px}
-  section.band{padding:80px 20px}
-}
-
-/* ══════════════════════════════════════════════════════════════
-   VAULT DEMO
-══════════════════════════════════════════════════════════════ */
-.vault-inner{
-  max-width:1200px;margin:0 auto;display:grid;
-  grid-template-columns:1fr 1fr;gap:80px;align-items:center;
-}
-.vault-left .h-section{text-align:left}
-.vault-left .eyebrow{text-align:left}
-.vault-left .sub{text-align:left}
-.vault-counter{
-  margin-top:40px;padding:28px;
-  background:rgba(237,232,208,0.04);border:1px solid rgba(200,168,32,0.2);
-  border-radius:20px;position:relative;overflow:hidden;
-}
-.vault-counter::before{
-  content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;
-  border-radius:50%;border:1px dashed rgba(200,168,32,0.18);
-}
-.vc-label{
-  font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
-  color:var(--gld);opacity:.8;margin-bottom:10px;
-  display:flex;align-items:center;gap:8px;
-}
-.vc-label .live-dot{width:6px;height:6px;border-radius:50%;background:var(--gld);
-  box-shadow:0 0 0 4px rgba(200,168,32,0.15);animation:pulse 2s infinite}
-.vc-num{
-  font-size:clamp(64px,9vw,104px);font-weight:900;color:var(--pch);
-  letter-spacing:-0.035em;line-height:.95;
-  font-variant-numeric:tabular-nums;
-}
-.vc-num .d{color:var(--gld)}
-.vc-num .cents{font-size:0.5em;color:rgba(237,232,208,0.7);font-weight:700;margin-left:4px;vertical-align:top}
-.vc-sub{font-size:13px;color:rgba(237,232,208,0.7);margin-top:6px;font-weight:600;letter-spacing:0.04em}
-.vc-pb{height:10px;border-radius:5px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:20px}
-.vc-pf{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--sg),var(--gld));
-  transition:width 1.4s cubic-bezier(.2,.7,.2,1);width:0%;}
-.vc-foot{
-  display:flex;justify-content:space-between;margin-top:10px;
-  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
-  color:rgba(237,232,208,0.7);
-}
-.vc-foot .goal{color:var(--gld)}
-
-.vc-stream{
-  margin-top:16px;font-size:11px;color:rgba(237,232,208,0.7);
-  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-  min-height:18px;
-}
-.vc-stream .add{color:var(--sg)}
-
-/* Light variant of the vault counter (for cream section bg) */
-.vault-counter-lt{
-  background:rgba(28,61,43,0.03);
-  border:1px solid rgba(28,61,43,0.1);
-}
-.vault-counter-lt::before{border-color:rgba(139,105,20,0.22)}
-.vault-counter-lt .vc-label{color:var(--brz);opacity:.9}
-.vault-counter-lt .vc-label .live-dot{background:var(--sg);box-shadow:0 0 0 4px rgba(46,107,69,0.18)}
-.vault-counter-lt .vc-num{color:var(--dg)}
-.vault-counter-lt .vc-num .d{color:var(--brz)}
-.vault-counter-lt .vc-num .cents{color:rgba(28,61,43,0.75)}
-.vault-counter-lt .vc-sub{color:rgba(28,61,43,0.75)}
-.vault-counter-lt .vc-pb{background:rgba(28,61,43,0.08)}
-.vault-counter-lt .vc-foot{color:rgba(28,61,43,0.75)}
-.vault-counter-lt .vc-foot .goal{color:var(--brz)}
-.vault-counter-lt .vc-stream{color:rgba(28,61,43,0.75)}
-.vault-counter-lt .vc-stream .add{color:var(--sg)}
-
-.vault-right{display:flex;justify-content:center}
-@media(max-width:960px){ .vault-inner{grid-template-columns:1fr;gap:56px} }
-
-/* ══════════════════════════════════════════════════════════════
-   GROUPS
-══════════════════════════════════════════════════════════════ */
-.groups-inner{
-  max-width:1200px;margin:0 auto;display:grid;
-  grid-template-columns:1fr 1fr;gap:80px;align-items:center;
-}
-.groups-text .eyebrow{text-align:left}
-.groups-text .h-section{text-align:left}
-.groups-text .sub{text-align:left;margin-left:0}
-.groups-list{margin-top:32px;display:flex;flex-direction:column;gap:18px}
-.gf{display:flex;gap:16px;align-items:flex-start}
-.gf-bullet{
-  width:40px;height:40px;border-radius:10px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--crm);border:1px solid rgba(28,61,43,0.1);
-  font-weight:900;font-size:14px;color:var(--brz);letter-spacing:0;
-  font-variant-numeric:tabular-nums;
-}
-.gf-title{font-size:16px;font-weight:800;color:var(--dg);margin-bottom:4px}
-.gf-desc{font-size:14px;color:rgba(28,61,43,0.75);line-height:1.55}
-.groups-phone-wrap{display:flex;justify-content:center;position:relative}
-#quit .groups-phone-wrap{order:-1}
-.groups-phone-wrap::before{
-  content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(200,168,32,0.08) 0%,transparent 70%);
-}
-
-/* ══════════════════════════════════════════════════════════════
-   PRICING
-══════════════════════════════════════════════════════════════ */
-.pricing-wrap{
-  max-width:920px;margin:0 auto;
-  display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;
-}
-.price-tile{
-  background:var(--crm);border:1.5px solid rgba(28,61,43,0.1);
-  border-radius:24px;padding:44px 36px;
-  display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;
-  transition:transform .3s,border-color .25s;
-}
-.price-tile:hover{transform:translateY(-4px);border-color:rgba(139,105,20,0.35)}
-.price-tile.dark{background:var(--dg);color:var(--pch);border-color:rgba(200,168,32,1)}
-.price-tile::before{
-  content:"";position:absolute;top:-50px;right:-50px;width:180px;height:180px;
-  border-radius:50%;border:1px dashed rgba(28,61,43,0.1);
-}
-.price-tile.dark::before{border-color:rgba(200,168,32,1)}
-.pt-label{
-  font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--brz);
-  display:flex;align-items:center;gap:10px;
-}
-.price-tile.dark .pt-label{color:var(--gld)}
-.pt-price{
-  font-size:clamp(60px,7vw,92px);font-weight:900;line-height:.95;
-  letter-spacing:-0.025em;color:var(--dg);
-  font-variant-numeric:tabular-nums;
-  display:flex;align-items:baseline;gap:2px;
-}
-.price-tile.dark .pt-price{color:var(--pch)}
-.pt-price .sym{font-size:0.5em;font-weight:700;color:var(--brz)}
-.price-tile.dark .pt-price .sym{color:var(--gld)}
-.pt-sub{font-size:15px;font-weight:600;color:rgba(28,61,43,0.75);letter-spacing:0.01em}
-.price-tile.dark .pt-sub{color:rgba(237,232,208,0.7)}
-.pt-body{
-  font-size:14px;line-height:1.6;color:rgba(28,61,43,0.75);margin-top:8px;
-  padding-top:20px;border-top:0.5px solid rgba(28,61,43,0.1);
-}
-.price-tile.dark .pt-body{color:rgba(237,232,208,0.7);border-top-color:rgba(200,168,32,1)}
-.pt-body strong{color:var(--dg);font-weight:800}
-.price-tile.dark .pt-body strong{color:var(--gld)}
-
-.pricing-note{
-  max-width:760px;margin:40px auto 0;text-align:center;
-  font-size:14px;color:rgba(28,61,43,0.75);line-height:1.6;
-}
-.pricing-note em{font-style:normal;color:var(--brz);font-weight:700}
-
-@media(max-width:760px){
-  .pricing-wrap{grid-template-columns:1fr}
-  .groups-inner,.vault-inner{grid-template-columns:1fr;gap:56px}
-}
-
-/* ══════════════════════════════════════════════════════════════
-   WAITLIST
-══════════════════════════════════════════════════════════════ */
-.wl{
-  max-width:640px;margin:0 auto;text-align:center;position:relative;z-index:2;
-}
-.wl h2{color:var(--pch);margin-bottom:12px}
-.wl p.lead{color:rgba(237,232,208,0.7);margin:0 auto 36px;font-size:17px;max-width:44ch}
-.wl-ask{margin:4px 0 12px;font-size:16px;font-weight:700;color:var(--pch);text-align:center}
-.wl-form{
-  display:flex;flex-direction:column;gap:8px;padding:8px;
-  background:rgba(237,232,208,0.06);border:1px solid rgba(237,232,208,0.15);
-  border-radius:14px;transition:border-color .25s,background .25s;
-}
-.wl-form:focus-within{border-color:rgba(200,168,32,1);background:rgba(237,232,208,0.08)}
-.wl-form input[type="text"],.wl-form input[type="email"]{
-  background:transparent;border:none;outline:none;
-  color:var(--pch);font-family:inherit;font-size:16px;
-  padding:14px 16px;min-width:0;width:100%;
-}
-.wl-form input::placeholder{color:rgba(237,232,208,0.7)}
-.wl-emailrow{display:flex;gap:10px;align-items:stretch}
-.wl-emailrow input{flex:1;min-width:0}
-.wl-form button{
-  background:var(--gld);color:var(--dg);border:none;cursor:pointer;
-  font-family:inherit;font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;
-  padding:0 28px;border-radius:10px;transition:background .2s,transform .15s;
-}
-.wl-form button:hover{background:#d4b428;transform:translateY(-1px)}
-.wl-form button:disabled{opacity:0.55;cursor:not-allowed;transform:none}
-.wl-platform{
-  display:flex;flex-wrap:wrap;align-items:center;gap:14px;
-  padding:8px 14px 6px;font-family:inherit;
-}
-.wl-platform-label{
-  font-size:11px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;
-  color:rgba(200,168,32,1);
-}
-.wl-platform label{
-  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
-  font-size:13px;font-weight:600;color:rgba(237,232,208,0.72);
-  transition:color .15s;
-}
-.wl-platform label:hover{color:var(--pch)}
-.wl-platform input[type="radio"]{accent-color:var(--gld);margin:0;cursor:pointer}
-.cf-turnstile{margin:14px auto 0;display:flex;justify-content:center}
-.wl-error{
-  display:none;background:rgba(180,60,40,0.12);border:1px solid rgba(180,60,40,0.45);
-  border-radius:12px;padding:14px 18px;text-align:center;color:#F5C7BC;
-  font-size:13.5px;line-height:1.5;margin-top:14px;
-  animation:pop .35s cubic-bezier(.2,.7,.2,1);
-}
-.wl-error.on{display:block}
-.wl-error a{color:var(--gld);text-decoration:underline}
-.wl-foot{
-  margin-top:18px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
-  color:rgba(237,232,208,0.7);line-height:1.7;
-}
-.wl-foot .dot{color:var(--gld);margin:0 6px}
-.wl-foot a{color:rgba(237,232,208,0.7);text-decoration:underline;text-underline-offset:2px}
-.wl-foot a:hover{color:var(--pch)}
-@keyframes shake{
-  10%,90%{transform:translateX(-2px)}
-  20%,80%{transform:translateX(3px)}
-  30%,50%,70%{transform:translateX(-5px)}
-  40%,60%{transform:translateX(5px)}
-}
-
-.wl-success{
-  display:none;background:rgba(46,107,69,0.15);border:1px solid rgba(46,107,69,0.4);
-  border-radius:14px;padding:32px 24px;text-align:center;
-  animation:pop .5s cubic-bezier(.2,.7,.2,1);
-}
-@keyframes pop{
-  from{opacity:0;transform:scale(.96) translateY(10px)}
-  to{opacity:1;transform:none}
-}
-.wl-success.on{display:block}
-.wl-form-wrap.off{display:none}
-.wl-check{
-  width:52px;height:52px;border-radius:50%;margin:0 auto 14px;
-  background:rgba(200,168,32,0.15);border:2px solid var(--gld);
-  display:flex;align-items:center;justify-content:center;
-  font-size:22px;color:var(--gld);font-weight:900;
-}
-.wl-success h3{
-  font-size:22px;font-weight:900;color:var(--pch);margin-bottom:6px;letter-spacing:-0.01em;
-}
-.wl-success p{font-size:14px;color:rgba(237,232,208,0.7);line-height:1.5}
-.wl-success .email{color:var(--gld);font-weight:700}
-
-.wl-section{
-  background:var(--dg);padding:120px 32px;position:relative;overflow:hidden;
-}
-.wl-section::before{
-  content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:780px;height:780px;border-radius:50%;
-  background:radial-gradient(circle,rgba(200,168,32,0.08) 0%,transparent 70%);
-}
-
-/* ══════════════════════════════════════════════════════════════
-   RANKS
-══════════════════════════════════════════════════════════════ */
-.ranks-head{max-width:760px;margin:0 auto 56px;text-align:center}
-.ranks-head .h-section{margin:14px auto 16px}
-.ranks-head .sub{margin:0 auto;max-width:60ch}
-
-.ranks-grid{
-  max-width:1080px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-.rank-card{
-  background:var(--crm);border:1px solid rgba(28,61,43,0.08);
-  border-radius:22px;padding:26px 22px 22px;
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
-  transition:transform .25s ease, border-color .25s ease;
-}
-.rank-card:hover{transform:translateY(-3px);border-color:rgba(139,105,20,0.4)}
-.rank-card .crest{
-  width:88px;height:88px;border-radius:50%;
-  background:var(--dg);position:relative;
-  display:flex;align-items:center;justify-content:center;color:var(--pch);
-  flex-shrink:0;
-}
-.rank-card .crest.r-bronze{box-shadow:0 0 0 2px var(--brz)}
-.rank-card .crest.r-gold{box-shadow:0 0 0 2.5px var(--gld)}
-.rank-card .crest.r-double{
-  box-shadow:
-    0 0 0 3px var(--gld),
-    0 0 0 5px var(--crm),
-    0 0 0 6.5px rgba(200,168,32,0.55);
-}
-.rank-card .crest.r-grand{
-  background:var(--crm);color:var(--dg);
-  box-shadow:
-    0 0 0 2px var(--dg),
-    0 0 0 4px var(--gld),
-    0 0 0 6px rgba(28,61,43,0.85),
-    0 0 0 7.5px rgba(200,168,32,0.6);
-}
-.rank-card .crest svg{width:42px;height:42px;display:block}
-.rank-card .crest.r-grand svg{color:var(--dg)}
-.rank-card .r-num{
-  font-size:11px;font-weight:800;letter-spacing:0.22em;
-  color:var(--brz);text-transform:uppercase;font-variant-numeric:tabular-nums;
-}
-.rank-card .r-name{
-  font-size:18px;font-weight:900;letter-spacing:-0.01em;color:var(--dg);
-}
-.rank-card .r-meta{
-  font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
-  color:rgba(28,61,43,0.75);font-variant-numeric:tabular-nums;
-  padding-top:8px;margin-top:auto;border-top:0.5px solid rgba(28,61,43,0.08);width:100%;
-}
-.rank-card .r-meta .sep{color:rgba(28,61,43,0.75);margin:0 4px}
-
-.ranks-voice{
-  max-width:920px;margin:64px auto 0;
-  background:var(--crm);border:1px solid rgba(28,61,43,0.08);
-  border-radius:24px;padding:36px 40px;
-  border-left:3px solid var(--dg);
-}
-.ranks-voice .eyebrow{margin-bottom:14px}
-.ranks-voice .v-line{
-  display:grid;grid-template-columns:1fr 2fr;gap:18px;padding:14px 0;
-  border-bottom:0.5px solid rgba(28,61,43,0.08);
-  font-size:15px;line-height:1.5;
-}
-.ranks-voice .v-line:last-child{border-bottom:0}
-.ranks-voice .v-line strong{
-  font-weight:900;color:var(--dg);font-size:14px;letter-spacing:0;
-}
-.ranks-voice .v-line span{color:rgba(28,61,43,0.78);font-style:italic}
-
-.ranks-meta{
-  max-width:760px;margin:48px auto 0;text-align:center;
-  font-size:13px;color:rgba(28,61,43,0.75);line-height:1.7;
-}
-.ranks-meta em{font-style:normal;color:var(--brz);font-weight:700}
-
-@media(max-width:900px){
-  .ranks-grid{grid-template-columns:repeat(2,1fr)}
-  .ranks-voice .v-line{grid-template-columns:1fr;gap:4px}
-  .ranks-voice{padding:28px 24px}
-}
-@media(max-width:520px){
-  .ranks-grid{grid-template-columns:1fr;gap:14px}
-}
-
-/* ══════════════════════════════════════════════════════════════
-   FOOTER
-══════════════════════════════════════════════════════════════ */
-footer.site{
-  background:#131e16;padding:56px 32px 36px;color:rgba(237,232,208,0.7);
-  border-top:0.5px solid rgba(200,168,32,0.12);
-}
-footer.site .inner{
-  max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;
-}
-footer.site .wm{margin-bottom:8px}
-.foot-tag{font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
-  color:rgba(237,232,208,0.7);line-height:1.8}
-.foot-links{display:flex;flex-wrap:wrap;gap:24px;font-size:12px;font-weight:700;
-  letter-spacing:0.12em;text-transform:uppercase;color:rgba(237,232,208,0.7)}
-.foot-links a{white-space:nowrap}
-.foot-links a:hover{color:var(--pch)}
-/* Support email: its own line under the blurb, in normal case, not one more
-   uppercase item in the link row (2026-11-28). */
-.foot-contact{margin-top:10px;font-size:13px;color:rgba(237,232,208,0.7)}
-.foot-contact a{color:var(--gld);text-decoration:none;font-weight:600}
-.foot-contact a:hover{text-decoration:underline}
-@media(max-width:760px){
-  .foot-links{justify-content:center;gap:16px 20px;font-size:11px;letter-spacing:0.1em}
-}
-.foot-legal{width:100%;margin-top:28px;padding-top:20px;border-top:0.5px solid rgba(237,232,208,0.08);
-  font-size:11px;line-height:1.7;color:rgba(237,232,208,0.7);max-width:none}
-.foot-legal strong{color:rgba(237,232,208,0.7)}
-.foot-blurb{margin-top:14px;font-size:13px;line-height:1.55;color:rgba(237,232,208,0.7);max-width:280px}
-
-/* Dictionary interlude — full-width chapter break */
-.interlude{
-  position:relative;
-  background:var(--dg);
-  color:var(--pch);
-  padding:120px 24px;
-  overflow:hidden;
-  border-top:1px solid rgba(200,168,32,0.15);
-  border-bottom:1px solid rgba(200,168,32,0.15);
-}
-.interlude::before,.interlude::after{
-  content:"";position:absolute;left:50%;transform:translateX(-50%);
-  width:min(880px,86%);height:1px;background:rgba(200,168,32,0.22);
-}
-.interlude::before{top:60px}
-.interlude::after{bottom:60px}
-.interlude-inner{
-  max-width:880px;margin:0 auto;text-align:center;position:relative;
-  font-family:'EB Garamond',Georgia,serif;
-}
-.interlude-stamp{
-  font-size:11px;letter-spacing:0.32em;text-transform:uppercase;
-  color:rgba(200,168,32,1);font-family:'Inter',sans-serif;font-weight:700;
-  margin-bottom:36px;
-}
-.interlude-stamp .gem{display:inline-block;width:5px;height:5px;border-radius:50%;
-  background:var(--gld);margin:0 14px;vertical-align:3px}
-.interlude-head{
-  display:flex;align-items:baseline;justify-content:center;gap:18px;
-  flex-wrap:wrap;margin-bottom:48px;
-}
-.interlude-word{font-size:clamp(56px,7vw,96px);font-weight:600;
-  letter-spacing:-0.02em;line-height:1}
-.interlude-word .dol{color:var(--gld);font-weight:600}
-.interlude-ipa{font-size:clamp(20px,1.8vw,26px);color:rgba(237,232,208,0.7);
-  font-style:italic}
-.interlude-pos{font-size:clamp(16px,1.4vw,20px);color:rgba(200,168,32,1);
-  font-style:italic}
-.interlude-defs{
-  display:flex;flex-direction:column;gap:24px;
-  font-size:clamp(18px,1.7vw,24px);line-height:1.55;
-  text-align:left;max-width:660px;margin:0 auto 56px;
-}
-.interlude-def{display:flex;gap:20px;align-items:baseline;color:rgba(237,232,208,0.7)}
-.interlude-def.modern{color:var(--pch)}
-.interlude-num{flex:0 0 28px;font-family:'Inter',sans-serif;
-  font-size:12px;font-weight:700;letter-spacing:0.18em;
-  color:rgba(200,168,32,1);padding-top:6px}
-.interlude-def.modern .interlude-num{color:var(--gld)}
-.interlude-tag{font-style:italic;color:rgba(237,232,208,0.7);margin-right:6px}
-.interlude-def.modern .interlude-tag{color:var(--gld)}
-.interlude-q{
-  font-style:italic;font-size:clamp(28px,3.6vw,46px);
-  letter-spacing:-0.01em;color:var(--pch);margin-top:8px;
-}
-.interlude-q .qmk{color:var(--gld);font-style:normal}
-@media(max-width:760px){
-  .interlude{padding:80px 20px}
-  .interlude::before{top:36px}.interlude::after{bottom:36px}
-  .interlude-stamp{margin-bottom:24px}
-  .interlude-head{margin-bottom:32px;gap:10px}
-  .interlude-defs{gap:18px;margin-bottom:36px}
-  .interlude-num{flex:0 0 22px}
-}
-
-/* Brand meta tiles inside waitlist */
-.wl-meta{
-  margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-  text-align:left;
-}
-.wl-meta-card{
-  padding:18px 18px 16px;border:1px solid rgba(200,168,32,0.22);
-  background:rgba(237,232,208,0.03);border-radius:14px;position:relative;
-}
-.wl-meta-card::before{
-  content:"";position:absolute;top:10px;right:12px;width:5px;height:5px;
-  border-radius:50%;background:var(--gld);opacity:.6;
-}
-.wm-num{font-size:18px;font-weight:900;color:var(--pch);letter-spacing:-0.01em;line-height:1.1}
-.wm-lbl{margin-top:6px;font-size:11px;font-weight:700;letter-spacing:0.14em;
-  text-transform:uppercase;color:rgba(200,168,32,1)}
-@media(max-width:760px){
-  .wl-meta{grid-template-columns:repeat(2,1fr)}
-}
-</style>
-
-<style>
-/* Mobile nav fix (2026-08-12): .nav-links was display:none under 760px with
-   no hamburger. Wraps the links onto a second row instead. */
-@media (max-width: 760px) {
-  nav.site { height: auto; }
-  nav.site .inner {
-    flex-wrap: wrap; row-gap: 8px; padding: 10px 20px 12px; gap: 12px;
-  }
-  nav.site .wm      { order: 1; }
-  nav.site .nav-cta { order: 2; }
-  nav.site .nav-links {
-    display: flex; order: 3; width: 100%;
-    gap: 18px; flex-wrap: wrap; padding: 0; margin: 0;
-  }
-  nav.site .nav-links a { font-size:11px; letter-spacing: 0.02em; }
-  nav.site .nav-links { gap: 13px; }
-  .hero { padding-top: 130px; }
-}
-@media (max-width: 400px) {
-  nav.site .nav-links { gap: 11px; }
-  nav.site .nav-links a { font-size:11px; }
-}
-
-/* Phones (2026-12-01): the header link row stays one line and scrolls
-   sideways instead of wrapping to a third row. Six links (Habit cost added)
-   no longer fit in 375px, and a third row covered the top of every page. */
-@media (max-width: 760px) {
-  nav .nav-links { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  nav .nav-links::-webkit-scrollbar { display: none; }
-  nav .nav-links li { flex: 0 0 auto; }
-}
-/* Narrow phones: tighten the row so all six links show at 375px. Below
-   that the row still scrolls rather than wrapping. */
-@media (max-width: 420px) {
-  nav .nav-links { gap: 6px !important; justify-content: space-between; }
-  nav .nav-links a { font-size: 10.5px !important; letter-spacing: 0 !important; }
-}
-</style>
-<style id="a11y-fixes">
-/* WCAG 2.1 AA pass — see misersavings-accessibility-review-2026-09-16.md */
-.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-.skip:focus{left:16px;top:12px;width:auto;height:auto;z-index:9999;padding:10px 16px;
-  background:#F5F0E0;color:#1C3D2B;border-radius:6px;font-weight:700;font-size:13px;
-  text-decoration:none;outline:3px solid #C8A820;outline-offset:2px}
-.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
-  clip:rect(0 0 0 0);white-space:nowrap;border:0}
-:focus-visible{outline:3px solid #C8A820;outline-offset:2px;border-radius:4px}
-.wl-emailrow:focus-within{border-color:#C8A820!important;outline:3px solid #C8A820;outline-offset:2px}
-.nav-links a,nav a,.foot-links a{padding-block:8px}
-.nav-links a{padding-block:14px}
-.cents{color:rgba(28,61,43,0.60)!important}
-
-/* links on dark callout surfaces: --sg (#2E6B45) is a light-ground colour */
-.callout-top a,.callout a,.dk a,.gui-dk a{color:#D4B428}
-.callout-top a:hover,.callout a:hover{color:#EDE8D0}
-/* gold on mid-green panels needs the brighter tint to clear 4.5:1 */
-.wl-platform-label{color:#D4B428!important}
-/* gold is a dark-surface colour; on cream/peach it reads as bronze */
-.crm .eyebrow,.pch .eyebrow,.legal-inner .eyebrow{color:#7A5B10}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
-    transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
-
-/* 1.4.11 Non-text Contrast — the hero email field's boundary measured 1.8:1
-   against its own ground; 0.47 alpha clears 3:1 (3.01:1). */
-#heroWlEmail{border-color:rgba(237,232,208,0.47)}
-/* 2.4.7 Focus Visible + 1.4.11 — `.hero-wl input:focus{outline:none}` beat the
-   bare :focus-visible rule on specificity, so the text fields had no ring at
-   all. Re-assert it at equal-or-higher specificity and keep the gold border. */
-input:focus-visible,textarea:focus-visible,select:focus-visible,
-.hero-wl input[type="email"]:focus-visible{
-  outline:3px solid #C8A820!important;outline-offset:2px;
-  border-color:#C8A820!important}
-/* How it works, step 3: a week's receipt */
-.rcpt{width:88%;max-width:236px;margin:0 auto;background:#FBF8EE;border-radius:6px;padding:20px 18px 16px;
-  box-shadow:0 18px 40px -18px rgba(28,61,43,0.35);transform:rotate(-1.5deg);
-  -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 100%/16px 100% repeat-x;
-          mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 100%/16px 100% repeat-x}
-.rcpt-h{font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#7A5B10;
-  padding-bottom:10px;margin-bottom:8px;border-bottom:1px dashed rgba(28,61,43,0.3)}
-.rcpt-row,.rcpt-tot{display:flex;justify-content:space-between;font-size:14px;line-height:1.9;color:var(--dg)}
-.rcpt-row span:last-child,.rcpt-tot span:last-child{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.rcpt-tot{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(28,61,43,0.3);font-weight:900;font-size:17px}
-.rcpt-move{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--dg);color:var(--pch);border-radius:10px;padding:10px 8px;font-size:13px;font-weight:800}
-.rcpt-arrow{color:#D4B428;font-size:16px}
-.rcpt-note{margin-top:10px;text-align:center;font-size:12px;font-weight:700;color:rgba(28,61,43,0.75)}
-@media (prefers-reduced-motion:reduce){.rcpt{transform:none}}
-/* How it works: the live demo block had no styles and sat hard left */
-.how-demo{max-width:1200px;margin:64px auto 0;text-align:center}
-.how-demo-head{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
-.how-demo-head .rule{flex:0 0 40px;height:1px;background:rgba(139,105,20,0.4)}
-.how-demo-h{font-size:26px;font-weight:900;letter-spacing:-0.02em;color:var(--dg);margin:0 0 8px}
-.how-demo-h em{color:var(--sg);font-style:normal}
-.how-demo-sub{font-size:15px;line-height:1.55;color:rgba(28,61,43,0.75);max-width:560px;margin:0 auto 28px}
-.how-demo .vault-counter{text-align:left;max-width:760px;margin:0 auto}
-/* How it works, step 3: checking -> savings diagram */
-.step .phone-well.flow-well{min-height:510px;align-items:center;padding:0}
-.flow{width:100%;max-width:236px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:10px}
-.flow-acct{background:var(--crm);border:1px solid rgba(28,61,43,0.14);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
-.flow-acct.flow-to{background:var(--dg);border-color:var(--dg)}
-.flow-k{font-size:18px;font-weight:900;letter-spacing:-0.01em;color:var(--dg)}
-.flow-b{font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:rgba(28,61,43,0.75)}
-.flow-to .flow-k{color:var(--pch)}
-.flow-to .flow-b{color:rgba(237,232,208,0.75)}
-.flow-arrow{text-align:center;font-size:26px;line-height:1;font-weight:900;color:#7A5B10}
-.flow-cap{text-align:center;font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:#7A5B10;margin-top:-4px}
-.flow-note{margin-top:6px;text-align:center;font-size:12px;font-weight:700;line-height:1.6;color:rgba(28,61,43,0.75)}
-/* 1.4.10 Reflow — body{overflow-x:hidden} was swallowing wide tables at phone
-   width, making the last column unreachable. Give the table its own scroller
-   and make it keyboard-reachable. */
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-.table-scroll:focus-visible{outline:3px solid #C8A820;outline-offset:2px}
-.table-scroll table{margin:0}
-</style>
-<style id="ux-review-2026-11-28">
-/* Remaining fixes from docs/website/ux-review-2026-11-28.md (app repo). */
-
-/* 9. Phones: the two-row header took ~110px of every screen. After the
-   first screen of scrolling, the link row folds away; scrolling back to
-   the top brings it back. The nav is fixed, so nothing below it jumps. */
-@media (max-width: 760px){
-  nav.site .nav-links{transition:opacity .2s}
-  nav.site.compact .nav-links{display:none}
-}
-
-/* 14. Phones: each How it works card carried a full ~520px phone after a
-   strip that already shows the same screens. Show the top of the phone. */
-@media (max-width: 760px){
-  .step .phone-well{min-height:0;max-height:330px;
-    -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-  .step .phone-well.flow-well{max-height:none;-webkit-mask-image:none;mask-image:none;min-height:0}
-}
-
-/* 19. Contrast: the demo eyebrow (4.2:1 at 11px) and the footer handles
-   (3.2:1) are lifted to AA. */
-.vault-counter-lt .vc-label{opacity:1}
-.foot-social a span[style*="opacity"]{opacity:.85!important}
-
-/* 19. Tap targets: footer links, the consent-line links and the social
-   links reach 44px tall. */
-.foot-links a{padding-block:12px}
-.wl-foot a{display:inline-block;padding-block:12px}
-.foot-legal a{display:inline-block;padding-block:10px}
-
-/* Small phones: the email field was squeezed to "you@wherever" next to the
-   Subscribe button; the button goes under the field instead. */
-@media (max-width: 420px){
-  .wl-emailrow{flex-direction:column}
-  .wl-emailrow button{width:100%;min-height:48px}
-}
-
-/* Homepage FAQ shows 4 of the 17 questions; link to the rest. */
-.faq-more{margin-top:28px;font-size:15px;font-weight:700}
-.faq-more a{color:var(--sg);text-decoration:none}
-.faq-more a:hover{text-decoration:underline}
-
-/* Desktop: the group screen is the one with real people on it; a bigger
-   phone so the member photos read (292px wide made them ~20px faces). */
-@media (min-width: 1100px){
-  #groups .phone{width:360px;height:764px;border-radius:58px;padding:13px}
-  #groups .phone .phone-screen{border-radius:46px}
-}
-
-/* Phones: the Quit Companion phone sat above its heading; the heading now
-   comes first, as in every other section. */
-@media (max-width: 960px){ #quit .groups-phone-wrap{order:0} }
-
-/* Phones: the live demo label wrapped and left "DEMO" alone on a line. */
-@media (max-width: 420px){ .vc-label .vc-extra{display:none} }
-.foot-social a{display:inline-block;padding-block:12px}
-/* Phones: keep the two section labels on one line, and stack the Follow links. */
-@media (max-width: 420px){
-  .how-demo-head .eyebrow, .wl .rule-pair .eyebrow{white-space:nowrap}
-  .how-demo-head .rule, .wl .rule-pair > span:not(.eyebrow){flex:0 0 20px !important}
-}
-@media (max-width: 360px){ .wl .rule-pair > span:not(.eyebrow){display:none} }
-@media (max-width: 600px){
-  .foot-social{flex-direction:column;align-items:flex-start !important;gap:0 !important}
-  .foot-social > span{margin-bottom:2px}
-  .foot-social a{padding-block:10px}
-}
-</style>
-</head>
-<body>
-
-<!-- ═══════ DUOTONE ICON LIBRARY ═══════ -->
-<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
-  <defs>
-    <!-- Store logos for the download badges -->
-    <symbol id="logo-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
-    <symbol id="logo-play" viewBox="0 0 24 24"><path fill="#FBBC04" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#4285F4" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#34A853" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#EA4335" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></symbol>
-    <!-- Style note: stroke = dark green (currentColor or #1C3D2B), accent fills = gold #C8A820. -->
-    <!-- Lifestyle / goal icons -->
-    <symbol id="i-fish" viewBox="0 0 24 24">
-      <path d="M3 5 C 9 8, 14 12, 19 18" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M19 18 l2.4 -1.4" stroke="#1C3D2B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M8.5 17 C 11 14.5, 14.5 14.5, 17 17 C 14.5 19.5, 11 19.5, 8.5 17 Z" fill="#C8A820" stroke="#1C3D2B" stroke-width="1.2" stroke-linejoin="round"/>
-      <circle cx="15" cy="16.5" r="0.7" fill="#1C3D2B"/>
-      <path d="M7 17 L 5 15.5 L 5 18.5 Z" fill="#1C3D2B"/>
-    </symbol>
-
-    <symbol id="i-umbrella" viewBox="0 0 24 24">
-      <path d="M3 12 C 6 6, 18 6, 21 12 Z" fill="#1C3D2B"/>
-      <path d="M12 5 L12 18" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M9 19 q1.5 -1.5 3 0 q1.5 1.5 3 0 q1.5 -1.5 3 0" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-      <path d="M3 19 q1.5 -1.5 3 0" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-    </symbol>
-
-    <symbol id="i-target" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" fill="none" stroke="#1C3D2B" stroke-width="1.6"/>
-      <circle cx="12" cy="12" r="5.5" fill="none" stroke="#1C3D2B" stroke-width="1.4"/>
-      <circle cx="12" cy="12" r="2.2" fill="#C8A820"/>
-    </symbol>
-
-    <symbol id="i-people" viewBox="0 0 24 24">
-      <circle cx="9" cy="8" r="3" fill="none" stroke="#1C3D2B" stroke-width="1.6"/>
-      <path d="M3 19 C 3 15, 6 13, 9 13 C 12 13, 15 15, 15 19" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="16.5" cy="7" r="2.2" fill="#C8A820"/>
-      <path d="M13 16 C 14 13.5, 17 13, 19 13.5 C 21 14, 21.5 16, 21.5 18" fill="none" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-shield" viewBox="0 0 24 24">
-      <path d="M12 3 L 20 6 L 20 13 C 20 17, 16 20, 12 21 C 8 20, 4 17, 4 13 L 4 6 Z" fill="none" stroke="#1C3D2B" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M9 13 L 14 8" stroke="#C8A820" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-dice" viewBox="0 0 24 24">
-      <rect x="4" y="4" width="16" height="16" rx="3" fill="#1C3D2B"/>
-      <circle cx="8.5" cy="8.5" r="1.3" fill="#C8A820"/>
-      <circle cx="15.5" cy="8.5" r="1.3" fill="#C8A820"/>
-      <circle cx="12" cy="12" r="1.3" fill="#C8A820"/>
-      <circle cx="8.5" cy="15.5" r="1.3" fill="#C8A820"/>
-      <circle cx="15.5" cy="15.5" r="1.3" fill="#C8A820"/>
-    </symbol>
-
-    <!-- Skip categories -->
-    <symbol id="i-coffee" viewBox="0 0 24 24">
-      <path d="M5 10 L 18 10 L 17 18 C 17 19, 16 20, 15 20 L 8 20 C 7 20, 6 19, 6 18 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M18 12 L 21 12 L 21 16 L 18 16" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M9 7 L 9 4 M12 7 L 12 4 M15 7 L 15 4" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-bowl" viewBox="0 0 24 24">
-      <path d="M3 12 L 21 12 C 21 17, 17 20, 12 20 C 7 20, 3 17, 3 12 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M3 12 L 21 12" stroke="#1C3D2B" stroke-width="1.6"/>
-      <path d="M9 8 L 9 5 M12 8 L 12 4 M15 8 L 15 5" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-snacks" viewBox="0 0 24 24">
-      <path d="M5 8 L 19 8 L 18 20 L 6 20 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M4 8 L 20 8" stroke="#C8A820" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M8 5 L 16 5" stroke="#1C3D2B" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M8 5 L 8 8 M16 5 L 16 8" stroke="#1C3D2B" stroke-width="1.6"/>
-    </symbol>
-
-    <symbol id="i-drinks" viewBox="0 0 24 24">
-      <path d="M7 5 L 17 5 L 16 19 C 16 19.5, 15.5 20, 15 20 L 9 20 C 8.5 20, 8 19.5, 8 19 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M7.7 12 L 16.3 12 L 16 19 C 16 19.5, 15.5 20, 15 20 L 9 20 C 8.5 20, 8 19.5, 8 19 Z" fill="#C8A820"/>
-      <path d="M9 8 L 15 8" stroke="#1C3D2B" stroke-width="1.2"/>
-    </symbol>
-
-    <symbol id="i-box" viewBox="0 0 24 24">
-      <path d="M4 8 L 12 4 L 20 8 L 20 18 L 12 22 L 4 18 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M4 8 L 12 12 L 20 8" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M12 12 L 12 22" stroke="#1C3D2B" stroke-width="1.6"/>
-      <path d="M8 6 L 16 10" stroke="#C8A820" stroke-width="1.8"/>
-    </symbol>
-
-    <symbol id="i-burger" viewBox="0 0 24 24">
-      <path d="M4 10 C 4 7, 8 5, 12 5 C 16 5, 20 7, 20 10 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M4 14 L 20 14" stroke="#C8A820" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M4 17 C 4 18.5, 5.5 19, 7 19 L 17 19 C 18.5 19, 20 18.5, 20 17" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="i-car" viewBox="0 0 24 24">
-      <path d="M4 15 L 5 11 C 5.3 10, 6 9.5, 7 9.5 L 17 9.5 C 18 9.5, 18.7 10, 19 11 L 20 15 L 20 18 L 4 18 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="8" cy="18" r="1.6" fill="#C8A820"/>
-      <circle cx="16" cy="18" r="1.6" fill="#C8A820"/>
-      <path d="M6.5 13 L 17.5 13" stroke="#1C3D2B" stroke-width="1.4"/>
-    </symbol>
-
-    <symbol id="i-recur" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8" fill="none" stroke="#1C3D2B" stroke-width="1.6"/>
-      <path d="M12 8 L 12 12 L 14.5 14" stroke="#C8A820" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-      <path d="M16 4 L 20 6 L 18 9" fill="none" stroke="#1C3D2B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="i-cart" viewBox="0 0 24 24">
-      <path d="M3 5 L 5 5 L 7 16 L 18 16 L 20 8 L 7 8" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="9" cy="20" r="1.6" fill="#C8A820"/>
-      <circle cx="17" cy="20" r="1.6" fill="#C8A820"/>
-    </symbol>
-
-    <symbol id="i-receipt" viewBox="0 0 24 24">
-      <path d="M6 3 L 18 3 L 18 21 L 15 19 L 12 21 L 9 19 L 6 21 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M9 8 L 15 8 M9 12 L 15 12" stroke="#C8A820" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M9 16 L 13 16" stroke="#1C3D2B" stroke-width="1.4" stroke-linecap="round"/>
-    </symbol>
-
-    <!-- Quit Companion -->
-    <symbol id="i-cig" viewBox="0 0 24 24">
-      <rect x="3" y="11" width="15" height="3" rx="0.5" fill="none" stroke="#1C3D2B" stroke-width="1.5"/>
-      <rect x="15" y="11" width="3" height="3" fill="#C8A820"/>
-      <path d="M19 12.5 L 21 11 M19 12.5 L 21 14" stroke="#C8A820" stroke-width="1.4" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-glass" viewBox="0 0 24 24">
-      <path d="M7 4 L 17 4 L 14 12 C 13.5 13, 13 13.5, 13 14.5 L 13 19 L 16 20 L 8 20 L 11 19 L 11 14.5 C 11 13.5, 10.5 13, 10 12 Z" fill="none" stroke="#1C3D2B" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M8 6 L 16 6 L 14.5 9 L 9.5 9 Z" fill="#C8A820"/>
-    </symbol>
-
-    <symbol id="i-vape" viewBox="0 0 24 24">
-      <rect x="3" y="10" width="13" height="5" rx="1.2" fill="none" stroke="#1C3D2B" stroke-width="1.5"/>
-      <rect x="16" y="11" width="3" height="3" fill="#C8A820"/>
-      <path d="M20 12.5 L 22 12.5" stroke="#C8A820" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M5 8 L 7 6 M9 8 L 11 6" stroke="#C8A820" stroke-width="1.4" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-leaf" viewBox="0 0 24 24">
-      <path d="M12 21 L 12 12" stroke="#1C3D2B" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M12 12 L 5 5 M12 12 L 19 5 M12 12 L 3 9 M12 12 L 21 9 M12 12 L 6 14 M12 12 L 18 14" stroke="#1C3D2B" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="12" cy="12" r="1.5" fill="#C8A820"/>
-    </symbol>
-
-    <symbol id="i-ticket" viewBox="0 0 24 24">
-      <path d="M3 8 L 21 8 C 21 8, 20 10, 20 12 C 20 14, 21 16, 21 16 L 3 16 C 3 16, 4 14, 4 12 C 4 10, 3 8, 3 8 Z" fill="none" stroke="#1C3D2B" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M12 9 L 13.2 11.4 L 15.8 11.7 L 13.9 13.5 L 14.4 16 L 12 14.8 L 9.6 16 L 10.1 13.5 L 8.2 11.7 L 10.8 11.4 Z" fill="#C8A820"/>
-    </symbol>
-
-    <!-- Misc -->
-    <symbol id="i-cash" viewBox="0 0 24 24">
-      <rect x="3" y="7" width="18" height="12" rx="1.5" fill="none" stroke="#1C3D2B" stroke-width="1.6"/>
-      <rect x="5" y="5" width="14" height="3" fill="none" stroke="#1C3D2B" stroke-width="1.6"/>
-      <circle cx="12" cy="13" r="2.2" fill="#C8A820"/>
-      <path d="M12 11 L 12 15 M11 12 L 13 14" stroke="#1C3D2B" stroke-width="1" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-home" viewBox="0 0 24 24">
-      <path d="M4 11 L 12 4 L 20 11 L 20 20 L 14 20 L 14 14 L 10 14 L 10 20 L 4 20 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="i-bars" viewBox="0 0 24 24">
-      <path d="M5 19 L 5 12 M10 19 L 10 8 M15 19 L 15 14 M20 19 L 20 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-person" viewBox="0 0 24 24">
-      <circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M4 20 C 4 16, 8 14, 12 14 C 16 14, 20 16, 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-plus" viewBox="0 0 24 24">
-      <path d="M12 5 L 12 19 M5 12 L 19 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-flame" viewBox="0 0 24 24">
-      <path d="M12 3 C 10 8, 6 9, 6 14 C 6 18, 9 21, 12 21 C 15 21, 18 18, 18 14 C 18 11, 15 10, 14 7 C 13.5 9, 12 11, 12 11 C 12 11, 13 7, 12 3 Z" fill="#1C3D2B"/>
-      <path d="M12 13 C 11 15, 10 16, 10 18 C 10 19.5, 11 20.5, 12 20.5 C 13 20.5, 14 19.5, 14 18 C 14 16.5, 13 15.5, 12 13 Z" fill="#C8A820"/>
-    </symbol>
-
-    <symbol id="av-john" viewBox="0 0 40 40">
-      <defs>
-        <clipPath id="av-john-clip"><circle cx="20" cy="20" r="20"/></clipPath>
-      </defs>
-      <g clip-path="url(#av-john-clip)">
-        <rect width="40" height="40" fill="#E8C9A8"/>
-        <path d="M6 18 C 7 9, 14 5, 20 5 C 26 5, 33 9, 34 18 C 34 13, 32 12, 30 12 C 28 12, 26 13, 20 13 C 14 13, 12 12, 10 12 C 8 12, 6 13, 6 18 Z" fill="#3a2818"/>
-        <ellipse cx="20" cy="22" rx="11" ry="13" fill="#E8C9A8"/>
-        <ellipse cx="16" cy="22" rx="1.2" ry="1.6" fill="#1C3D2B"/>
-        <ellipse cx="24" cy="22" rx="1.2" ry="1.6" fill="#1C3D2B"/>
-        <path d="M14 19 L 18 18.5 M22 18.5 L 26 19" stroke="#3a2818" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M20 23 L 19.5 26 L 21 26.5" stroke="#b8946d" stroke-width="0.8" stroke-linecap="round" fill="none"/>
-        <path d="M17 29 Q 20 31 23 29" stroke="#1C3D2B" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-        <path d="M0 40 C 4 34, 10 32, 20 32 C 30 32, 36 34, 40 40 Z" fill="#2E6B45"/>
-      </g>
-    </symbol>
-
-    <symbol id="av-wendy" viewBox="0 0 40 40">
-      <defs>
-        <clipPath id="av-wendy-clip"><circle cx="20" cy="20" r="20"/></clipPath>
-      </defs>
-      <g clip-path="url(#av-wendy-clip)">
-        <rect width="40" height="40" fill="#F0D2B4"/>
-        <path d="M5 24 C 5 12, 11 5, 20 5 C 29 5, 35 12, 35 24 L 35 40 L 31 40 L 31 26 C 31 22, 30 20, 28 20 L 12 20 C 10 20, 9 22, 9 26 L 9 40 L 5 40 Z" fill="#6b3a1a"/>
-        <ellipse cx="20" cy="22" rx="10" ry="12" fill="#F0D2B4"/>
-        <path d="M11 16 C 13 12, 17 11, 20 11 C 23 11, 27 12, 29 16 C 27 14, 23 15, 20 15 C 17 15, 13 14, 11 16 Z" fill="#6b3a1a"/>
-        <ellipse cx="16" cy="22" rx="1.2" ry="1.6" fill="#1C3D2B"/>
-        <ellipse cx="24" cy="22" rx="1.2" ry="1.6" fill="#1C3D2B"/>
-        <path d="M14 19 Q 16 18 18 19 M22 19 Q 24 18 26 19" stroke="#6b3a1a" stroke-width="1" stroke-linecap="round" fill="none"/>
-        <path d="M20 23 L 19.5 26 L 21 26.5" stroke="#c69c75" stroke-width="0.8" stroke-linecap="round" fill="none"/>
-        <path d="M17 29 Q 20 31 23 29" stroke="#c25c4a" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-        <circle cx="10" cy="24" r="0.8" fill="#C8A820"/>
-        <circle cx="30" cy="24" r="0.8" fill="#C8A820"/>
-        <path d="M0 40 C 4 34, 10 32, 20 32 C 30 32, 36 34, 40 40 Z" fill="#8B6914"/>
-      </g>
-    </symbol>
-
-    <symbol id="i-chevron" viewBox="0 0 24 24">
-      <path d="M9 5 L 16 12 L 9 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </symbol>
-
-    <!-- ─── Rank crests (engraved-feel marks) ─────────────────── -->
-    <symbol id="r-coin" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <text x="12" y="15.5" text-anchor="middle" font-size="10" font-weight="900" fill="currentColor" font-family="-apple-system,sans-serif">$</text>
-    </symbol>
-    <symbol id="r-wallet" viewBox="0 0 24 24">
-      <rect x="3.5" y="6.5" width="17" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M3.5 10 H 20.5" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="17" cy="14" r="1.4" fill="currentColor"/>
-    </symbol>
-    <symbol id="r-lock" viewBox="0 0 24 24">
-      <rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M8 11 V 8 a4 4 0 0 1 8 0 V 11" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="12" cy="15.5" r="1.5" fill="currentColor"/>
-    </symbol>
-    <symbol id="r-anchor" viewBox="0 0 24 24">
-      <circle cx="12" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M12 8 V 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M8 11 H 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M5 16 a7 7 0 0 0 14 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="r-flame" viewBox="0 0 24 24">
-      <path d="M12 3 C 9 7 6 9 6 13 a6 6 0 0 0 12 0 C 18 10 14.5 8 12 3 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M12 9 C 10.5 11 9.5 12.5 9.5 14 a2.5 2.5 0 0 0 5 0 C 14.5 12.5 13.5 11 12 9 Z" fill="currentColor"/>
-    </symbol>
-    <symbol id="r-shieldR" viewBox="0 0 24 24">
-      <path d="M12 3 L 20 6 V 12 C 20 16 16.5 19.5 12 21 C 7.5 19.5 4 16 4 12 V 6 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M9 12 L 11 14 L 15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </symbol>
-    <symbol id="r-medal" viewBox="0 0 24 24">
-      <path d="M8 3 L 12 9 L 16 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="12" cy="15" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="12" cy="15" r="2.4" fill="currentColor"/>
-    </symbol>
-    <symbol id="r-crown" viewBox="0 0 24 24">
-      <path d="M3 8 L 7 14 L 12 6 L 17 14 L 21 8 V 18 H 3 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="3" cy="8" r="1.1" fill="currentColor"/>
-      <circle cx="12" cy="6" r="1.1" fill="currentColor"/>
-      <circle cx="21" cy="8" r="1.1" fill="currentColor"/>
-    </symbol>
-    <symbol id="r-trophy" viewBox="0 0 24 24">
-      <path d="M7 4 H 17 V 9 a 5 5 0 0 1 -10 0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M7 5 H 4 V 8 a 3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M17 5 H 20 V 8 a 3 3 0 0 1 -3 3" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M12 14 V 18" stroke="currentColor" stroke-width="1.6"/>
-      <path d="M8 20 H 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- ═══════ NAV ═══════ -->
-<a class="skip" href="#main">Skip to main content</a>
-<nav class="site">
-  <div class="inner">
-    <a href="#top" class="wm" aria-label="Miser home">mı<span class="d">$</span>er</a>
-    <ul class="nav-links">
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#quit">Quit</a></li>
-      <li><a href="#groups">Groups</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="habit-cost.html">Habit cost</a></li>
-      <li><a href="blog/">Blog</a></li>
-    </ul>
-    <a href="#download" class="nav-cta">Get the app</a>
-  </div>
-</nav>
-<main id="main">
-
-<!-- ═══════ HERO ═══════ -->
-<section class="hero gui-dk" id="top">
-  <div class="hero-inner">
-
-    <div class="hero-left reveal in">
-      <h1>Break the habit. <em>Keep the money.</em></h1>
-      <p class="lead">Skip the latte, the takeout, the 1am cart. Log it in three taps and that amount moves from your checking to your own savings account. Your bank, your accounts. Miser is not a bank and gives you no balance to spend. Available only in the United States.</p>
-      <div class="store-btns">
-        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span> <span class="sb-big">App Store</span></span></a>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span> <span class="sb-big">Google Play</span></span></a>
-      </div>
-      <p class="hero-wl-note">Free to download · iPhone and Android · US only</p>
-      <div class="qr-get"><img src="/assets/get-qr.svg" width="88" height="88" alt="QR code that opens Miser in your phone's app store"><p><strong>On a computer?</strong> Scan with your phone's camera to get Miser.</p></div>
-      <div class="hero-ctas">
-        <a href="#how" class="btn-outline-lt">See how it works</a>
-      </div>
-    </div>
-
-    <!-- Hero phone: Home screen, money moving from checking to savings -->
-    <div class="hero-right reveal in" data-delay="2">
-      <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-home.webp?v=20261128" alt="Miser Home screen: $188.73 locked from 17 skips, led by coffee, with the next transfer date, $2,769.31 saved in all and a 23-day streak." width="640" height="1392" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ═══════ APP SCREENS STRIP (real screens; five, captioned, 2026-11-28) ═══════ -->
-<section class="store-gallery" aria-label="Screens from the Miser app">
-  <div class="sg-inner">
-    <ul class="sg-strip" tabindex="0" aria-label="Miser app screens">
-      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-home-cards.webp" alt="Miser Home with a profile photo: a share card for 25 lunches out skipped, a Cigarettes quit card at 49 clean days, the Japan trip goal at 64% and the Miser coach." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">01</span><span class="sg-cap">Everything on Home</span></figcaption></figure></li>
-      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-skip.webp" alt="Logging a skip in Miser: $6.50 with Coffee chosen from the category grid, going to a Japan trip goal." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">02</span><span class="sg-cap">Three taps</span></figcaption></figure></li>
-      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-goals.webp?v=20261128" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">03</span><span class="sg-cap">Point it at something</span></figcaption></figure></li>
-      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-group.webp" alt="Miser shared goal screen: Lisbon 2027 with three members, Alex, Sam and Priya, each with their own progress, and a list of what each person saved." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">04</span><span class="sg-cap">Save with friends</span></figcaption></figure></li>
-      <li><figure class="sg-item"><div class="phone sm"><div class="phone-screen"><img src="/assets/app/v3-quit.webp?v=20261128" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><figcaption><span class="sg-num">05</span><span class="sg-cap">Clean days add up</span></figcaption></figure></li>
-    </ul>
-    <div class="sg-dots" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- ═══════ HOW IT WORKS ═══════ -->
-<section class="band pch gui-lt" id="how">
-  <div class="band-head reveal">
-    <div class="rule-pair"><span class="line"></span><span class="eyebrow">How it works</span><span class="line"></span></div>
-    <h2 class="h-section">Say no to the latte. <br><em>Say yes to savings.</em></h2>
-    <p class="sub">You could move the money yourself. You won't. Miser catches it the moment you say no, sends it from your checking to a savings account you own, and makes you want to do it again tomorrow.</p>
-  </div>
-
-  <div class="steps">
-
-    <!-- STEP 1 — Skip it -->
-    <div class="step reveal">
-      <div class="snum"><span>Step 01</span><span class="dot" aria-hidden="true"></span><span>Skip it</span></div>
-      <h3>Skipped the drive-thru? <em>That counts.</em></h3>
-      <p>Log it in three taps. Skip the same coffee every weekday? Make it a routine and Miser asks once a day, or saves it for you automatically. Quitting something for good? Every clean day counts too.</p>
-      <div class="phone-well pch-well">
-        <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-skip.webp" alt="Logging a skip in Miser: $6.50 with Coffee chosen from the category grid, going to a Japan trip goal." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- STEP 2 — Set your goals -->
-    <div class="step reveal" data-delay="1">
-      <div class="snum"><span>Step 02</span><span class="dot" aria-hidden="true"></span><span>Set your goals</span></div>
-      <h3>Give every skip a <em>destination</em>.</h3>
-      <p>A new camera. Hawaii with friends. The habit you're quitting for good. Pick a goal, share it if you like, and watch the bar move.</p>
-      <div class="phone-well pch-well">
-        <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-goals.webp?v=20261128" alt="Miser Goals screen: New camera at 74%, Japan trip at 51% and Rainy day fund at 17%, each with an Add money button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- STEP 3 — Stack it -->
-    <div class="step reveal" data-delay="2">
-      <div class="snum"><span>Step 03</span><span class="dot" aria-hidden="true"></span><span>Stack it</span></div>
-      <h3>Watch the pile <em>grow</em>.</h3>
-      <p>Keep the streak alive and climb nine ranks from Cheap Curious to Grand Scrooge, then share the ones you earn. The Coach spots your patterns, like the day you skip most, and helps you do it again.</p>
-      <div class="phone-well pch-well">
-        <div class="phone sm">
-          <div class="phone-screen"><img src="/assets/app/v3-rank.webp" alt="Miser rank screen: Bona Fide Cheapskate struck, a 23-day streak and $2,769.00 locked, with a Post it button." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- STEP 4 — Send it home -->
-    <div class="step reveal" data-delay="3">
-      <div class="snum"><span>Step 04</span><span class="dot" aria-hidden="true"></span><span>Send it home</span></div>
-      <h3>Straight into <em>your</em> savings.</h3>
-      <p>Pick a transfer minimum: $50, $100 or $200. Once your locked total reaches it and 7 days have passed since your last transfer, it moves from your checking to a savings account you own. Want to move money toward a goal right now? Tap Add money.</p>
-      <div class="phone-well pch-well flow-well">
-        <div class="rcpt" role="img" aria-label="An example week: a $5 latte, a $12.50 lunch and a $38 late-night cart, all skipped, add up to $55.50, which moves from your checking to your savings. Locked just means counted; the money is still yours.">
-          <div class="rcpt-h">This week&rsquo;s skips</div>
-          <div class="rcpt-row"><span>Latte</span><span>$5.00</span></div>
-          <div class="rcpt-row"><span>Lunch out</span><span>$12.50</span></div>
-          <div class="rcpt-row"><span>1am cart</span><span>$38.00</span></div>
-          <div class="rcpt-tot"><span>Locked</span><span>$55.50</span></div>
-          <div class="rcpt-move"><span>Checking</span><span class="rcpt-arrow" aria-hidden="true">&rarr;</span><span>Your savings</span></div>
-          <div class="rcpt-note">Locked just means counted.<br>It&rsquo;s still yours.</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Embedded live demo — replaces standalone Vault section -->
-  <div class="how-demo reveal" data-delay="3" id="vault">
-    <div class="how-demo-head">
-      <span class="rule"></span>
-      <span class="eyebrow">Live demo · 6 seconds</span>
-      <span class="rule"></span>
-    </div>
-    <h3 class="how-demo-h">A week of skipping, <em>compressed</em>.</h3>
-    <p class="how-demo-sub">Scroll into the demo. Watch every skip stack onto a real goal: the bar inches right, the destination gets closer.</p>
-
-    <p class="vh">In the demo, eight skips over one week add up to $160, 64% of a $250 goal.</p>
-    <div class="vault-counter vault-counter-lt" id="vaultCounter" aria-hidden="true">
-      <div class="vc-label"><span class="live-dot"></span> Goal · Weekend away<span class="vc-extra"> · Live demo</span></div>
-      <div class="vc-num" id="vcNum"><span class="d">$</span><span id="vcDol">0</span><span class="cents">.00</span></div>
-      <div class="vc-sub" id="vcSub">Waiting for first skip…</div>
-      <div class="vc-pb"><div class="vc-pf" id="vcPf"></div></div>
-      <div class="vc-foot">
-        <span id="vcPct">0% of goal</span>
-        <span class="goal">$250 weekend bucket</span>
-      </div>
-      <div class="vc-stream" id="vcStream">› ready</div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════ DICTIONARY INTERLUDE ═══════ -->
-<section class="interlude reveal" id="interlude">
-  <div class="interlude-inner">
-    <div class="interlude-stamp">Entry <span class="gem"></span> Volume I <span class="gem"></span> Reclaimed</div>
-    <div class="interlude-head">
-      <span class="interlude-word" role="img" aria-label="Miser">mı<span class="dol">$</span>er</span>
-      <span class="interlude-ipa" aria-hidden="true">/ˈmaɪ.zər/</span>
-      <span class="interlude-pos">noun.</span>
-    </div>
-    <div class="interlude-defs">
-      <div class="interlude-def">
-        <span class="interlude-num">1.</span>
-        <span><span class="interlude-tag">traditionally: </span>one who hoards money, lives small, refuses the round of drinks.</span>
-      </div>
-      <div class="interlude-def modern">
-        <span class="interlude-num">2.</span>
-        <span><span class="interlude-tag">modernly: </span>one who saw the $7 oat-milk latte for what it was, and put the money somewhere it would still exist by Friday.</span>
-      </div>
-    </div>
-    <div class="interlude-q"><span class="qmk">"</span>Are you one of us?<span class="qmk">"</span></div>
-  </div>
-</section>
-
-
-<!-- ═══════ QUIT COMPANION ═══════ -->
-<section class="band pch gui-lt" id="quit">
-  <div class="groups-inner">
-
-    <div class="groups-text reveal">
-      <div class="eyebrow">Quit Companion</div>
-      <div style="height:14px"></div>
-      <h2 class="h-section">The thing you quit becomes the thing you <em>keep</em>.</h2>
-      <div style="height:22px"></div>
-      <p class="sub">Pick what you're cutting out: gambling, the daily vape, Friday takeout, weekend sports bets. Tell Miser what it would have cost. Every day you check in, that amount is added to your locked total.</p>
-      <p class="sub" style="font-size:13px;margin-top:12px">Betting? National Problem Gambling Helpline: call or text 1-800-MY-RESET (697-3738). Free and confidential.</p>
-
-      <div class="groups-list">
-        <div class="gf">
-          <div class="gf-bullet" style="background:rgba(46,107,69,0.1);color:var(--sg);border:1px solid rgba(46,107,69,0.2)">
-            <svg aria-hidden="true" focusable="false" width="22" height="22"><use href="#i-shield"></use></svg>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://misersavings.com/#organization",
+            "name": "Miser",
+            "alternateName": ["MiserSavings", "mı$er", "MiserSavings Inc."],
+            "legalName": "MiserSavings Inc.",
+            "url": "https://misersavings.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://misersavings.com/favicon-512x512.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://misersavings.com/og-image-v2.png",
+            "description": "Miser is a behavioral savings app. Log the impulse buys you skip, point each one at a goal, and once the locked total reaches the user's transfer minimum ($50, $100 or $200) and 7 days have passed since the last transfer, your skips move from your checking to your own savings account.",
+            "foundingDate": "2026-03-12",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Austin",
+              "addressRegion": "TX",
+              "addressCountry": "US"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "Customer Support",
+              "email": "support@misersavings.com",
+              "availableLanguage": "English"
+            },
+            "sameAs": ["https://www.instagram.com/misersavings/", "https://www.tiktok.com/@misersavings", "https://x.com/misersavings"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://misersavings.com/#website",
+            "url": "https://misersavings.com/",
+            "name": "Miser",
+            "description": "Turn impulse buys into real savings. Miser turns the small purchases you almost made into real savings.",
+            "publisher": { "@id": "https://misersavings.com/#organization" },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://misersavings.com/#app",
+            "name": "Miser",
+            "alternateName": "MiserSavings",
+            "description": "Miser is a behavioral microsavings app. Users log impulse purchases they chose not to make; once the locked total reaches the user's transfer minimum ($50, $100 or $200) and 7 days have passed since the last transfer, Miser batches those logged amounts and initiates a single ACH transfer from the user's checking to their own savings account. Users may also add money to a goal on demand, which starts its own transfer. Free to download.",
+            "applicationCategory": "FinanceApplication",
+            "applicationSubCategory": "Personal Finance",
+            "operatingSystem": "iOS, Android",
+            "installUrl": "https://apps.apple.com/us/app/id6763827599",
+            "downloadUrl": ["https://apps.apple.com/us/app/id6763827599", "https://play.google.com/store/apps/details?id=com.misersavings.app"],
+            "sameAs": ["https://apps.apple.com/us/app/id6763827599", "https://play.google.com/store/apps/details?id=com.misersavings.app"],
+            "url": "https://misersavings.com/what-is-miser.html",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "description": "Free to download. A service fee of 3% of each transfer, never more than $5, added on top, applies to money movement."
+            },
+            "publisher": { "@id": "https://misersavings.com/#organization" },
+            "inLanguage": "en-US",
+            "availableOnDevice": ["iPhone", "Android phone"],
+            "featureList": [
+              "Log impulse-buy skips in three taps",
+              "ACH transfer from checking to your own savings account once your transfer minimum is locked and 7 days have passed, plus Add money on demand",
+              "Routines that save the same skip every day, by a tap or automatically",
+              "Goal-linked savings missions",
+              "Quit Companion for habit-cost tracking",
+              "Group savings goals with shared progress",
+              "Nine-rank recognition system",
+              "AI savings coach that spots patterns in the skips you log"
+            ],
+            "countryOfOrigin": "US",
+            "releaseNotes": "On the App Store and Google Play. Available to US residents 18+."
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" />
+    <link rel="preload" as="image" href="assets/hoard/desk2.webp" media="(min-width: 861px)" />
+    <link rel="preload" as="image" href="assets/hoard/mob1.webp" media="(max-width: 860px)" />
+    <link rel="stylesheet" href="assets/hoard/home.css" />
+    <noscript
+      ><style>
+        .track {
+          height: auto;
+        }
+        .stage {
+          min-height: 0;
+          height: auto;
+          padding: 100px 0 60px;
+        }
+        .copy {
+          position: static;
+        }
+        .scene,
+        .line,
+        .tray,
+        .calc {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skiplink" href="#try">Skip to main content</a>
+    <header id="head">
+      <a href="#top"><img src="assets/hoard/wm-light.png" alt="Miser home" /></a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a><a href="#quit">Quit</a><a href="#groups">Groups</a><a href="pricing.html">Pricing</a
+        ><a href="habit-cost.html">Habit cost</a><a href="blog/">Blog</a>
+      </nav>
+      <a class="pill" id="get" href="#download">Get the app</a>
+    </header>
+    <main id="top">
+      <section class="track" id="track" aria-label="Miser">
+        <div class="stage" id="stage">
+          <div class="copy" id="copy">
+            <h1>Break the habit.<br />Keep the money.</h1>
+            <p>Skip the latte, the takeout, the 1am cart. Log it in three taps and that amount moves from your checking to your own savings account.</p>
+            <div class="cta">
+              <div class="stores">
+                <a class="store ios" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"
+                  ><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+                    /></svg
+                  ><span><small>Download on the</small><b>App Store</b></span></a
+                ><a class="store and" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"
+                  ><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill="#FBBC04" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z" />
+                    <path fill="#4285F4" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z" />
+                    <path fill="#34A853" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z" />
+                    <path fill="#EA4335" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg
+                  ><span><small>Get it on</small><b>Google Play</b></span></a
+                >
+              </div>
+              <div class="scan">
+                <img src="assets/get-qr.svg" alt="QR code that opens Miser in your phone's app store" /><span
+                  ><b>On a computer?</b><br />Scan with your<br />phone's camera.</span
+                >
+              </div>
+            </div>
+            <p class="note">Free to download. US only. Miser is not a bank.</p>
           </div>
-          <div><div class="gf-title">A streak you can see.</div><div class="gf-desc">Day 1, Day 8, Day 30. The dollars stack alongside the days: proof that the habit you broke is worth real money.</div></div>
-        </div>
-        <div class="gf">
-          <div class="gf-bullet" style="background:rgba(46,107,69,0.1);color:var(--sg);border:1px solid rgba(46,107,69,0.2)">
-            <svg aria-hidden="true" focusable="false" width="22" height="22"><use href="#i-dice"></use></svg>
+          <div class="line" aria-hidden="true">
+            <b>Skip it.</b>
+            <p>The latte. The 1am cart. The third round.</p>
           </div>
-          <div><div class="gf-title">The math gets loud.</div><div class="gf-desc">A $20-a-day gambling habit is $7,300 a year. Miser shows you the number before you start, and gives you something to do instead when a craving hits. <a href="habit-cost.html" style="color:var(--sg);font-weight:700;text-decoration:underline">Work out what yours costs.</a></div></div>
-        </div>
-        <div class="gf">
-          <div class="gf-bullet" style="background:rgba(46,107,69,0.1);color:var(--sg);border:1px solid rgba(46,107,69,0.2)">
-            <svg aria-hidden="true" focusable="false" width="22" height="22"><use href="#i-cash"></use></svg>
+          <div class="line" aria-hidden="true">
+            <b>Log it.</b>
+            <p>Three taps, and it counts.</p>
           </div>
-          <div><div class="gf-title">It moves with everything else.</div><div class="gf-desc">Each day you stay clean, that amount joins your other skips and moves from your checking to your savings with your next transfer.</div></div>
+          <div class="line" aria-hidden="true">
+            <b>Keep it.</b>
+            <p>From your checking to your own savings.</p>
+          </div>
+          <p class="sr">
+            Skip it: the latte, the 1am cart, the third round. Log it: three taps, and it counts. Keep it: from your checking to your own savings.
+          </p>
+          <div class="scene" id="scene">
+            <div class="app" id="app" role="img" aria-label="Miser's Home screen: the locked total climbs from $55.50 to $188.73 as skips are logged">
+              <img src="assets/app/v3-home.webp" alt="" width="640" height="1392" />
+              <div class="now" id="now" aria-hidden="true">
+                <div class="amt"><i>$</i><b id="dol">55</b><small id="cts">.50</small></div>
+                <div class="from" id="from"></div>
+                <div class="rows" id="rows"></div>
+              </div>
+            </div>
+            <div class="desk">
+              <img loading="lazy" src="assets/hoard/desk2.webp" alt="" /><img data-src="assets/hoard/desk5.webp" alt="" /><img
+                data-src="assets/hoard/desk7.webp"
+                alt=""
+              />
+            </div>
+            <div class="mob">
+              <img loading="lazy" src="assets/hoard/mob1.webp" alt="" /><img data-src="assets/hoard/mob4.webp" alt="" /><img
+                data-src="assets/hoard/mob7.webp"
+                alt=""
+              />
+            </div>
+          </div>
+          <canvas id="rain" aria-hidden="true"></canvas>
         </div>
-      </div>
-    </div>
+      </section>
 
-  
-    <!-- Phone: Quit Companion setup screen -->
-    <div class="groups-phone-wrap reveal" data-delay="2">
-      <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-quit.webp?v=20261128" alt="Miser Quit Companion screen for cigarettes: 41 days free, $351.38 not spent this run, with I slipped and Help, I&rsquo;m having a craving buttons." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-      </div>
-    </div>
-
-    </div>
-</section>
-
-
-<!-- ═══════ GROUPS ═══════ -->
-<section class="band dg gui-dk dk" id="groups">
-  <div class="groups-inner">
-
-    <div class="groups-text reveal">
-      <div class="eyebrow lt">Groups</div>
-      <div style="height:14px"></div>
-      <h2 class="h-section">Save together. Skip the <em>Friday takeout</em> with your friends.</h2>
-      <div style="height:22px"></div>
-      <p class="sub">Share a goal with whoever you'd blow the money with anyway. Everyone saves into their own account. The shared bar fills with everyone's skips.</p>
-
-      <div class="groups-list">
-        <div class="gf">
-          <div class="gf-bullet">01</div>
-          <div><div class="gf-title" style="color:var(--pch)">Share the goal, keep your own savings.</div><div class="gf-desc" style="color:rgba(237,232,208,0.7)">Lisbon 2027, three of you, $1,500 each. Money never pools. Each person's savings stay theirs, even if plans change.</div></div>
+      <section class="try dark" id="try" tabindex="-1">
+        <div class="wrap">
+          <div>
+            <h2>What did you almost buy this week?</h2>
+            <div class="picks">
+              <button type="button" data-i="0">
+                <img src="assets/hoard/face0.webp" alt="" /><span>Latte<small>$5.00</small></span></button
+              ><button type="button" data-i="1">
+                <img src="assets/hoard/face1.webp" alt="" /><span>1am cart<small>$38.00</small></span></button
+              ><button type="button" data-i="2">
+                <img src="assets/hoard/face2.webp" alt="" /><span>Lunch out<small>$12.50</small></span></button
+              ><button type="button" data-i="3">
+                <img src="assets/hoard/face3.webp" alt="" /><span>Round of drinks<small>$18.00</small></span></button
+              ><button type="button" data-i="4">
+                <img src="assets/hoard/face4.webp" alt="" /><span>The jacket<small>$38.00</small></span></button
+              ><button type="button" data-i="5">
+                <img src="assets/hoard/face5.webp" alt="" /><span>Coffee<small>$6.50</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="tray" id="tray">
+            <div class="sum" aria-live="off" aria-atomic="true">
+              <output id="sum" aria-live="off">$0.00</output>
+              <p id="yr"></p>
+            </div>
+            <button class="reset" type="button" id="reset">Start over</button
+            ><canvas id="toss" role="img" aria-label="Your skipped purchases as gold coins, piling up. Drag them around."></canvas>
+          </div>
         </div>
-        <div class="gf">
-          <div class="gf-bullet">02</div>
-          <div><div class="gf-title" style="color:var(--pch)">See each other's progress as it happens.</div><div class="gf-desc" style="color:rgba(237,232,208,0.7)">Live progress per person. Priya just added $24.99 to Lisbon. Accountability without the awkward group chat.</div></div>
+      </section>
+
+      <section class="how" id="how">
+        <div class="wrap">
+          <div class="lead">
+            <h2>Say no to the latte. Say yes to savings.</h2>
+            <p>You could move the money yourself. You won't. Miser catches it the moment you say no, and makes you want to do it again tomorrow.</p>
+          </div>
+          <article class="step s0">
+            <div class="shot">
+              <img
+                class="screen"
+                data-q="s0"
+                src="assets/app/v3-skip.webp"
+                alt="Miser app: logging a $6.50 coffee skip"
+                loading="lazy"
+                width="640"
+                height="1392"
+              /><img src="assets/hoard/solo0.webp" alt="" loading="lazy" width="1100" height="1430" />
+            </div>
+            <div>
+              <h3>Skipped the drive-thru? That counts.</h3>
+              <p>Log it in three taps. Skip the same coffee every weekday? Make it a routine and Miser asks once a day, or saves it for you automatically.</p>
+            </div>
+          </article>
+          <article class="step s1">
+            <div class="shot">
+              <img
+                class="screen"
+                data-q="s1"
+                src="assets/app/v3-goals.webp"
+                alt="Miser app: goals for a new camera, a Japan trip and a rainy day fund"
+                loading="lazy"
+                width="640"
+                height="1392"
+              /><img src="assets/hoard/solo1.webp" alt="" loading="lazy" width="1100" height="1430" />
+            </div>
+            <div>
+              <h3>Give every skip a destination.</h3>
+              <p>A new camera. Hawaii with friends. The habit you're quitting for good. Pick a goal, share it if you like, and watch the bar move.</p>
+            </div>
+          </article>
+          <article class="step s2" id="ranks">
+            <div class="shot">
+              <img
+                class="screen"
+                data-q="s2"
+                src="assets/app/v3-rank.webp"
+                alt="Miser app: the Bona Fide Cheapskate rank, just earned"
+                loading="lazy"
+                width="640"
+                height="1392"
+              /><img src="assets/hoard/solo2.webp" alt="" loading="lazy" width="1100" height="1430" />
+            </div>
+            <div>
+              <h3>Watch the pile grow.</h3>
+              <p>Keep the streak alive and climb nine ranks, from Cheap Curious to Grand Scrooge. The Coach spots your patterns, like the day you skip most.</p>
+            </div>
+          </article>
+          <div class="home">
+            <div>
+              <h3>Then it goes straight into your savings.</h3>
+              <p>
+                Money left in checking gets spent. That's what checking is for. So once your locked total reaches your minimum ($50, $100 or $200) and 7 days
+                have passed since your last transfer, Miser moves it to savings you own. It arrives within a few banking days. Want to move money toward a goal right now? Tap Add money.
+              </p>
+            </div>
+            <div class="slip">
+              <div><img src="assets/hoard/face0.webp" alt="" /><span>Latte</span><span>$5.00</span></div>
+              <div><img src="assets/hoard/face2.webp" alt="" /><span>Lunch out</span><span>$12.50</span></div>
+              <div><img src="assets/hoard/face1.webp" alt="" /><span>1am cart</span><span>$38.00</span></div>
+              <div class="t"><span>Locked</span><span>$55.50</span></div>
+              <div class="go">
+                <span>Checking</span
+                ><svg
+                  aria-hidden="true"
+                  height="16"
+                  viewBox="0 0 60 16"
+                  fill="none"
+                  stroke="#EDBE1F"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2 8h54M49 2l7 6-7 6" /></svg
+                ><span>Your savings</span>
+              </div>
+            </div>
+          </div>
+          <div class="earn">
+            <div>
+              <h3>Now make it earn its keep.</h3>
+              <p>
+                Send your skips to a high-yield savings account and your bank pays you more for leaving them alone. Already have one? Link it, even if it's at a
+                different bank. <a href="blog/what-high-yield-means.html">What high-yield means</a>
+              </p>
+            </div>
+            <div class="race">
+              <p id="rl">Interest on $50 a week, after</p>
+              <div class="yrs" role="group" aria-labelledby="rl">
+                <button type="button" data-y="1" aria-pressed="false">1 year</button><button type="button" data-y="3" aria-pressed="false">3 years</button
+                ><button type="button" data-y="5" aria-pressed="true">5 years</button>
+              </div>
+              <dl id="race" aria-live="polite" aria-atomic="true">
+                <div>
+                  <dt>Regular savings, 0.40% APY</dt>
+                  <dd id="lo"></dd>
+                  <dd class="bar" aria-hidden="true"><i id="lob"></i></dd>
+                </div>
+                <div class="hi">
+                  <dt>High-yield savings, 4.00% APY</dt>
+                  <dd id="hi"></dd>
+                  <dd class="bar" aria-hidden="true"><i id="hib"></i></dd>
+                </div>
+              </dl>
+              <p class="fine">Example only. Banks set their own rates and change them. Miser doesn't pay interest, and its fee isn't counted here.</p>
+            </div>
+          </div>
         </div>
-        <div class="gf">
-          <div class="gf-bullet">03</div>
-          <div><div class="gf-title" style="color:var(--pch)">Join with an invite code.</div><div class="gf-desc" style="color:rgba(237,232,208,0.7)">Send them the code. Once they have Miser, it puts them straight into the goal.</div></div>
+      </section>
+
+      <section class="quit dark" id="quit">
+        <div class="wrap">
+          <div>
+            <h2>The thing you quit becomes the thing you keep.</h2>
+            <p>
+              Gambling, the daily vape, Friday takeout. Pick what you're cutting out and tell Miser what it would have cost. Every clean day you check in, that
+              amount joins your locked total. And when a craving hits, Miser gives you something to do instead.
+            </p>
+            <div class="year">$7,300</div>
+            <p style="margin-top: 8px">is what a $20-a-day gambling habit costs in a year. <a href="habit-cost.html">Work out what yours costs</a></p>
+            <p class="help">Betting? National Problem Gambling Helpline: call or text 1-800-MY-RESET (697-3738). Free and confidential.</p>
+          </div>
+          <div class="peek">
+            <div class="shot">
+            <img
+              class="screen"
+              data-q="s3"
+              src="assets/app/v4-quit.webp"
+              alt="Miser app: 48 days free of cigarettes, $416.50 locked in all"
+              loading="lazy"
+              width="640"
+              height="1392"
+            /><img src="assets/hoard/solo3.webp" alt="" loading="lazy" width="1100" height="1430" />
+          </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- Groups phone: Lisbon 2027 group detail -->
-    <div class="groups-phone-wrap reveal" data-delay="2">
-      <div class="phone">
-        <div class="phone-screen"><img src="/assets/app/v3-group.webp" alt="Miser shared goal screen: Lisbon 2027 with three members, Alex, Sam and Priya, each with their own progress, and a list of what each person saved." width="640" height="1392" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ═══════ FAQ ═══════ -->
-<section class="band crm" id="faq" style="padding:96px 32px">
-  <div style="max-width:760px;margin:0 auto">
-    <div class="band-head" style="margin-bottom:48px">
-      <div class="rule-pair"><span class="line"></span><span class="eyebrow">Common questions</span><span class="line"></span></div>
-      <h2 class="h-section" style="margin-top:14px">A few things <br>people always ask.</h2>
-    </div>
-
-    <dl style="display:flex;flex-direction:column;gap:0">
-
-      <div class="reveal faq-item" style="padding:28px 0;border-bottom:0.5px solid rgba(28,61,43,0.1)">
-        <dt style="font-size:18px;font-weight:900;color:var(--dg);letter-spacing:-0.01em;margin-bottom:10px">What does Miser cost?</dt>
-        <dd style="font-size:15px;line-height:1.6;color:rgba(28,61,43,0.75);margin:0">Free to download. When money moves, a service fee of 3% of each transfer is added on top, never more than $5, so all of what you saved lands in your savings. A $100 transfer costs $3.00. The fee formula is in the transfer authorization you sign before any money moves.</dd>
-      </div>
-
-      <div class="reveal faq-item" data-delay="1" style="padding:28px 0;border-bottom:0.5px solid rgba(28,61,43,0.1)">
-        <dt style="font-size:18px;font-weight:900;color:var(--dg);letter-spacing:-0.01em;margin-bottom:10px">Where does my money actually go?</dt>
-        <dd style="font-size:15px;line-height:1.6;color:rgba(28,61,43,0.75);margin:0">Into <em style="font-style:normal;font-weight:700;color:var(--dg)">your own savings account</em>, not ours. Miser is not a bank and gives you no balance to spend. Once your locked total reaches your transfer minimum ($50, $100 or $200, you choose) and 7 days have passed since your last transfer, it moves from your checking to your savings by ACH. There's no fixed day of the week. While a transfer is moving, the money is held by our partner bank, not by Miser. Before your first transfer, the bank verifies your identity, as US banking rules require.</dd>
-      </div>
-
-      <div class="reveal faq-item" data-delay="2" style="padding:28px 0;border-bottom:0.5px solid rgba(28,61,43,0.1)">
-        <dt style="font-size:18px;font-weight:900;color:var(--dg);letter-spacing:-0.01em;margin-bottom:10px">What happens if I miss a day?</dt>
-        <dd style="font-size:15px;line-height:1.6;color:rgba(28,61,43,0.75);margin:0">Your streak counter resets to zero. Your rank does not. Once you've earned a rank, the crest stays, even if you start a new streak from scratch. Progress is permanent; streaks are just motivation.</dd>
-      </div>
-
-      <div class="reveal faq-item" data-delay="3" style="padding:28px 0;border-bottom:0.5px solid rgba(28,61,43,0.1)">
-        <dt style="font-size:18px;font-weight:900;color:var(--dg);letter-spacing:-0.01em;margin-bottom:10px">How do I get my money back out?</dt>
-        <dd style="font-size:15px;line-height:1.6;color:rgba(28,61,43,0.75);margin:0">Your savings live in your own savings account at your own bank, so you get money out the way you always have: through your bank, any time. Miser never pulls money out of your savings, and there are no penalties, fees, or waiting periods.</dd>
-      </div>
-
-    </dl>
-    <p class="faq-more"><a href="/faq">See all questions →</a></p>
-  </div>
-</section>
-
-
-<!-- ═══════ WAITLIST ═══════ -->
-<section class="wl-section dk gui-dk" id="download">
-  <span id="waitlist" aria-hidden="true"></span>
-  <div class="wl reveal">
-    <div class="rule-pair" style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px">
-      <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
-      <span class="eyebrow lt">Now on iPhone and Android</span>
-      <span style="flex:0 0 40px;height:1px;background:rgba(200,168,32,0.4)"></span>
-    </div>
-    <h2 class="h-section">Be part of <span class="wm wm-h" aria-hidden="true">mı<span class="d">$</span>er</span><span class="vh">Miser</span></h2>
-    <p class="lead">Get Miser free on the App Store or Google Play.</p>
-    <div class="store-btns center">
-        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"><svg class="sb-logo" aria-hidden="true"><use href="#logo-apple"/></svg><span class="sb-text"><span class="sb-small">Download on the</span> <span class="sb-big">App Store</span></span></a>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"><svg class="sb-logo" aria-hidden="true"><use href="#logo-play"/></svg><span class="sb-text"><span class="sb-small">Get it on</span> <span class="sb-big">Google Play</span></span></a>
-      </div>
-    <div class="qr-get center"><img src="/assets/get-qr.svg" width="88" height="88" alt="QR code that opens Miser in your phone's app store"><p><strong>On a computer?</strong> Scan with your phone's camera to get Miser.</p></div>
-
-    <div class="wl-form-wrap" id="wlFormWrap">
-      <p class="wl-ask" id="wlAsk">Not ready to download? Get one email a month on being cheap.</p>
-      <form class="wl-form" id="wlForm" autocomplete="on" novalidate aria-labelledby="wlAsk">
-        <div class="wl-emailrow">
-          <input type="email" id="wlEmail" placeholder="you@wherever.com" aria-label="Email address" autocomplete="email" aria-required="true" data-clarity-mask="True">
-          <button type="submit">Subscribe</button>
+      <section class="groups" id="groups">
+        <div class="wrap">
+          <div class="shot">
+            <img
+              class="screen"
+              data-q="s4"
+              src="assets/app/v3-group.webp"
+              alt="Miser app: the Lisbon 2027 group goal, with progress for Alex, Sam and Priya and the latest skips"
+              loading="lazy"
+              width="640"
+              height="1392"
+            /><img src="assets/hoard/solo4.webp" alt="" loading="lazy" width="1100" height="1430" />
+          </div>
+          <div>
+            <h2>Save together. Skip the takeout with your friends.</h2>
+            <ul>
+              <li><b>One goal, separate savings.</b>Lisbon 2027, three of you, $1,500 each. Everyone saves into their own account. Money never pools.</li>
+              <li><b>See who's pulling ahead.</b>Live progress per person, and every skip as it lands. Accountability without the awkward group chat.</li>
+              <li><b>Join with an invite code.</b>Send them the code. Once they have Miser, it puts them straight into the goal.</li>
+            </ul>
+          </div>
         </div>
-      </form>
-      <!-- Cloudflare Turnstile — public sitekey. Secret lives in Apps Script Script Properties as TURNSTILE_SECRET. -->
-      <div class="cf-turnstile"
-           data-sitekey="0x4AAAAAADI-7AAFbI8rEn4D"
-           data-callback="onTurnstileSuccess"
-           data-error-callback="onTurnstileError"
-           data-expired-callback="onTurnstileExpired"
-           data-theme="dark"
-           data-action="waitlist"
-           data-appearance="interaction-only"></div>
-      <div class="wl-foot">
-        <span>One email a month</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>Unsubscribe anytime</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span>By subscribing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a></span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span><a href="accessibility.html">Accessibility</a></span>
+      </section>
+
+      <section class="fee" id="fee">
+        <div class="wrap">
+          <div>
+            <h2>A fee even a miser would pay.</h2>
+            <p>
+              Save $100 and it costs $3, less than the latte you skipped. It's 3% of each transfer, never more than $5. No subscription. No transfer, no fee.
+            </p>
+            <p><a href="pricing.html">See pricing</a></p>
+          </div>
+          <div class="calc">
+            <label for="move">Say you skipped</label><output id="mv" for="move" aria-live="off">$100</output
+            ><input type="range" id="move" min="50" max="500" step="10" value="100" aria-valuetext="$100 skipped, fee $3.00" />
+            <dl>
+              <div>
+                <dt>Into your savings</dt>
+                <dd id="in">$100.00</dd>
+              </div>
+              <div class="f">
+                <dt>Miser's fee</dt>
+                <dd id="fe">$3.00</dd>
+              </div>
+            </dl>
+            <p id="why">3% of $100, added on top. All $100 reaches your savings.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dict dark">
+        <div class="wrap">
+          <div class="page">
+            <div class="guide" aria-hidden="true"><span>miscellaneous</span><span>misery</span></div>
+            <p class="near up" aria-hidden="true"><b>mis·chief</b> <i>noun.</i> What a 1am cart is up to.</p>
+            <div class="entry">
+              <div>
+                <h2 aria-label="miser">mi<span>·</span>ser</h2>
+                <p class="pr">/ˈmaɪ.zər/ <i>noun</i></p>
+                <ol>
+                  <li><span class="tag">Traditional</span>One who hoards money, lives small, refuses the round of drinks.</li>
+                  <li>
+                    <span class="tag">Modern</span>
+                    <div>
+                      <mark>One who saw the $7 oat-milk latte for what it was, and put the money somewhere it would still exist by Friday.</mark
+                      ><q>I'm not cheap, I'm a miser.</q>
+                    </div>
+                  </li>
+                </ol>
+                <dl>
+                  <div>
+                    <dt>Origin</dt>
+                    <dd>Latin <i>miser</i>, “wretched.” We disagree.</dd>
+                  </div>
+                  <div>
+                    <dt>Opposite</dt>
+                    <dd>“It was on sale.”</dd>
+                  </div>
+                </dl>
+              </div>
+              <figure>
+                <div id="spin" role="img" aria-label="A gold coin stamped Miser, turning as you scroll"></div>
+                <figcaption>Fig. 1. A miser's favorite view.</figcaption>
+              </figure>
+            </div>
+            <p class="near dn" aria-hidden="true"><b>mis·ery</b> <i>noun.</i> Checking your balance on a Sunday.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="wrap">
+          <div>
+            <h2>A few things people always ask.</h2>
+            <p style="margin-top: 22px"><a href="faq.html">See all questions</a></p>
+          </div>
+          <div>
+            <details>
+              <summary>What does Miser cost?</summary>
+              <p>
+                Free to download. When money moves, a service fee of 3% of each transfer is added on top, never more than $5, so all of what you saved lands in
+                your savings. A $100 transfer costs $3.00. The fee formula is in the transfer authorization you sign before any money moves.
+              </p>
+            </details>
+            <details>
+              <summary>Where does my money actually go?</summary>
+              <p>
+                Into your own savings account, not ours. Miser is not a bank and gives you no balance to spend. Once your locked total reaches your transfer
+                minimum ($50, $100 or $200, you choose) and 7 days have passed since your last transfer, it moves from your checking to your savings by ACH.
+                There's no fixed day of the week. While a transfer is moving, the money is held by our partner bank, not by Miser. Before your first transfer,
+                the bank verifies your identity, as US banking rules require.
+              </p>
+            </details>
+            <details>
+              <summary>What happens if I miss a day?</summary>
+              <p>
+                Your streak counter resets to zero. Your rank does not. Once you've earned a rank, the crest stays, even if you start a new streak from scratch.
+                Progress is permanent; streaks are just motivation.
+              </p>
+            </details>
+            <details>
+              <summary>How do I get my money back out?</summary>
+              <p>
+                Your savings live in your own savings account at your own bank, so you get money out the way you always have: through your bank, any time. Miser
+                never pulls money out of your savings, and there are no penalties, fees, or waiting periods.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="end" id="download">
+        <div class="top">
+          <h2>Start your hoard.</h2>
+          <p>Get Miser free on the App Store or Google Play.</p>
+          <div class="cta">
+            <div class="stores">
+              <a class="store ios" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"
+                ><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+                  /></svg
+                ><span><small>Download on the</small><b>App Store</b></span></a
+              ><a class="store and" href="https://play.google.com/store/apps/details?id=com.misersavings.app" data-store="android" rel="noopener"
+                ><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill="#FBBC04" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z" />
+                  <path fill="#4285F4" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z" />
+                  <path fill="#34A853" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z" />
+                  <path fill="#EA4335" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg
+                ><span><small>Get it on</small><b>Google Play</b></span></a
+              >
+            </div>
+            <div class="scan">
+              <img src="assets/get-qr.svg" alt="QR code that opens Miser in your phone's app store" /><span
+                ><b>On a computer?</b><br />Scan with your<br />phone's camera.</span
+              >
+            </div>
+          </div>
+          <div class="signup" id="waitlist">
+            <div id="wlFormWrap">
+              <p id="wlAsk">Not ready to download? Get one email a month on being cheap.</p>
+              <form id="wlForm" autocomplete="on" novalidate aria-labelledby="wlAsk">
+                <input
+                  type="email"
+                  id="wlEmail"
+                  placeholder="you@wherever.com"
+                  aria-label="Email address"
+                  autocomplete="email"
+                  aria-required="true"
+                  data-clarity-mask="True"
+                /><button type="submit">Subscribe</button>
+              </form>
+              <!-- Cloudflare Turnstile, public sitekey. The secret lives in Apps Script. -->
+              <div
+                class="cf-turnstile"
+                data-sitekey="0x4AAAAAADI-7AAFbI8rEn4D"
+                data-callback="onTurnstileSuccess"
+                data-error-callback="onTurnstileError"
+                data-expired-callback="onTurnstileExpired"
+                data-theme="light"
+                data-action="waitlist"
+                data-appearance="interaction-only"
+              ></div>
+              <p class="small">
+                Unsubscribe anytime. By subscribing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.
+              </p>
+              <div class="wl-error" id="wlError" role="alert" aria-live="assertive"></div>
+            </div>
+            <div class="wl-success" id="wlSuccess" role="status" aria-live="polite">
+              <p><b>You're subscribed.</b></p>
+              <p>We'll send savings tips and product updates to <span id="wlEmailEcho">you@wherever.com</span>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="heap">
+          <img
+            class="screen"
+            data-q="desk"
+            src="assets/app/v3-home.webp"
+            alt="Miser app Home screen: $188.73 locked, $2,769.31 saved in all"
+            loading="lazy"
+            width="640"
+            height="1392"
+          /><img src="assets/hoard/pile.webp" alt="" loading="lazy" />
+        </div>
+      </section>
+    </main>
+    <footer class="dark">
+      <div class="in">
+        <img src="assets/hoard/wm-dark.png" alt="Miser" />
+        <div class="links">
+          <a href="#how">How it works</a><a href="#quit">Quit</a><a href="#groups">Groups</a><a href="pricing.html">Pricing</a
+          ><a href="habit-cost.html">Habit cost</a><a href="blog/">Blog</a><a href="#download">Get the app</a><a href="#waitlist">Newsletter</a
+          ><a href="faq.html">FAQ</a><a href="what-is-miser.html">What is Miser</a><a href="quit-companion.html">Quit Companion</a
+          ><a href="apps-to-stop-impulse-spending.html">Apps compared</a><a href="about.html">About</a><a href="terms.html">Terms</a
+          ><a href="ach-authorization.html">ACH authorization</a><a href="privacy.html">Privacy</a><a href="delete-account.html">Delete account</a
+          ><a href="accessibility.html">Accessibility</a><a href="https://www.instagram.com/misersavings/">Instagram</a
+          ><a href="https://www.tiktok.com/@misersavings">TikTok</a><a href="https://x.com/misersavings">X</a>
+        </div>
+        <p class="legal">Questions? <span id="footEmail"></span></p>
+        <p class="legal">
+          MiserSavings Inc. · 5000 Plaza on the Lake, Suite 100 - #4030, Austin, TX 78746<br />© 2026 MiserSavings Inc. All rights reserved. Built in Austin,
+          Texas. US only, 18+, US bank accounts.
+        </p>
+        <p class="legal">
+          Miser is a financial technology company, not a bank, and gives you no balance to spend. ACH transfers between your linked checking and savings
+          accounts are run by our payment partner, Modern Treasury, and its partner bank, Cross River Bank, through an account opened in your name; while a
+          transfer is in process the funds are held by that bank, not by Miser. Bank linking is provided by a regulated third-party data network. A service fee
+          of 3% of each transfer, added on top, applies to each savings transfer (never more than $5 on one transfer); the fee is shown in full and needs your
+          explicit acceptance before any money moves. Miser does not provide investment, tax, or legal advice. See <a href="terms.html">Terms</a> and
+          <a href="privacy.html">Privacy Policy</a> for full details.
+        </p>
+        <p class="legal">Amounts, names and skips shown on this page are examples.</p>
       </div>
-      <div class="wl-error" id="wlError" role="alert" aria-live="assertive"></div>
-    </div>
+    </footer>
 
-    <!-- Brand meta tiles -->
-    <div class="wl-meta reveal" data-delay="1">
-      <div class="wl-meta-card">
-        <div class="wm-num">3%, max $5</div>
-        <div class="wm-lbl">Per transfer, nothing else</div>
-      </div>
-      <div class="wl-meta-card">
-        <div class="wm-num">iPhone + Android</div>
-        <div class="wm-lbl">Free to download</div>
-      </div>
-      <div class="wl-meta-card">
-        <div class="wm-num">Austin</div>
-        <div class="wm-lbl">Built in Texas</div>
-      </div>
-      <div class="wl-meta-card">
-        <div class="wm-num">US only</div>
-        <div class="wm-lbl">18+, US bank accounts</div>
-      </div>
-    </div>
-
-    <div class="wl-success" id="wlSuccess" role="status" aria-live="polite">
-      <div class="wl-check">✓</div>
-      <h3>You're subscribed.</h3>
-      <p>We'll send savings tips and product updates to <span class="email" id="wlEmailEcho">you@wherever.com</span>.</p>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════ FOOTER ═══════ -->
-</main>
-<footer class="site">
-  <div class="inner">
-    <div>
-      <a class="wm" href="#top" aria-label="Miser home">mı<span class="d">$</span>er</a>
-      <div class="foot-tag">Skip · Save · Stack</div>
-      <p class="foot-blurb">A quieter way to save. Built for the moments you almost spent.</p>
-      <p class="foot-contact">Questions? <span id="footEmail"></span></p>
-      <p class="foot-contact">MiserSavings Inc. · 5000 Plaza on the Lake, Suite 100 - #4030, Austin, TX 78746</p>
-    </div>
-    <div class="foot-links">
-      <a href="#how">How it works</a>
-      <a href="#quit">Quit</a>
-      <a href="#groups">Groups</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="blog/">Blog</a>
-      <a href="#download">Get the app</a>
-      <a href="#waitlist">Newsletter</a>
-      <a href="faq.html">FAQ</a>
-      <a href="what-is-miser.html">What is Miser</a>
-      <a href="quit-companion.html">Quit Companion</a>
-      <a href="apps-to-stop-impulse-spending.html">Apps compared</a>
-      <a href="about.html">About</a>
-      <a href="terms.html">Terms</a>
-      <a href="ach-authorization.html">ACH authorization</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="delete-account.html">Delete account</a>
-      <a href="accessibility.html">Accessibility</a>
-    </div>
-    <div class="foot-social" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:18px;align-items:center">
-      <span style="font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:rgba(200,168,32,1)">Follow</span>
-      <a href="https://www.instagram.com/misersavings/" rel="me noopener" target="_blank" aria-label="Instagram @misersavings, opens in a new window" style="font-size:13px;color:rgba(237,232,208,0.78);text-decoration:none;letter-spacing:0.02em">Instagram <span style="opacity:0.5">@misersavings</span><span class="vh"> (opens in a new window)</span></a>
-      <a href="https://www.tiktok.com/@misersavings" rel="me noopener" target="_blank" aria-label="TikTok @misersavings, opens in a new window" style="font-size:13px;color:rgba(237,232,208,0.78);text-decoration:none;letter-spacing:0.02em">TikTok <span style="opacity:0.5">@misersavings</span><span class="vh"> (opens in a new window)</span></a>
-      <a href="https://x.com/misersavings" rel="me noopener" target="_blank" aria-label="X @misersavings, opens in a new window" style="font-size:13px;color:rgba(237,232,208,0.78);text-decoration:none;letter-spacing:0.02em">X <span style="opacity:0.5">@misersavings</span><span class="vh"> (opens in a new window)</span></a>
-    </div>
-    <div class="foot-legal">
-      <strong>MiserSavings Inc.</strong> · 5000 Plaza on the Lake, Suite 100 - #4030, Austin, TX 78746<br>
-      © 2026 MiserSavings Inc. All rights reserved.
-      <br><br>
-      <span style="opacity:0.85">Miser is a financial technology company, not a bank, and gives you no balance to spend. ACH transfers between your linked checking and savings accounts are run by our payment partner, Modern Treasury, and its partner bank, Cross River Bank, through an account opened in your name; while a transfer is in process the funds are held by that bank, not by Miser. Bank linking is provided by a regulated third-party data network. A service fee of 3% of each transfer, added on top, applies to each savings transfer (never more than $5 on one transfer); the fee is shown in full and needs your explicit acceptance before any money moves. Miser does not provide investment, tax, or legal advice. See <a href="terms.html" style="color:inherit;text-decoration:underline">Terms</a> and <a href="privacy.html" style="color:inherit;text-decoration:underline">Privacy Policy</a> for full details.</span>
-    </div>
-  </div>
-</footer>
-
-
-<script>
-/* ─── Scroll reveal ─────────────────────────────────────────── */
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-  });
-},{threshold:0.15,rootMargin:'0px 0px -60px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ─── Vault counter animation ───────────────────────────────── */
-(function(){
-  const counter = document.getElementById('vaultCounter');
-  const vcDol = document.getElementById('vcDol');
-  const vcSub = document.getElementById('vcSub');
-  const vcPf  = document.getElementById('vcPf');
-  const vcPct = document.getElementById('vcPct');
-  const vcStream = document.getElementById('vcStream');
-  if(!counter) return;
-
-  // Sequence of "skips" to animate
-  const skips = [
-    {amt:5.00,  note:'› +$5.00 · Morning latte skipped'},
-    {amt:12.50, note:'› +$12.50 · Walked instead of Uber'},
-    {amt:18.00, note:'› +$18.00 · Skipped round of drinks'},
-    {amt:16.00, note:'› +$16.00 · Cooked at home'},
-    {amt:38.00, note:'› +$38.00 · Passed on the jacket'},
-    {amt:8.50,  note:'› +$8.50 · Afternoon coffee'},
-    {amt:28.00, note:'› +$28.00 · Packed lunch all week'},
-    {amt:34.00, note:'› +$34.00 · Skipped weekend bar crawl'}
-  ];
-  const GOAL = 250;
-  let running = false;
-
-  function ease(t){ return 1-Math.pow(1-t,3); }
-
-  function animateTo(target, duration){
-    return new Promise(resolve=>{
-      const start = parseFloat(vcDol.textContent.replace(/,/g,'')) || 0;
-      const t0 = performance.now();
-      function step(t){
-        const p = Math.min(1,(t-t0)/duration);
-        const v = start + (target-start)*ease(p);
-        vcDol.textContent = Math.floor(v).toLocaleString();
-        const pct = Math.min(100,(v/GOAL)*100);
-        vcPf.style.width = pct+'%';
-        vcPct.textContent = Math.round(pct)+'% of goal';
-        if(p<1) requestAnimationFrame(step);
-        else resolve();
-      }
-      requestAnimationFrame(step);
-    });
-  }
-
-  async function runDemo(){
-    if(running) return;
-    running = true;
-    let total = 0;
-    vcSub.textContent = 'Logging a week of skips…';
-    for(let i=0;i<skips.length;i++){
-      const s = skips[i];
-      total += s.amt;
-      vcStream.innerHTML = `<span class="add">${s.note}</span>`;
-      await animateTo(total, 520);
-      await new Promise(r=>setTimeout(r,80));
-    }
-    vcSub.textContent = '$160 saved in 8 skips · locked toward your goal';
-    vcStream.innerHTML = '› 64% of goal · $90 to go · <span class="add">one tap away</span>';
-  }
-
-  const vio = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ runDemo(); vio.unobserve(e.target); }
-    });
-  },{threshold:0.4});
-  vio.observe(counter);
-})();
-
-/* ─── Waitlist submit (Apps Script + Cloudflare Turnstile) ─────
-   POST → Google Apps Script Web App (deployed for "Anyone").
-   Content-Type: text/plain;charset=utf-8 to keep it a "simple" CORS
-   request (no preflight). Apps Script replies with permissive CORS so
-   we can read {ok, error}. Endpoint URL + Turnstile sitekey are public
-   by design — secret-side check happens server-side in the Apps Script. */
-(function(){
-  const WAITLIST_URL = 'https://script.google.com/macros/s/AKfycbyjAkNb-4bMVOtXsKvDzIjuZVQOgQJOM9urhwtEnoDgBrHOK_d4JqKLNxrll4l3DGreqQ/exec';
-
-  const form     = document.getElementById('wlForm');
-  const emailEl  = document.getElementById('wlEmail');
-  const button   = form ? form.querySelector('button') : null;
-  const echo     = document.getElementById('wlEmailEcho');
-  const formWrap = document.getElementById('wlFormWrap');
-  const success  = document.getElementById('wlSuccess');
-  const errorEl  = document.getElementById('wlError');
-  if(!form) return;
-
-  // ── Page-load metadata (captured once) ─────────────────────
-  const PAGE_LOADED_AT = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-  const URL_PARAMS = new URLSearchParams(location.search);
-  const REFERRER = (document.referrer || '').slice(0, 500);
-  const LANG = navigator.language || '';
-  const TIMEZONE = (function(){
-    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) { return ''; }
-  })();
-
-  // ── Health check on page load ──────────────────────────────
-  fetch(WAITLIST_URL, { method: 'GET', mode: 'cors' })
-    .then(r => r.ok ? r.json().catch(()=>({ok:true})) : Promise.reject(new Error('HTTP '+r.status)))
-    .then(j => { if (j && j.ok === false) throw new Error(j.error || 'health failed'); })
-    .catch(err => { console.warn('[waitlist] health-check failed:', err); });
-
-  function showError(msg){
-    if(!errorEl) return;
-    var _ea = 'support' + '\x40' + 'misersavings.com';
-    errorEl.innerHTML = msg + ' <a href="mailto:' + _ea + '">Email us</a> if it keeps happening.';
-    errorEl.classList.add('on');
-  }
-  function clearError(){
-    if(errorEl){ errorEl.classList.remove('on'); errorEl.innerHTML = ''; }
-  }
-
-  form.addEventListener('submit', async (e)=>{
-    e.preventDefault();
-    clearError();
-
-    const v = (emailEl.value || '').trim();
-    if(!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
-      emailEl.focus();
-      form.style.animation = 'none';
-      form.offsetHeight; // reflow
-      form.style.animation = 'shake .4s cubic-bezier(.2,.7,.2,1)';
-      return;
-    }
-
-    // Pull the Turnstile token if the widget is rendered.
-    let turnstileToken = '';
-    try {
-      if (window.turnstile && typeof window.turnstile.getResponse === 'function') {
-        turnstileToken = window.turnstile.getResponse() || '';
-      } else {
-        const tInput = document.querySelector('input[name="cf-turnstile-response"]');
-        if (tInput) turnstileToken = tInput.value || '';
-      }
-    } catch (_) {}
-
-    if(button){
-      button.disabled = true;
-      button.dataset.original = button.textContent;
-      button.textContent = 'Subscribing…';
-    }
-
-    // The iOS / Android / Either picker was a waitlist question; both apps
-    // are live, so the platform is read from the device instead.
-    const UA = navigator.userAgent || '';
-    const platform = /android/i.test(UA) ? 'android' : (/iphone|ipad|ipod/i.test(UA) ? 'ios' : 'either');
-
-    const payload = {
-      email: v,
-      platform: platform,
-      source: 'misersavings.com' + (location.pathname || '/'),
-      user_agent: navigator.userAgent,
-      lang: LANG,
-      timezone: TIMEZONE,
-      referrer: REFERRER,
-      utm_source:   URL_PARAMS.get('utm_source')   || '',
-      utm_medium:   URL_PARAMS.get('utm_medium')   || '',
-      utm_campaign: URL_PARAMS.get('utm_campaign') || '',
-      utm_content:  URL_PARAMS.get('utm_content')  || '',
-      utm_term:     URL_PARAMS.get('utm_term')     || '',
-      fbclid:       URL_PARAMS.get('fbclid')       || '',
-      gclid:        URL_PARAMS.get('gclid')        || '',
-      time_on_page_ms: Math.max(0, Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - PAGE_LOADED_AT)),
-      'cf-turnstile-response': turnstileToken
-    };
-
-    try {
-      const resp = await fetch(WAITLIST_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        redirect: 'follow'
-      });
-      if (!resp.ok) throw new Error('Server returned ' + resp.status);
-      const json = await resp.json().catch(()=>({ ok:false, error:'bad_response' }));
-      if (!json.ok) throw new Error(json.error || 'rejected');
-
-      // Real success.
-      echo.textContent = v;
-      formWrap.classList.add('off');
-      success.classList.add('on');
-      if (typeof gtag === 'function') {
-        gtag('event', 'waitlist_signup', { event_category:'engagement', event_label:'homepage' });
-      }
-    } catch (err) {
-      console.error('[waitlist] submit failed:', err);
-      if (button) {
-        button.disabled = false;
-        button.textContent = button.dataset.original || 'Subscribe';
-      }
-      try { if (window.turnstile) window.turnstile.reset(); } catch(_){}
-      const msg = String(err && err.message || err);
-      if (/captcha/i.test(msg)) {
-        showError('We couldn\'t verify the bot-check. Please try the captcha again.');
-      } else if (/invalid_email/i.test(msg)) {
-        showError('That email looks off. Double-check it and resubmit.');
-      } else if (/Server returned 5/.test(msg)) {
-        showError('Our waitlist service hiccupped. We\'re likely already on it.');
-      } else {
-        showError('Something went wrong sending your email.');
-      }
-    }
-  });
-
-  // Turnstile callbacks
-  window.onTurnstileSuccess = function(){ /* no-op */ };
-  window.onTurnstileError = function(){ showError('Bot-check failed to load. Refresh and try again.'); };
-  window.onTurnstileExpired = function(){ try { window.turnstile && window.turnstile.reset(); } catch(_){} };
-})();
-</script>
-
-<script>
-/* ─── Phones: fold the header's link row away after the first screen ─── */
-(function(){
-  var nav=document.querySelector('nav.site'); if(!nav) return;
-  var mq=window.matchMedia('(max-width: 760px)'), on=false;
-  function update(){
-    var want=mq.matches && window.scrollY>window.innerHeight*0.6;
-    if(want!==on){ on=want; nav.classList.toggle('compact',on); }
-  }
-  window.addEventListener('scroll',function(){ window.requestAnimationFrame(update); },{passive:true});
-  mq.addEventListener ? mq.addEventListener('change',update) : mq.addListener(update);
-  update();
-})();
-/* ─── Strip dots: one per screen, shown only while the strip scrolls ─── */
-(function(){
-  var strip=document.querySelector('.sg-strip'), box=document.querySelector('.sg-dots');
-  if(!strip||!box) return;
-  var items=[].slice.call(strip.children);
-  items.forEach(function(){ box.appendChild(document.createElement('span')); });
-  var dots=[].slice.call(box.children);
-  function update(){
-    var x=strip.scrollLeft, best=0, bestD=Infinity;
-    items.forEach(function(li,i){ var d=Math.abs(li.offsetLeft-strip.offsetLeft-24-x); if(d<bestD){bestD=d;best=i;} });
-    if(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-4) best=items.length-1;
-    dots.forEach(function(d,i){ d.classList.toggle('on',i===best); });
-  }
-  strip.addEventListener('scroll',function(){ window.requestAnimationFrame(update); },{passive:true});
-  window.addEventListener('resize',update); update();
-})();
-/* ─── Store button clicks ───────────────────────────────── */
-document.querySelectorAll('.store-btn').forEach(function(a){
-  a.addEventListener('click', function(){
-    try { if (typeof gtag === 'function') gtag('event', 'store_click', { event_category:'download', event_label:a.dataset.store }); } catch(_){}
-  });
-});
-/* ─── "Get the app" goes straight to the right store on a phone ───
-   iPhone and Android visitors land on their store listing; everyone
-   else (desktop, iPad reporting as Mac) keeps #download, the section
-   with both buttons. */
-(function(){
-  var ua = navigator.userAgent || '';
-  var android = /android/i.test(ua), iphone = /iphone|ipod/i.test(ua);
-  if (!android && !iphone) return;
-  var store = android ? 'https://play.google.com/store/apps/details?id=com.misersavings.app'
-                      : 'https://apps.apple.com/us/app/id6763827599';
-  document.querySelectorAll('a.nav-cta[href="#download"], .foot-links a[href="#download"]').forEach(function(a){
-    a.href = store;
-    a.rel = 'noopener';
-    a.addEventListener('click', function(){
-      try { if (typeof gtag === 'function') gtag('event', 'store_click', { event_category:'download', event_label:(android ? 'android' : 'ios') + '_nav' }); } catch(_){}
-    });
-  });
-})();
-/* ─── Hero waitlist hand-off ─────────────────────────────────
-   The hero form does NOT submit. It validates the address,
-   copies it into the real #waitlist form and scrolls the user
-   there, so Turnstile and the endpoint stay in exactly one
-   place. Keeps the ask above the fold without a second widget. */
-(function(){
-  var heroForm  = document.getElementById('heroWl');
-  var heroEmail = document.getElementById('heroWlEmail');
-  var wlEmail   = document.getElementById('wlEmail');
-  var wlSection = document.getElementById('download');
-  if(!heroForm || !heroEmail || !wlEmail || !wlSection) return;
-
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  function shake(el){
-    el.style.animation = 'none';
-    el.offsetHeight; // force reflow
-    el.style.animation = 'shake .4s cubic-bezier(.2,.7,.2,1)';
-  }
-
-  heroForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var v = (heroEmail.value || '').trim();
-
-    if(!v || !EMAIL_RE.test(v)){
-      heroEmail.focus();
-      shake(heroForm);
-      return;
-    }
-
-    // Hand the address to the canonical form.
-    wlEmail.value = v;
-    try {
-      wlEmail.dispatchEvent(new Event('input',  { bubbles:true }));
-      wlEmail.dispatchEvent(new Event('change', { bubbles:true }));
-    } catch(_){}
-
-    var reduce = false;
-    try {
-      reduce = window.matchMedia &&
-               window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    } catch(_){}
-    wlSection.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'center' });
-
-    // Land focus on the submit button so the next action is one click/Enter.
-    var wlForm = document.getElementById('wlForm');
-    var submitBtn = wlForm && wlForm.querySelector('button[type="submit"]');
-    if(submitBtn){
-      window.setTimeout(function(){
-        try { submitBtn.focus({ preventScroll:true }); } catch(_){ submitBtn.focus(); }
-      }, reduce ? 0 : 550);
-    }
-  });
-})();
-</script>
-
-<script>
-/* ─── Obfuscated footer email ───────────────────────────────── */
-(function(){
-  var el = document.getElementById('footEmail');
-  if(!el) return;
-  var e = 'support', d = 'misersavings.com';
-  var a = document.createElement('a');
-  a.href = 'mailto:' + e + '\x40' + d;
-  a.textContent = e + '\x40' + d;
-  el.appendChild(a);
-})();
-
-/* ─── Lazy-load Turnstile ─────────────────────────────────────
-   Injects the Cloudflare script only when the waitlist section
-   is ~400 px from entering the viewport (or on email-field focus).
-   Keeps it off the critical rendering path entirely. ────────── */
-(function(){
-  var loaded = false;
-  function loadTS(){
-    if(loaded) return;
-    loaded = true;
-    var s = document.createElement('script');
-    s.src  = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-    s.async = true;
-    s.defer = true;
-    document.head.appendChild(s);
-  }
-  var wl = document.getElementById('waitlist');
-  if(wl && 'IntersectionObserver' in window){
-    var obs = new IntersectionObserver(function(entries){
-      if(entries[0].isIntersecting){ loadTS(); obs.disconnect(); }
-    },{rootMargin:'400px'});
-    obs.observe(wl);
-  } else {
-    loadTS(); // fallback: no IO support
-  }
-  var email = document.getElementById('wlEmail');
-  if(email) email.addEventListener('focus', loadTS, {once:true});
-})();
-</script>
-
-<style>
-@keyframes shake{
-  10%,90%{transform:translateX(-2px)}
-  20%,80%{transform:translateX(3px)}
-  30%,50%,70%{transform:translateX(-5px)}
-  40%,60%{transform:translateX(5px)}
-}
-</style>
-
-</body>
+    <script src="assets/hoard/home.js" defer></script>
+    <script src="assets/hoard/signup.js" defer></script>
+  </body>
 </html>
