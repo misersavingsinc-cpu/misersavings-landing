@@ -285,8 +285,8 @@
             </div>
           </div>
           <div class="tray" id="tray">
-            <div class="sum" aria-live="polite">
-              <output id="sum">$0.00</output>
+            <div class="sum" aria-live="off" aria-atomic="true">
+              <output id="sum" aria-live="off">$0.00</output>
               <p id="yr"></p>
             </div>
             <button class="reset" type="button" id="reset">Start over</button
@@ -396,7 +396,7 @@
                 <button type="button" data-y="1" aria-pressed="false">1 year</button><button type="button" data-y="3" aria-pressed="false">3 years</button
                 ><button type="button" data-y="5" aria-pressed="true">5 years</button>
               </div>
-              <dl id="race" aria-live="polite">
+              <dl id="race" aria-live="polite" aria-atomic="true">
                 <div>
                   <dt>Regular savings, 0.40% APY</dt>
                   <dd id="lo"></dd>
@@ -476,8 +476,8 @@
             <p><a href="pricing.html">See pricing</a></p>
           </div>
           <div class="calc">
-            <label for="move">Say you skipped</label><output id="mv" for="move">$100</output
-            ><input type="range" id="move" min="50" max="500" step="10" value="100" />
+            <label for="move">Say you skipped</label><output id="mv" for="move" aria-live="off">$100</output
+            ><input type="range" id="move" min="50" max="500" step="10" value="100" aria-valuetext="$100 skipped, fee $3.00" />
             <dl>
               <div>
                 <dt>Into your savings</dt>
@@ -488,7 +488,7 @@
                 <dd id="fe">$3.00</dd>
               </div>
             </dl>
-            <p id="why" aria-live="polite">3% of $100, added on top. All $100 reaches your savings.</p>
+            <p id="why">3% of $100, added on top. All $100 reaches your savings.</p>
           </div>
         </div>
       </section>

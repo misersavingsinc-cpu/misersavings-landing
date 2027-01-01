@@ -384,7 +384,12 @@ h2.section-label,
 }
 .more summary::after,
 .hc-faq summary::after {
+  content: '+' / '';
   color: var(--dg);
+}
+.more[open] summary::after,
+.hc-faq[open] summary::after {
+  content: '\2212' / '';
 }
 
 /* blog list */

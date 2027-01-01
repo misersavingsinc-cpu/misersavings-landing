@@ -799,6 +799,8 @@
       if (e[0].isIntersecting && !seen) {
         seen = true;
         [0, 2, 1, 3, 5].forEach((i, n) => setTimeout(() => add(i), n * 190));
+        // Announce the total only once the opening coins have landed.
+        setTimeout(() => $('sum').parentNode.setAttribute('aria-live', 'polite'), 1200);
       }
     },
     { threshold: 0.35 },
