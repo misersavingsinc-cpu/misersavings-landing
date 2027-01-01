@@ -14,10 +14,35 @@
      Pocket it." custom product page and Google Play's `quit` custom store
      listing. Anything else sees both buttons. Runs before paint. -->
 <script>
+/* Tagged links (QR stickers, ads) carry utm_* parameters. An instant
+   redirect leaves before GA4 can record the visit, so a tagged visit loads
+   GA4, sends one page_view and redirects when it is sent, or after 900 ms
+   at most. The Play link carries the same UTMs as its install referrer.
+   An untagged visit redirects at once, exactly as before. */
 (function(){
   var ua = navigator.userAgent || '';
-  if (/android/i.test(ua)) location.replace('https://play.google.com/store/apps/details?id=com.misersavings.app&listing=quit');
-  else if (/iphone|ipod|ipad/i.test(ua)) location.replace('https://apps.apple.com/us/app/miser-skip-save/id6763827599?ppid=c259e5b3-999f-4a68-a8f0-5a0590360d69');
+  var android = /android/i.test(ua), ios = /iphone|ipod|ipad/i.test(ua);
+  var IOS = 'https://apps.apple.com/us/app/miser-skip-save/id6763827599?ppid=c259e5b3-999f-4a68-a8f0-5a0590360d69';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.misersavings.app&listing=quit';
+  var q = new URLSearchParams(location.search), utm = [];
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){
+    var v = q.get(k); if (v) utm.push(k + '=' + encodeURIComponent(v));
+  });
+  if (utm.length) PLAY += '&referrer=' + encodeURIComponent(utm.join('&'));
+  var dest = android ? PLAY : (ios ? IOS : null);
+  if (dest && !utm.length) { location.replace(dest); return; }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  var gs = document.createElement('script');
+  gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-76HDNX2NG5';
+  document.head.appendChild(gs);
+  gtag('js', new Date());
+  if (!dest) { gtag('config', 'G-76HDNX2NG5'); return; }
+  var gone = false;
+  function go(){ if (!gone) { gone = true; location.replace(dest); } }
+  gtag('config', 'G-76HDNX2NG5', { send_page_view: false });
+  gtag('event', 'page_view', { store_redirect: android ? 'play' : 'app_store', event_callback: go, event_timeout: 900 });
+  setTimeout(go, 1200);
 })();
 </script>
 <link rel="stylesheet" href="/assets/get-app.css?v=2">
