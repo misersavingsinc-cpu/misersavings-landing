@@ -1075,3 +1075,18 @@ footer > .foot-meta {
     gap: 26px;
   }
 }
+.legal-inner .hire:first-child {
+  margin-top: 0;
+}
+.legal-inner .hire h2 {
+  max-width: 8em;
+  margin-bottom: 30px;
+  font-size: clamp(38px, 5vw, 60px);
+}
+.legal-inner h2.trade-h.trade-h {
+  margin: 0 0 26px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(34px, 4.6vw, 54px);
+  line-height: 0.98;
+}

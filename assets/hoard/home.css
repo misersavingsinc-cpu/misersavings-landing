@@ -1362,3 +1362,31 @@ footer .in > img {
     display: none;
   }
 }
+
+/* quit: a close-up of the phone, cut off after the clock card */
+.quit.dark,
+.quit.dark .wrap {
+  padding-bottom: 0;
+}
+.quit .wrap > div:first-child {
+  padding-bottom: 110px;
+}
+.peek {
+  position: relative;
+  align-self: end;
+  aspect-ratio: 588 / 489;
+  overflow: hidden;
+}
+.peek .shot {
+  position: absolute;
+  top: 0;
+  left: -34%;
+  width: 170%;
+  max-width: none;
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .quit .wrap > div:first-child {
+    padding-bottom: 0;
+  }
+}
