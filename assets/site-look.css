@@ -827,3 +827,16 @@ footer > .foot-meta {
     padding-inline: 40px !important;
   }
 }
+/* quotes get a sage panel, so they don't read as another heading */
+.post-inner .pull-quote,
+.post-inner blockquote {
+  padding: 34px 36px 36px;
+  border-radius: 26px;
+  background: var(--sage);
+}
+@media (max-width: 760px) {
+  .post-inner .pull-quote,
+  .post-inner blockquote {
+    padding: 26px 24px 28px;
+  }
+}
