@@ -947,13 +947,13 @@ footer > .foot-meta {
 .keep,
 .one,
 .why,
-.inc {
+.jobs {
   margin: 0 0 88px;
 }
 .legal-inner .keep h2,
 .legal-inner .one h2,
 .legal-inner .why h2,
-.legal-inner .inc h2 {
+.legal-inner .jobs h2 {
   margin: 0 0 20px;
   padding: 0;
   border: 0;
@@ -1103,47 +1103,61 @@ footer > .foot-meta {
   font-size: 17px;
   color: var(--dg);
 }
-.inc {
+.jobs {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  gap: 52px;
-  align-items: end;
-  padding: 48px 48px 0;
+  gap: 16px;
+}
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 48px;
+  align-items: center;
+  height: 430px;
+  padding: 0 48px;
+  overflow: hidden;
   border-radius: 32px;
   background: var(--sage);
 }
-.inc > div:last-child {
-  padding-bottom: 48px;
+.job-quit {
+  grid-template-columns: 270px minmax(0, 1fr);
+  background: var(--gld);
 }
-.inc-phone {
-  height: 430px;
+.job-quit .job-p {
+  order: -1;
+}
+.job-goal {
+  background: #e6dfc6;
+}
+.job-p {
+  align-self: start;
+  margin-top: 44px;
   overflow: hidden;
   border: 7px solid #20261f;
-  border-bottom: 0;
-  border-radius: 40px 40px 0 0;
+  border-radius: 40px;
 }
-.inc-phone img {
+.job-p img {
   display: block;
   width: 100%;
   height: auto;
 }
-.inc ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.legal-inner .job h3 {
+  margin: 0 0 16px;
+  font-family: var(--head);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--dg);
+  text-wrap: balance;
 }
-.legal-inner .inc li {
-  margin: 0;
-  padding: 12px 0;
-  border-top: 1px solid #aebfa4;
-  font-size: 17px;
-  line-height: 1.4;
+.legal-inner .jobs p {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.45;
   color: var(--dg);
 }
-.legal-inner .inc p {
+.legal-inner .jobs .jobs-all {
   margin: 14px 0 0;
-  font-weight: 700;
-  color: var(--dg);
 }
 .legal-inner .fee-card h2.fee-big {
   margin: 0;
@@ -1160,11 +1174,10 @@ footer > .foot-meta {
   .keep,
   .one,
   .why,
-  .inc {
+  .jobs {
     margin-bottom: 64px;
   }
-  .keep,
-  .inc {
+  .keep {
     margin-inline: -6px;
     padding: 30px 22px;
   }
@@ -1217,18 +1230,27 @@ footer > .foot-meta {
   .why-t tbody td:last-child::before {
     content: 'Miser: ';
   }
-  .inc {
+  .job {
     grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-    padding-bottom: 0;
+    gap: 26px;
+    height: auto;
+    margin-inline: -6px;
+    padding: 32px 22px 0;
   }
-  .inc > div:last-child {
-    order: -1;
-    padding-bottom: 0;
+  .job-quit .job-p {
+    order: 0;
   }
-  .inc-phone {
+  .legal-inner .job h3 {
+    font-size: 33px;
+  }
+  .job-p {
     width: 250px;
-    height: 360px;
+    height: 330px;
     margin: 0 auto;
+    border-bottom: 0;
+    border-radius: 40px 40px 0 0;
   }
+}
+.hc-inp > span {
+  color: var(--dg) !important;
 }
