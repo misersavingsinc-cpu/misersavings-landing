@@ -231,15 +231,11 @@
             <b>Log it.</b>
             <p>Three taps, and it counts.</p>
           </div>
-          <div class="line" aria-hidden="true">
-            <b>Keep it.</b>
-            <p>From your checking to your own savings.</p>
-          </div>
           <p class="sr">
-            Skip it: the latte, the 1am cart, the third round. Log it: three taps, and it counts. Keep it: from your checking to your own savings.
+            Skip it: the latte, the 1am cart, the third round. Log it: three taps, and it counts.
           </p>
           <div class="scene" id="scene">
-            <div class="app" id="app" role="img" aria-label="Miser's Home screen: the locked total climbs from $55.50 to $188.73 as skips are logged">
+            <div class="app" id="app" role="img" aria-label="Miser's Home screen: the locked total adds up as skips are logged">
               <img src="assets/app/v3-home.webp" alt="" width="640" height="1392" />
               <div class="now" id="now" aria-hidden="true">
                 <div class="amt"><i>$</i><b id="dol">55</b><small id="cts">.50</small></div>
@@ -254,10 +250,7 @@
               />
             </div>
             <div class="mob">
-              <img loading="lazy" src="assets/hoard/mob1.webp" alt="" /><img data-src="assets/hoard/mob4.webp" alt="" /><img
-                data-src="assets/hoard/mob7.webp"
-                alt=""
-              />
+              <img loading="lazy" src="assets/hoard/mob1.webp" alt="" />
             </div>
           </div>
           <canvas id="rain" aria-hidden="true"></canvas>
@@ -340,7 +333,7 @@
               <img
                 class="screen"
                 data-q="s2"
-                src="assets/app/v3-rank.webp"
+                src="assets/app/v4-rank.webp"
                 alt="Miser app: the Bona Fide Cheapskate rank, just earned"
                 loading="lazy"
                 width="640"
@@ -642,7 +635,7 @@
         </div>
         <p class="legal">Questions? <span id="footEmail"></span></p>
         <p class="legal">
-          MiserSavings Inc. · 5000 Plaza on the Lake, Suite 100 - #4030, Austin, TX 78746<br />© 2026 MiserSavings Inc. All rights reserved. Built in Austin,
+          MiserSavings Inc. · 5000 Plaza on the Lake, Suite 100 - #4030, Austin, TX 78746<br />© <span>2027</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear()</script> MiserSavings Inc. All rights reserved. Built in Austin,
           Texas. US only, 18+, US bank accounts.
         </p>
         <p class="legal">
@@ -657,7 +650,7 @@
       </div>
     </footer>
 
-    <script src="assets/hoard/home.js?v=2" defer></script>
+    <script src="assets/hoard/home.js?v=3" defer></script>
     <script src="assets/hoard/signup.js" defer></script>
   </body>
 </html>

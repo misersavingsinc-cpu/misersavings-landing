@@ -246,7 +246,7 @@
     LV = () => (mob ? [1, 4, 7] : [2, 5, 7]);
   let warm = false;
   const fetchPile = () => {
-    if (warm)
+    if (warm && !mob)
       [...pics()].forEach((im) => {
         if (im.dataset.src) {
           im.src = im.dataset.src;
@@ -281,7 +281,7 @@
     scene.style.height = sh + 'px';
     scene.style.marginLeft = -sw / 2 + 'px';
     fit($('app'), 640, 1392, q, sw, sh);
-    textEnd = lines[0].offsetTop + lines[0].offsetHeight;
+    textEnd = mob ? 0 : lines[0].offsetTop + lines[0].offsetHeight;
     y0 = copy.offsetTop + copy.offsetHeight + (mob ? 4 : 18) - pt;
     y1 = Math.max(Math.min(y0, textEnd + 16 - pt), H - sh);
     all('.screen').forEach((s) => {
@@ -479,9 +479,8 @@
     copy.style.transform = 'translateY(' + -60 * out + 'px)';
     copy.style.visibility = out >= 1 ? 'hidden' : 'visible';
     [
-      [0.13, 0.2, 0.37, 0.42],
-      [0.42, 0.47, 0.64, 0.69],
-      [0.69, 0.74, 2, 3],
+      [0.13, 0.22, 0.5, 0.57],
+      [0.57, 0.66, 2, 3],
     ].forEach((t, i) => {
       const a = ease(t[0], t[1], p) * (1 - ease(t[2], t[3], p)),
         l = lines[i];

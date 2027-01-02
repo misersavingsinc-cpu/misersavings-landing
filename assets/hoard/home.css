@@ -112,6 +112,8 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  /* same green as the top of the opening, so falling coins pass behind the menu */
+  background: #d9e7d0;
   transition: background 0.25s;
 }
 header.solid {
@@ -196,8 +198,8 @@ nav a:hover {
 }
 /* opening */
 .track {
-  height: 240vh;
-  height: 240svh;
+  height: 200vh;
+  height: 200svh;
   background: #b9cdaf;
 }
 .stage {
@@ -1158,11 +1160,15 @@ footer .in > img {
   .mob {
     display: block;
   }
-  .line {
-    top: 68px;
+  /* phones: no pinned scene, the page just scrolls */
+  .track {
+    height: auto;
   }
-  .line b {
-    font-size: clamp(70px, 22vw, 120px);
+  .stage {
+    position: relative;
+  }
+  .line {
+    display: none;
   }
   .wrap {
     padding: 80px 20px;
