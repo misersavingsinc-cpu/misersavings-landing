@@ -534,25 +534,7 @@
     wake();
   }
   // ---- turning coin and header
-  const grow = (y, r) => {
-      let t = 0;
-      for (let i = 0; i < y * 52; i++) t += 50 * (Math.pow(1 + r, i / 52) - 1);
-      return t;
-    },
-    usd = (n) => '$' + Math.round(n).toLocaleString('en-US'),
-    race = (y) => {
-      const a = grow(y, 0.004),
-        b = grow(y, 0.04),
-        top = grow(5, 0.04);
-      $('lo').textContent = usd(a);
-      $('hi').textContent = usd(b);
-      $('lob').style.width = Math.max(1.5, (a / top) * 100) + '%';
-      $('hib').style.width = (b / top) * 100 + '%';
-      all('.yrs button').forEach((e) => e.setAttribute('aria-pressed', e.dataset.y == y));
-    };
-  all('.yrs button').forEach((e) => e.addEventListener('click', () => race(+e.dataset.y)));
-  race(5);
-  const move = $('move'),
+    const move = $('move'),
     feeUp = () => {
       const v = +move.value,
         f = v * 0.03,

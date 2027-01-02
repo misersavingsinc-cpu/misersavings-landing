@@ -159,7 +159,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" />
     <link rel="preload" as="image" href="assets/hoard/desk2.webp" media="(min-width: 861px)" />
     <link rel="preload" as="image" href="assets/hoard/mob1.webp" media="(max-width: 860px)" />
-    <link rel="stylesheet" href="assets/hoard/home.css" />
+    <link rel="stylesheet" href="assets/hoard/home.css?v=2" />
     <noscript
       ><style>
         .track {
@@ -197,7 +197,7 @@
         <div class="stage" id="stage">
           <div class="copy" id="copy">
             <h1>Break the habit.<br />Keep the money.</h1>
-            <p>Skip the latte, the takeout, the 1am cart. Log it in three taps and that amount moves from your checking to your own savings account.</p>
+            <p>Skip the latte, the takeout, the 1am cart. Log it in three taps. Once your skips reach the minimum you pick, Miser moves them from your checking to your own savings account.</p>
             <div class="cta">
               <div class="stores">
                 <a class="store ios" href="https://apps.apple.com/us/app/id6763827599" data-store="ios" rel="noopener"
@@ -221,7 +221,7 @@
                 >
               </div>
             </div>
-            <p class="note">Free to download. US only. Miser is not a bank.</p>
+            <p class="note">Free to download. When money moves, the fee is 3%, never more than $5. US only. Miser is not a bank.</p>
           </div>
           <div class="line" aria-hidden="true">
             <b>Skip it.</b>
@@ -383,33 +383,11 @@
             </div>
           </div>
           <div class="earn">
-            <div>
-              <h3>Now make it earn its keep.</h3>
-              <p>
-                Send your skips to a high-yield savings account and your bank pays you more for leaving them alone. Already have one? Link it, even if it's at a
+            <h3>Now make it earn its keep.</h3>
+            <p>
+                Send your skips to a high-yield savings account, which usually pays more interest than a regular one. The interest comes from your bank, not from Miser, and rates change. Already have one? Link it, even if it's at a
                 different bank. <a href="blog/what-high-yield-means.html">What high-yield means</a>
               </p>
-            </div>
-            <div class="race">
-              <p id="rl">Interest on $50 a week, after</p>
-              <div class="yrs" role="group" aria-labelledby="rl">
-                <button type="button" data-y="1" aria-pressed="false">1 year</button><button type="button" data-y="3" aria-pressed="false">3 years</button
-                ><button type="button" data-y="5" aria-pressed="true">5 years</button>
-              </div>
-              <dl id="race" aria-live="polite" aria-atomic="true">
-                <div>
-                  <dt>Regular savings, 0.40% APY</dt>
-                  <dd id="lo"></dd>
-                  <dd class="bar" aria-hidden="true"><i id="lob"></i></dd>
-                </div>
-                <div class="hi">
-                  <dt>High-yield savings, 4.00% APY</dt>
-                  <dd id="hi"></dd>
-                  <dd class="bar" aria-hidden="true"><i id="hib"></i></dd>
-                </div>
-              </dl>
-              <p class="fine">Example only. Banks set their own rates and change them. Miser doesn't pay interest, and its fee isn't counted here.</p>
-            </div>
           </div>
         </div>
       </section>
@@ -567,7 +545,7 @@
               <summary>How do I get my money back out?</summary>
               <p>
                 Your savings live in your own savings account at your own bank, so you get money out the way you always have: through your bank, any time. Miser
-                never pulls money out of your savings, and there are no penalties, fees, or waiting periods.
+                never pulls money out of your savings and never charges you to take it out. Your bank's own rules for the account apply.
               </p>
             </details>
           </div>
@@ -679,7 +657,7 @@
       </div>
     </footer>
 
-    <script src="assets/hoard/home.js" defer></script>
+    <script src="assets/hoard/home.js?v=2" defer></script>
     <script src="assets/hoard/signup.js" defer></script>
   </body>
 </html>
