@@ -446,7 +446,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
-<link rel="stylesheet" href="/assets/site-look.css?v=2">
+<link rel="stylesheet" href="/assets/site-look.css?v=3">
 </head>
 <body>
 
@@ -469,79 +469,77 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
   <div class="legal-hero-inner">
     <div class="legal-eyebrow">Pricing</div>
     <h1 class="legal-h1">Hire a miser.</h1>
-    <p class="legal-meta">You say no to the latte. Your miser handles the part you'd never get around to. You only pay when you save.</p>
+    <p class="legal-meta">Free to hire. It only charges when it moves money into your savings: $3 on $100, and never more than $5.</p>
+    <div class="get-app hero-get"><div class="get-app-btns">
+        <a class="store-btn" href="https://apps.apple.com/us/app/id6763827599" rel="noopener"><svg class="sb-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="sb-text"><span class="sb-small">Download on the</span> <span class="sb-big">App Store</span></span></a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.misersavings.app" rel="noopener"><svg class="sb-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#4285F4" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#34A853" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#EA4335" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="sb-text"><span class="sb-small">Get it on</span> <span class="sb-big">Google Play</span></span></a>
+      </div></div>
   </div>
 </section>
 
 <section class="legal-body">
   <div class="legal-inner">
 
-    <section class="hire" aria-labelledby="hire-h">
-      <h2 id="hire-h">What your miser does</h2>
-      <ul class="hire-jobs">
-        <li><strong>Counts every skip.</strong> Log one in three taps. Skip the same thing every weekday? Make it a routine.</li>
-        <li><strong>Moves the money.</strong> Once your locked total reaches your minimum and 7 days have passed since your last transfer, it goes from your checking to savings you own.</li>
-        <li><strong>Spots your patterns.</strong> The Coach notices things like the day you skip most, and helps you do it again.</li>
-        <li><strong>Counts your clean days.</strong> Quitting something? For each clean day you check in, Miser adds what you would have spent to the money headed for your savings.</li>
-      </ul>
-      <h3 class="hire-pay-h">What you pay</h3>
-      <dl class="hire-pay">
-        <div><dt>To use the app</dt><dd>$0</dd></div>
-        <div><dt>To move $100 to your savings</dt><dd>$3</dd></div>
-        <div><dt>The most you'll pay for any one transfer</dt><dd>$5</dd></div>
-      </dl>
+    <section class="keep" aria-labelledby="keep-h">
+      <h2 id="keep-h">What would you keep?</h2>
+      <label for="wk">I could skip <b id="wk-v">$50</b> a week</label>
+      <input id="wk" type="range" min="50" max="300" step="10" value="50" aria-valuetext="$50 a week">
+      <div class="keep-out" aria-live="polite" aria-atomic="true">
+        <p class="keep-big"><b id="yr">$2,600</b> <span>in your own savings after a year</span></p>
+        <p class="keep-fee"><b id="yf">$78</b> <span>in fees for the whole year, or <span id="wf">$1.50</span> a week</span></p>
+      </div>
+      <p class="keep-note">Example: one transfer a week for 52 weeks, before any interest your bank pays. Skip nothing and you pay nothing.</p>
     </section>
 
-    <h2 class="trade-h">Pay $1.50. Keep $50.</h2>
-    <div class="trade">
-      <div class="trade-a"><span class="lbl">About to be spent</span><b>$50</b><span>takeout, the late-night cart, the drink you didn't need</span></div>
-      <div class="trade-arrow" aria-hidden="true">&rarr;</div>
-      <div class="trade-b"><span class="lbl">In your savings</span><b>$50</b><span>the full amount, in your own account at your own bank</span></div>
-    </div>
-    <p class="trade-fee">The fee for that transfer: <strong>$1.50</strong></p>
-
-    <section class="year" aria-labelledby="year-h">
-      <h2 id="year-h">Skip $50 a week. Here's your year.</h2>
-      <div class="year-bar"><b>$2,600</b><span>in your own savings</span></div>
-      <div class="year-fee"><i aria-hidden="true"></i><b>$78</b><span>in fees</span></div>
-      <p class="p-note">Example: $50 a week for 52 weeks, all of it moved. Bars are to scale.</p>
+    <section class="one" aria-labelledby="one-h">
+      <img src="/assets/hoard/face0.webp" alt="" width="240" height="240">
+      <div>
+        <h2 id="one-h">One latte pays for it.</h2>
+        <p>Moving $100 into your savings costs $3. Just one of the lattes you didn't buy was $5.</p>
+      </div>
     </section>
 
-    <section class="deal" aria-labelledby="deal-h">
-      <h2 id="deal-h">Why it's a good deal</h2>
-      <ul>
-        <li><h3>You only pay when you save.</h3><p>A subscription charges you in a month you save nothing. Miser doesn't.</p></li>
-        <li><h3>The fee stops. Your savings don't.</h3><p>It tops out at $5. Move $200 or $1,000, the fee is the same.</p></li>
-        <li><h3>It costs less than the latte.</h3><p>Saving $100 costs $3. The latte you skipped was $5.</p></li>
-        <li><h3>The money stays yours.</h3><p>It lands in your own savings account, at your own bank. Miser never charges you to take it out.</p></li>
-      </ul>
+    <section class="why" aria-labelledby="why-h">
+      <h2 id="why-h">Your bank moves money for free. So why pay a miser?</h2>
+      <p class="why-lede">Because moving money was never the hard part. Not spending it is.</p>
+      <table class="why-t">
+        <thead><tr><td></td><th scope="col">A bank's automatic transfer</th><th scope="col">Your miser</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it moves</th><td>A set amount, whatever you spent that week</td><td>What you actually skipped</td></tr>
+          <tr><th scope="row">When you're tempted</th><td>It isn't there</td><td>Log the skip in three taps and watch your total grow</td></tr>
+          <tr><th scope="row">When you skip nothing</th><td>Takes the same amount anyway</td><td>Adds nothing to your total</td></tr>
+          <tr><th scope="row">When you're quitting something</th><td>It doesn't know</td><td>Counts each clean day you check in</td></tr>
+          <tr><th scope="row">What it costs</th><td>Usually nothing</td><td>3% of each transfer, never more than $5</td></tr>
+        </tbody>
+      </table>
+      <p class="why-out"><strong>Already save on autopilot and rarely buy on impulse?</strong> Keep your bank's free transfer. You don't need us.</p>
+    </section>
+
+    <section class="inc" aria-labelledby="inc-h">
+      <div class="inc-phone"><img src="/assets/app/v3-home.webp" alt="The Miser home screen, showing $188.73 locked from skipped coffees, lunches and online shopping" width="640" height="1392" loading="lazy"></div>
+      <div>
+        <h2 id="inc-h">Everything else is free.</h2>
+        <ul>
+          <li><strong>A coach</strong> that spots the day you skip most</li>
+          <li><strong>Quit Companion</strong> for the habit you're done with</li>
+          <li><strong>Goals with friends,</strong> each in your own account</li>
+          <li><strong>Routines</strong> for the coffee you skip every weekday</li>
+          <li><strong>Streaks and nine ranks,</strong> up to Grand Scrooge</li>
+        </ul>
+        <p>No subscription and no account fee.</p>
+      </div>
     </section>
 
     <div class="fee-card">
-      <div class="fee-big">3% of each transfer. <em>Never more than $5.</em></div>
-      <p>That is the whole price, and it is charged only when your skipped money moves to your savings.</p>
+      <h2 class="fee-big">3% of each transfer. <em>Never more than $5.</em></h2>
       <ul class="fee-rows" aria-label="What a transfer costs">
         <li><span>Save <strong>$50</strong></span><span>pay <strong>$1.50</strong></span></li>
         <li><span>Save <strong>$100</strong></span><span>pay <strong>$3.00</strong></span></li>
         <li><span>Save <strong>$200 or more</strong></span><span>pay <strong>$5.00</strong></span></li>
+        <li><span>A week nothing moves</span><span>pay <strong>$0</strong></span></li>
       </ul>
-      <ul class="fee-rows zero" aria-label="A week you don't save">
-        <li><span>A week you don't save</span><span>pay <strong>$0</strong></span></li>
-      </ul>
-      <ul class="fee-points">
-        <li>No subscription. No account fee. No monthly minimum.</li>
-        <li>Everything else in the app is free.</li>
-      </ul>
+      <p>The fee is added on top. Save $100 and all $100 lands in your savings; $103 leaves your checking. Miser never charges you to take money out.</p>
     </div>
-
-    <p class="legal-intro">The fee is added on top. Save $100 and the full <strong>$100 lands in your savings</strong>; $103.00 leaves your checking.</p>
-
-    <h2 class="faq-q">Where the fee goes</h2>
-    <p class="faq-a">It pays for the bank transfer and keeps Miser running: the app, the coach, support. <strong>We don't sell your data, and we don't earn interest on your savings.</strong></p>
-    <p class="faq-a">That is why it is a fee on each transfer and not a subscription. <strong>If you don't save, you pay nothing.</strong> The fee is only charged once Miser has moved money you chose not to spend.</p>
-
-    <h2 class="faq-q">When Miser isn't worth it</h2>
-    <p class="faq-a">If you already save automatically and rarely spend on impulse, you don't have a habit to fix. Use your bank's free savings rule. It costs nothing and you don't need us.</p>
 
     <h2 class="faq-q">The details</h2>
 
@@ -587,21 +585,6 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
       <p class="faq-a">Every transfer runs over the ACH network through our payment partner, Modern Treasury, which charges us for each one. The rest keeps Miser running: the app, the coach, support.</p>
       <p class="faq-a"><strong>We don't sell your data, and we don't earn interest on your savings.</strong> Your savings sit in your own account at your own bank, and any interest they earn is your bank's to pay you.</p>
       <p class="faq-a"><strong>We cap the fee at $5 so the people who save the most don't pay the most.</strong> If the fee changes, you'll hear it from us before it applies, and the ACH authorization you accept will show the new amount.</p>
-    </details>
-
-    <details class="more">
-      <summary><h3>What's free</h3></summary>
-      <ul class="free-list">
-        <li>Downloading and using the app</li>
-        <li>Logging skips</li>
-        <li>Goals and group goals</li>
-        <li>The Quit Companion</li>
-        <li>Ranks and streaks</li>
-        <li>Miser Coach</li>
-        <li>Weeks you don&rsquo;t reach your minimum</li>
-        <li>Unlinking your bank or deleting your account</li>
-        <li>Taking money out of your savings</li>
-      </ul>
     </details>
 
     <details class="more">
@@ -687,5 +670,20 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,
   </div>
 </footer>
 
+<script>
+(function(){
+  var i=document.getElementById('wk'),$=function(x){return document.getElementById(x)};
+  function up(){
+    var v=+i.value,f=Math.min(5,v*0.03),m=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+    i.style.setProperty('--p',(v-50)/2.5+'%');
+    i.setAttribute('aria-valuetext','$'+v+' a week');
+    $('wk-v').textContent='$'+v;
+    $('yr').textContent=m(v*52);
+    $('yf').textContent=m(f*52);
+    $('wf').textContent='$'+f.toFixed(2);
+  }
+  i.addEventListener('input',up);up();
+})();
+</script>
 </body>
 </html>
