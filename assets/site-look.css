@@ -970,6 +970,10 @@ footer > .foot-meta {
   border-top: 1px solid var(--line);
   color: var(--dg);
 }
+.legal-inner .hire-pay-h {
+  margin: 24px 0 0;
+  font-size: 26px;
+}
 .hire-pay {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
